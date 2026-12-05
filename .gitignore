@@ -23,3 +23,6 @@ dist-ssr
 *.sln
 *.sw?
 Vinheta_Akedah_Podcast_2.mp4
+
+# Illustrator temp files
+~ai-*.tmp

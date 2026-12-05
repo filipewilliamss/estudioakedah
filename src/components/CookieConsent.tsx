@@ -36,7 +36,7 @@ export const CookieConsent = () => {
           transition={{ duration: 0.4, ease: "easeOut" }}
           className="fixed bottom-6 left-6 right-6 md:left-auto md:right-8 md:max-w-md z-[100]"
         >
-          <div className="bg-surface border border-kiiro/20 rounded-2xl p-6 shadow-2xl shadow-black/50 backdrop-blur-md">
+          <div data-cookie-banner className="bg-surface border border-kiiro/20 rounded-2xl p-6 shadow-2xl shadow-black/50 backdrop-blur-md">
             <div className="flex items-start gap-4">
               <div className="bg-kiiro/10 p-3 rounded-xl shrink-0">
                 <Cookie className="w-6 h-6 text-kiiro" />
@@ -48,6 +48,7 @@ export const CookieConsent = () => {
                   </h3>
                   <button 
                     onClick={() => setIsVisible(false)}
+                    aria-label="Fechar aviso de cookies"
                     className="text-muted-foreground hover:text-white transition-colors"
                   >
                     <X className="w-5 h-5" />
