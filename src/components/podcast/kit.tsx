@@ -318,17 +318,16 @@ function Header() {
   // Scroll spy for the home sections.
   useEffect(() => {
     if (!onHome || typeof IntersectionObserver === "undefined") return;
-    const ids = NAV.filter((n) => n.hash).map((n) => n.hash as string);
+    // Every home section is watched, so sections without a menu item (the
+    // hero, "Em poucas palavras") clear the highlight instead of leaving the
+    // last one lit.
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) if (entry.isIntersecting) setActive(entry.target.id);
       },
       { rootMargin: "-45% 0px -50% 0px" },
     );
-    ids.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    });
+    document.querySelectorAll<HTMLElement>(".ak-main > section[id]").forEach((el) => observer.observe(el));
     return () => observer.disconnect();
   }, [onHome]);
 

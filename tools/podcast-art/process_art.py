@@ -105,6 +105,16 @@ def despill(rgb: np.ndarray, alpha: np.ndarray, bg: np.ndarray) -> np.ndarray:
     return out.clip(0, 255).astype(np.uint8)
 
 
+def clean_alpha(alpha: np.ndarray) -> np.ndarray:
+    """Tidy an alpha that came with the file (AI background removal).
+
+    The subject usually arrives at 98-99% opacity (the page would show through)
+    and is surrounded by faint 'dust' left from the removed background.
+    """
+    alpha = np.where(alpha >= 0.92, 1.0, alpha)
+    return np.where(alpha < 0.08, 0.0, alpha)
+
+
 def drop_specks(alpha: np.ndarray) -> np.ndarray:
     solid = (alpha > 0.5).astype(np.uint8)
     n, labels, stats, _ = cv2.connectedComponentsWithStats(solid, 8)
@@ -113,7 +123,8 @@ def drop_specks(alpha: np.ndarray) -> np.ndarray:
     keep = np.zeros_like(solid, bool)
     biggest = stats[1:, 4].max()
     for i in range(1, n):
-        if stats[i][4] >= max(400, biggest * 0.004):
+        # small but real pieces (sparkles, floating bubbles) stay; dust goes
+        if stats[i][4] >= max(250, biggest * 0.0004):
             keep |= labels == i
     keep = cv2.dilate(keep.astype(np.uint8), np.ones((5, 5), np.uint8)).astype(bool)
     return np.where(keep, alpha, 0)
@@ -132,7 +143,7 @@ def process(name: str) -> None:
         rgba = np.array(im.convert("RGBA"))
         rgb, a = rgba[..., :3], rgba[..., 3].astype(np.float32) / 255
         if (a < 0.5).mean() > 0.02:  # real transparency came with the file
-            alpha, bg = a, None
+            alpha, bg = clean_alpha(a), None
         else:
             alpha, bg = matte_from_flat_background(rgb)
             rgb = despill(rgb, alpha, bg)

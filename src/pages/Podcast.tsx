@@ -17,6 +17,7 @@ import { agendaPodcastCards } from "@/data/podcast-agenda";
 import { Art, At, Button, Decor, Line, PodcastShell, FlowSection, Tag } from "@/components/podcast/kit";
 import { EPISODE_ID, YOUTUBE, titleCase } from "@/components/podcast/util";
 import { ContactSection } from "@/components/podcast/ContactSection";
+import { Stage } from "@/components/podcast/stage";
 
 const EPISODE_TITLE = "Akedah Podcast — episódio com Daniel Silva";
 
@@ -141,7 +142,8 @@ export default function Podcast() {
             </Button>
           </div>
         </At>
-        <At x={676} y={140} w={660} data-depth="0.12">
+        <At x={730} y={160} w={598} data-depth="0.12">
+          <Stage art="hosts-hero" tail={false} at={0.35} />
           <Art
             name="hosts-hero"
             eager
@@ -263,7 +265,8 @@ export default function Podcast() {
             </Button>
           </span>
         </At>
-        <At x={604} y={30} w={724} data-depth="0.1">
+        <At x={640} y={110} w={640} data-depth="0.1">
+          <Stage art="hosts-words" at={0.3} />
           <Art
             name="hosts-words"
             alt="Apresentadora e apresentador conversando diante de um microfone"
@@ -307,7 +310,8 @@ export default function Podcast() {
             <Art name="icon-youtube" className="ak-step" />
           </At>
         </At>
-        <At x={700} y={520} w={600} data-depth="0.08">
+        <At x={770} y={610} w={540} data-depth="0.08">
+          <Stage art="backstage" at={0.35} />
           <Art
             name="backstage"
             alt="Bastidores ilustrados: câmera no tripé, luz de estúdio e os apresentadores na mesa de som"
@@ -334,7 +338,8 @@ export default function Podcast() {
             </Button>
           </span>
         </At>
-        <At x={640} y={14} w={680} className="ak-meet" data-reveal="meet" data-at="0.15">
+        <At x={660} y={96} w={640} className="ak-meet" data-reveal="meet" data-at="0.15">
+          <Stage art="hosts-sponsors" at={0.4} />
           <Art name="hosts-sponsors" data-half="l" alt="Apresentadores do Akedah Podcast fechando uma parceria com um aperto de mão" />
           <Art name="hosts-sponsors" data-half="r" />
         </At>

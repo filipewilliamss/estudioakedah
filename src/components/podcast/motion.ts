@@ -101,6 +101,32 @@ const builders: Record<string, Build> = {
       { clipPath: "inset(0 100% 0 0)" },
       { clipPath: "inset(0 0% 0 0)", duration: 1.3, ease: "power3.inOut", clearProps: "clipPath" },
     ),
+  "wipe-rtl": (el) =>
+    gsap.fromTo(
+      el,
+      { clipPath: "inset(0 0 0 100%)" },
+      { clipPath: "inset(0 0 0 0%)", duration: 1.3, ease: "power3.inOut", clearProps: "clipPath" },
+    ),
+  // The stage behind a scene: sound waves ripple out, then the sparkles pop.
+  waves: (el) => {
+    const tl = gsap.timeline();
+    const svgOrigin = `${el.dataset.cx ?? 500} ${el.dataset.cy ?? 300}`;
+    const waves = el.querySelectorAll("[data-wave]");
+    if (waves.length) {
+      tl.from(waves, { scale: 0.55, autoAlpha: 0, svgOrigin, duration: 1.1, ease: "expo.out", stagger: 0.12 }, 0);
+    }
+    const orbit = el.querySelector("[data-orbit]");
+    if (orbit) tl.from(orbit, { autoAlpha: 0, y: 24, duration: 1, ease: "expo.out" }, 0.15);
+    const sparks = el.querySelectorAll("[data-spark]");
+    if (sparks.length) {
+      tl.from(
+        sparks,
+        { scale: 0, rotation: -60, autoAlpha: 0, transformOrigin: "50% 50%", duration: 0.8, ease: "back.out(2)", stagger: 0.14 },
+        0.3,
+      );
+    }
+    return tl;
+  },
   // Children appear one after another (process icons, cards).
   seq: (el) =>
     gsap.from(el.querySelectorAll("[data-seq]"), {

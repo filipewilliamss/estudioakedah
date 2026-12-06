@@ -2,6 +2,7 @@ import { useState, type FormEvent } from "react";
 import { ArrowRight } from "lucide-react";
 import { AKEDAH_EMAIL, WHATSAPP_URL } from "@/data/services";
 import { Art, At, Decor, FlowSection, Line, Tag } from "./kit";
+import { Stage } from "./stage";
 
 type Field = "name" | "email" | "subject" | "message";
 const LABELS: Record<Field, string> = { name: "Nome", email: "E-mail", subject: "Assunto", message: "Mensagem" };
@@ -76,7 +77,8 @@ export function ContactSection({ page = false, y = [5260, 6000] }: { page?: bool
 
   return (
     <FlowSection id="contato" y={y} tone="light" next="footer" label="Vamos conversar?">
-      <At x={100} y={84} w={560} className="ak-stack">
+      {/* As the page's opening scene it starts lower, clear of the header. */}
+      <At x={100} y={page ? 118 : 84} w={560} className="ak-stack">
         <span data-reveal="rise" data-at="0">
           <Tag>Contato</Tag>
         </span>
@@ -87,7 +89,7 @@ export function ContactSection({ page = false, y = [5260, 6000] }: { page?: bool
           Ideias, parcerias ou uma boa história. O próximo papo pode começar com você.
         </p>
       </At>
-      <At x={742} y={56} w={530} as="div" data-reveal="rise" data-at="0.25">
+      <At x={742} y={page ? 100 : 56} w={530} as="div" data-reveal="rise" data-at="0.25">
         <form className="ak-card ak-form" onSubmit={submit} noValidate aria-label="Contato por e-mail">
           {field("name")}
           {field("email", "email")}
@@ -109,7 +111,8 @@ export function ContactSection({ page = false, y = [5260, 6000] }: { page?: bool
           </a>
         </form>
       </At>
-      <At x={0} y={404} w={700} data-depth="0.08">
+      <At x={70} y={page ? 436 : 386} w={530} data-depth="0.08">
+        <Stage art="hosts-contact" flip at={0.45} />
         <Art name="hosts-contact" alt="Apresentadores do Akedah Podcast trocando mensagens e ideias" data-reveal="art" data-at="0.3" />
       </At>
       {!page && <Decor name="contact-sun" x={1176} y={-170} w={168} rot={0} depth={0.25} />}

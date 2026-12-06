@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import SEO from "@/components/SEO";
 import { Art, At, Button, Decor, FlowSection, Line, PodcastShell, Tag } from "@/components/podcast/kit";
+import { Stage } from "@/components/podcast/stage";
 
 const steps = [
   ["O primeiro episódio", "O Akedah Podcast nasce com o propósito de levar conversas comerciais sem rodeios para o ecossistema empresarial."],
@@ -42,7 +43,8 @@ export default function PodcastAbout() {
             </Button>
           </div>
         </At>
-        <At x={18} y={150} w={660} data-depth="0.12">
+        <At x={30} y={170} w={630} data-depth="0.12">
+          <Stage art="hosts-words" flip tail={false} at={0.35} />
           <Art
             name="hosts-words"
             eager
@@ -72,7 +74,8 @@ export default function PodcastAbout() {
             redes sociais.
           </p>
         </At>
-        <At x={690} y={6} w={580} data-depth="0.1">
+        <At x={700} y={150} w={560} data-depth="0.1">
+          <Stage art="backstage" at={0.3} />
           <Art
             name="backstage"
             alt="Bastidores ilustrados do estúdio: câmera, luz e a mesa de som"

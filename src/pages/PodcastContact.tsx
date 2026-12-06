@@ -4,6 +4,7 @@ import { AKEDAH_EMAIL, WHATSAPP_URL } from "@/data/services";
 import { Art, At, Button, Decor, FlowSection, Line, PodcastShell } from "@/components/podcast/kit";
 import { INSTAGRAM, YOUTUBE } from "@/components/podcast/util";
 import { ContactSection } from "@/components/podcast/ContactSection";
+import { Stage } from "@/components/podcast/stage";
 
 const whats = (text: string) => `${WHATSAPP_URL}?text=${encodeURIComponent(text)}`;
 
@@ -56,14 +57,14 @@ const channels = [
    the big brown wave of the master's middle. */
 export default function PodcastContact() {
   return (
-    <PodcastShell segments={[{ from: 5260, to: 6000 }, { from: 970, to: 2760 }]}>
+    <PodcastShell segments={[{ from: 5260, to: 6000 }, { from: 970, to: 2820 }]}>
       <SEO
         title="Contato | Akedah Podcast"
         description="Entre em contato para sugerir pautas, participar do Akedah Podcast ou conversar sobre patrocínios."
       />
-      <ContactSection page y={[0, 740]} />
+      <ContactSection page y={[0, 800]} />
 
-      <FlowSection id="canais" y={[740, 1540]} tone="light" next="dark">
+      <FlowSection id="canais" y={[800, 1600]} tone="light" next="dark">
         <At x={90} y={70} w={700} className="ak-stack">
           <h2 className="ak-display" data-reveal="lines" data-at="0">
             <Line>Fale direto</Line> <Line>com a equipe.</Line>
@@ -88,7 +89,7 @@ export default function PodcastContact() {
         <Decor name="key" x={900} y={120} w={70} rot={-25} delay={0.5} />
       </FlowSection>
 
-      <FlowSection id="estudio" y={[1540, 2530]} tone="dark" next="footer">
+      <FlowSection id="estudio" y={[1600, 2590]} tone="dark" next="footer">
         <At x={96} y={36} w={600} className="ak-stack">
           <h2 className="ak-display" data-reveal="lines" data-at="0">
             <Line>Estúdio</Line> <Line>de gravação.</Line>
@@ -108,7 +109,8 @@ export default function PodcastContact() {
         <At x={800} y={30} w={400} className="ak-prop" data-depth="0.15">
           <Art name="calendar" alt="Calendário ilustrado com fones de ouvido" data-reveal="drop" data-at="0.15" />
         </At>
-        <At x={70} y={470} w={500} data-depth="0.08">
+        <At x={80} y={500} w={520} data-depth="0.08">
+          <Stage art="backstage" flip at={0.45} />
           <Art
             name="backstage"
             alt="O estúdio ilustrado: câmera no tripé, luz e os apresentadores na mesa de som"

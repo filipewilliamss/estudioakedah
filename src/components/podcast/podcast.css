@@ -481,6 +481,67 @@ html.ak-menu-open {
   user-select: none;
 }
 
+/* Vector stage behind the illustrated scenes (stage.tsx) */
+.ak-stage {
+  position: absolute;
+  z-index: 0;
+  display: block;
+  overflow: visible;
+  pointer-events: none;
+}
+.ak-stage ~ .ak-art {
+  position: relative;
+  z-index: 1;
+}
+.ak-stage-edge {
+  fill: var(--orange-deep);
+}
+.ak-stage-wave {
+  fill: none;
+  stroke: var(--orange);
+  stroke-linecap: round;
+}
+.ak-stage-wave--0 {
+  stroke-width: 16;
+  stroke-opacity: 0.6;
+}
+.ak-stage-wave--1 {
+  stroke-width: 12;
+  stroke-opacity: 0.44;
+}
+.ak-stage-wave--2 {
+  stroke-width: 9;
+  stroke-opacity: 0.3;
+}
+.ak-stage-orbit {
+  fill: none;
+  stroke: var(--brown);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 9 13;
+  opacity: 0.75;
+}
+.ak-stage-spark {
+  fill: var(--orange);
+}
+.ak-stage-halo {
+  display: none;
+  fill: var(--cream);
+}
+@media (max-width: 1099px) {
+  /* Stacked scenes: room above for the waves and sparkles; the dashed orbit
+     would run into the buttons above, so it stays a desktop detail. */
+  .ak-at:has(> .ak-stage) {
+    margin-top: 56px;
+  }
+  .ak-stage-orbit {
+    display: none;
+  }
+  .ak-tone-dark .ak-stage-halo {
+    display: inline;
+  }
+}
+
 /* ------------------------------------------------------------------ */
 /* Type                                                                */
 /* ------------------------------------------------------------------ */
@@ -1175,11 +1236,13 @@ h1.ak-display {
   position: absolute;
   inset: 0;
 }
+/* Split through the handshake (49.5%). The halves overlap a little so no
+   hairline shows once they meet. */
 .ak-meet [data-half="l"] {
-  clip-path: inset(0 55.2% 0 0);
+  clip-path: inset(0 50.2% 0 0);
 }
 .ak-meet [data-half="r"] {
-  clip-path: inset(0 0 0 44.8%);
+  clip-path: inset(0 0 0 49.3%);
 }
 
 /* ------------------------------------------------------------------ */
