@@ -191,6 +191,43 @@ export function usePodcastMotion(rootRef: RefObject<HTMLElement>, key: string) {
         }
       });
 
+      // Section shapes follow the scroll: they drift and turn while their
+      // section crosses the screen, and ribbons draw themselves in.
+      const firstScene = scenes[0];
+      const small = window.innerWidth < 700;
+      root.querySelectorAll<HTMLElement>("[data-drift]").forEach((el) => {
+        const scene = el.closest<HTMLElement>("[data-scene]") ?? el;
+        const amp = num(el.dataset.drift, 40) * (small ? 0.5 : 1);
+        const spin = num(el.dataset.spin, 0);
+        gsap.fromTo(
+          el,
+          { y: amp, rotation: -spin / 2 },
+          {
+            y: -amp,
+            rotation: spin / 2,
+            ease: "none",
+            scrollTrigger: { trigger: scene, start: "top bottom", end: "bottom top", scrub: 0.8 },
+          },
+        );
+      });
+      root.querySelectorAll<HTMLElement>("[data-draw]").forEach((el) => {
+        const hidden = el.dataset.draw === "rtl" ? "inset(-10% -10% -10% 100%)" : "inset(-10% 100% -10% -10%)";
+        const shown = "inset(-10% -10% -10% -10%)";
+        if (firstScene?.contains(el)) {
+          gsap.fromTo(el, { clipPath: hidden }, { clipPath: shown, duration: 1.6, delay: 0.5, ease: "power3.inOut" });
+          return;
+        }
+        gsap.fromTo(
+          el,
+          { clipPath: hidden },
+          {
+            clipPath: shown,
+            ease: "none",
+            scrollTrigger: { trigger: el, start: "top 95%", end: "top 55%", scrub: 0.6 },
+          },
+        );
+      });
+
       const mm = gsap.matchMedia();
       mm.add("(min-width: 1100px)", () => {
         root.querySelectorAll<HTMLElement>("[data-depth]").forEach((el) => {

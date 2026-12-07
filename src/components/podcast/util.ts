@@ -1,34 +1,60 @@
 export const YOUTUBE = "https://www.youtube.com/@EstudioAkedah";
 export const INSTAGRAM = "https://www.instagram.com/estudioakedah";
-export const EPISODE_ID = "nAcTWvqdc-E";
+
+/*
+ * Real podcast content on YouTube. The episodes and the "Em Poucas Palavras"
+ * cuts live on the @PodcastAkedah channel; the subscriber/like counter reads
+ * that channel. Change these when the official content is defined.
+ */
+export const PODCAST_CHANNEL = {
+  id: "UCUwYejOm94ZB3CT29yGY67g",
+  url: "https://www.youtube.com/@PodcastAkedah",
+};
+
+/** The episode on the TV and in "Neste episódio". */
+export const FEATURED = {
+  videoId: "nAcTWvqdc-E",
+  title: "Podcast Akedah #161 · Ao vivo",
+  /** Studio photo from the same recording (thumbnail of its cut). */
+  poster: "https://i.ytimg.com/vi/cJRXyevHmIA/maxresdefault.jpg",
+  guest: {
+    name: "Letícia Silva",
+    photo: "/akedah/photos/leticia-silva.webp",
+    bio: "Digital influencer e criadora do canal Uma Geek na Web. Uma conversa ao vivo sobre carreira, conteúdo e as vozes que vencem.",
+    link: "https://www.youtube.com/@umageeknaweb",
+    cta: "Conhecer a convidada",
+  },
+  /** Snapshot shown until VITE_YOUTUBE_API_KEY is set (06/12/2026). */
+  fallbackStats: { subscribers: 446, likes: 20, views: 284 },
+};
+/** "Em Poucas Palavras" cuts shown as cards. */
+export const CUTS = [
+  { videoId: "QOE1teMp1yk", guest: "Paulo Dias" },
+  { videoId: "g8PxbswrxFw", guest: "Gisele e Johnny Ramos" },
+  { videoId: "LhZzP474kWg", guest: "Saulo Moura" },
+];
+
+export const ytThumb = (id: string, size: "maxresdefault" | "hqdefault" = "maxresdefault") =>
+  `https://i.ytimg.com/vi/${id}/${size}.jpg`;
+export const ytWatch = (id: string) => `https://www.youtube.com/watch?v=${id}`;
 
 /** Intrinsic size and format of every piece in /akedah/art. */
 export const ART_SIZE: Record<string, [number, number, string]> = {
   tv: [711, 448, "svg"],
   calendar: [417, 390, "svg"],
-  "clip-host": [278, 299, "svg"],
   "clip-guest": [886, 1015, "webp"],
-  "clip-duo": [577, 282, "svg"],
   "icon-chat": [176, 110, "svg"],
   "icon-youtube": [173, 108, "svg"],
   "icon-stopwatch": [168, 133, "svg"],
   key: [70, 46, "svg"],
   "key-tilt": [95, 55, "svg"],
   star: [85, 82, "svg"],
-  "star-cut": [153, 281, "svg"],
   trophy: [52, 63, "svg"],
-  sun: [167, 164, "svg"],
-  "contact-sun": [168, 259, "svg"],
-  "portrait-a": [173, 233, "svg"],
-  "portrait-b": [176, 224, "svg"],
-  "portrait-c": [175, 233, "svg"],
   "hosts-hero": [1494, 979, "webp"],
   "hosts-words": [1526, 952, "webp"],
   "hosts-sponsors": [1542, 933, "webp"],
   "hosts-contact": [1498, 999, "webp"],
   backstage: [1600, 900, "webp"],
-  "tv-poster": [772, 396, "webp"],
-  "guest-avatar": [320, 320, "webp"],
   "logo-cream": [520, 184, "webp"],
   "logo-brown": [520, 184, "webp"],
 };

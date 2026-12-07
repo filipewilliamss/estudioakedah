@@ -1,11 +1,11 @@
 /*
  * Akedah Podcast — illustrated system.
- * Desktop (>= 1100px): every section is a slice of one illustrated canvas
- * 1342 design units wide (1 unit = --u). Shapes, art and text are placed in
- * those units, so the composition holds at any width and the brown flows
- * continue from one section into the next.
- * Tablet and phone: sections stack in normal flow with solid tones and a
- * curved seam into the next section.
+ * Every section is a sheet in one of the beige tones that slides over the
+ * previous one (rounded top corners, soft shadow), with its own vector
+ * shapes moving behind the content as the page scrolls.
+ * Desktop (>= 1100px): sections are 1342 design units wide (1 unit = --u)
+ * and art and text are placed in those units, so the composition holds at
+ * any width. Tablet and phone: the content stacks in normal flow.
  */
 
 @font-face {
@@ -74,6 +74,9 @@ body.ak-podcast-body [data-cookie-banner] button[aria-label] {
 .ak-site {
   --cream: #fbe6c3;
   --paper: #fff4e0;
+  --sand: #f6d6a5;
+  --peach: #ffd8ab;
+  --peach-deep: #ffc589;
   --brown: #3e1c10;
   --brown-2: #5b2a15;
   --brown-deep: #241006;
@@ -147,8 +150,7 @@ body.ak-podcast-body [data-cookie-banner] button[aria-label] {
   outline-offset: 4px;
   border-radius: 10px;
 }
-.ak-tone-light :focus-visible,
-.ak-foot-light :focus-visible {
+.ak-sec :focus-visible {
   outline-color: var(--flame);
 }
 
@@ -172,24 +174,57 @@ body.ak-podcast-body [data-cookie-banner] button[aria-label] {
 /* Header pill                                                         */
 /* ------------------------------------------------------------------ */
 
+/* The header is two pieces: the logo, on the page's top-left corner (it
+   scrolls away with the opening section), and the navigation pill, pinned
+   to the top right and about half the page wide. */
 .ak-top {
-  position: fixed;
-  inset: 14px 0 auto;
+  position: absolute;
+  inset: 0 0 auto;
   z-index: 60;
+  height: 0;
+}
+.ak-brand {
+  position: absolute;
+  top: clamp(16px, 2vw, 28px);
+  left: max(20px, 5.8vw);
+  display: block;
+  width: clamp(128px, 13.5vw, 214px);
+  border-radius: 10px;
+  transition: transform 250ms var(--ease-out);
+}
+.ak-brand:hover {
+  transform: rotate(-3deg) scale(1.04);
+}
+.ak-brand img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.ak-brand-light {
+  display: none !important;
+}
+html.ak-menu-open .ak-brand-dark {
+  display: none !important;
+}
+html.ak-menu-open .ak-brand-light {
+  display: block !important;
+}
+.ak-bar {
+  position: fixed;
+  top: 14px;
+  right: max(14px, 5.8vw);
+  left: auto;
   display: flex;
-  justify-content: center;
-  padding: 0 14px;
+  justify-content: flex-end;
   pointer-events: none;
 }
 .ak-pill {
   pointer-events: auto;
-  /* Aligns with the canvas gutter (78 of 1342 units each side). */
-  width: min(100%, 88.4vw);
   display: flex;
   align-items: center;
-  gap: 10px;
-  min-height: 64px;
-  padding: 8px 9px 8px 24px;
+  gap: 8px;
+  min-height: 62px;
+  padding: 8px 8px 8px 12px;
   border-radius: 999px;
   background: var(--brown);
   color: var(--cream);
@@ -206,30 +241,14 @@ body.ak-podcast-body [data-cookie-banner] button[aria-label] {
     0 18px 40px -16px rgba(36, 16, 6, 0.75),
     0 4px 0 var(--orange-deep);
 }
-.ak-pill-logo {
-  flex: none;
-  display: block;
-  width: 118px;
-  border-radius: 8px;
-  transition: transform 200ms var(--ease-out);
-}
-.ak-pill-logo:hover {
-  transform: rotate(-3deg) scale(1.04);
-}
-.ak-pill-logo img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
 .ak-nav {
   --bubble-x: 0px;
   --bubble-w: 0px;
   --bubble-o: 0;
   position: relative;
-  margin-left: auto;
   display: flex;
   align-items: center;
-  gap: 2px;
+  gap: 0;
 }
 .ak-nav-bubble {
   position: absolute;
@@ -253,11 +272,11 @@ body.ak-podcast-body [data-cookie-banner] button[aria-label] {
   display: inline-flex;
   align-items: center;
   height: 44px;
-  padding: 0 15px;
+  padding: 0 clamp(9px, 0.85vw, 14px);
   border-radius: 999px;
   color: var(--cream);
   font-weight: 700;
-  font-size: 15px;
+  font-size: clamp(14px, 1.02vw, 15px);
   letter-spacing: 0.005em;
   white-space: nowrap;
   transition: color 150ms var(--ease-out);
@@ -396,21 +415,15 @@ html.ak-menu-open {
   }
   .ak-menu-btn {
     display: grid;
-    margin-left: auto;
   }
-}
-@media (max-width: 520px) {
   .ak-pill {
-    min-height: 58px;
-    padding-left: 18px;
-  }
-  .ak-pill-logo {
-    width: 100px;
+    min-height: 0;
+    padding: 7px;
   }
 }
 
 /* ------------------------------------------------------------------ */
-/* Sections (stacked layout: phones and tablets)                       */
+/* Sections: sheets in beige tones that slide over each other          */
 /* ------------------------------------------------------------------ */
 
 .ak-main {
@@ -420,46 +433,89 @@ html.ak-menu-open {
   outline: none;
 }
 .ak-sec {
+  --sheet-r: 32px;
+  --du: calc(100cqw / 900);
   position: relative;
-  padding: clamp(56px, 9vw, 96px) var(--gutter) clamp(76px, 11vw, 112px);
+  isolation: isolate;
+  overflow: clip;
+  margin-top: calc(-1 * var(--sheet-r));
+  padding: calc(clamp(56px, 9vw, 96px) + var(--sheet-r)) var(--gutter) clamp(76px, 11vw, 112px);
+  border-radius: var(--sheet-r) var(--sheet-r) 0 0;
+  /* The sheet's top edge throws a soft shadow on the one below it. */
+  box-shadow: 0 -18px 38px -26px rgba(62, 28, 16, 0.5);
+  color: var(--brown);
   scroll-margin-top: 84px;
 }
 .ak-main > .ak-sec:first-child {
-  padding-top: 116px;
+  margin-top: 0;
+  padding-top: 150px;
+  border-radius: 0;
+  box-shadow: none;
 }
-.ak-tone-dark {
-  background: var(--brown);
-  color: var(--cream);
-}
-.ak-tone-light {
+.ak-tone-cream {
   background: var(--cream);
-  color: var(--brown);
 }
-.ak-flow-bg {
-  display: none;
+.ak-tone-paper {
+  background: var(--paper);
 }
-.ak-flow-brown {
-  fill: var(--brown);
+.ak-tone-sand {
+  background: var(--sand);
 }
-.ak-seam {
+.ak-tone-peach {
+  background: var(--peach);
+}
+
+/* Section shapes (deco.tsx) */
+.ak-decos {
   position: absolute;
-  left: 0;
-  bottom: -1px;
-  z-index: 1;
-  display: block;
-  width: 100%;
-  height: 56px;
+  inset: 0;
+  z-index: 0;
   pointer-events: none;
 }
-.ak-seam--light .ak-seam-fill {
-  fill: var(--cream);
+.ak-deco {
+  position: absolute;
+  left: calc(var(--x) / 1342 * 100%);
+  top: calc(var(--y) * var(--du));
+  width: calc(var(--w) * var(--du));
+  will-change: transform;
 }
-.ak-seam--dark .ak-seam-fill,
-.ak-seam--footer .ak-seam-fill {
-  fill: var(--brown);
+.ak-deco--b {
+  top: auto;
+  bottom: calc(var(--y) * var(--du));
 }
-.ak-seam-ribbon {
-  fill: var(--orange);
+.ak-deco svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  transform: rotate(var(--r));
+}
+.ak-deco--flip svg {
+  transform: rotate(var(--r)) scaleX(-1);
+}
+.ak-deco--lg {
+  display: none;
+}
+.ak-deco--brown {
+  color: var(--brown);
+}
+.ak-deco--orange {
+  color: var(--orange);
+}
+.ak-deco--flame {
+  color: var(--flame);
+}
+.ak-deco--sand {
+  color: var(--sand);
+}
+.ak-deco--cream {
+  color: var(--cream);
+}
+.ak-deco--paper {
+  color: var(--paper);
+}
+.ak-deco--peach {
+  color: var(--peach-deep);
 }
 .ak-at {
   position: relative;
@@ -524,10 +580,6 @@ html.ak-menu-open {
 .ak-stage-spark {
   fill: var(--orange);
 }
-.ak-stage-halo {
-  display: none;
-  fill: var(--cream);
-}
 @media (max-width: 1099px) {
   /* Stacked scenes: room above for the waves and sparkles; the dashed orbit
      would run into the buttons above, so it stays a desktop detail. */
@@ -537,29 +589,20 @@ html.ak-menu-open {
   .ak-stage-orbit {
     display: none;
   }
-  .ak-tone-dark .ak-stage-halo {
-    display: inline;
-  }
 }
 
 /* ------------------------------------------------------------------ */
 /* Type                                                                */
 /* ------------------------------------------------------------------ */
 
-/* Section titles: the heaviest weight, tight leading and a 3D edge under the
-   letters, the same edge the buttons carry. */
+/* Section titles: the heaviest weight and tight leading. */
 .ak-display {
-  --title-edge: rgba(254, 138, 44, 0.75);
   font-family: "PerfectCorporate", sans-serif;
   font-weight: 900;
   font-size: var(--fs-h2);
   line-height: 0.94;
   letter-spacing: -0.032em;
   text-wrap: balance;
-  text-shadow: 0 0.055em 0 var(--title-edge);
-}
-.ak-tone-dark .ak-display {
-  --title-edge: var(--orange-deep);
 }
 h1.ak-display {
   font-size: var(--fs-h1);
@@ -585,10 +628,7 @@ h1.ak-display {
   line-height: 1.5;
   max-width: 42ch;
 }
-.ak-tone-dark .ak-copy {
-  color: var(--cream-soft);
-}
-.ak-tone-light .ak-copy {
+.ak-sec .ak-copy {
   color: var(--ink-soft);
 }
 .ak-stack > span {
@@ -704,11 +744,6 @@ h1.ak-display {
   box-shadow: inset 0 0 0 2.5px currentColor;
 }
 .ak-btn--ghost:hover {
-  background: var(--cream);
-  color: var(--brown);
-  box-shadow: inset 0 0 0 2.5px var(--cream);
-}
-.ak-tone-light .ak-btn--ghost:hover {
   background: var(--brown);
   color: var(--cream);
   box-shadow: inset 0 0 0 2.5px var(--brown);
@@ -759,23 +794,26 @@ h1.ak-display {
   line-height: 1;
   transition: transform 200ms var(--ease-out);
 }
+/* The double arrow keeps bouncing for as long as the hero is on screen
+   (it stops for people who turn animations off). */
 .ak-cue svg {
-  width: 26px;
-  height: 26px;
+  width: 28px;
+  height: 28px;
   color: var(--flame);
-  animation: ak-nudge 2.6s var(--ease-out) 3;
+  animation: ak-nudge 1.6s ease-in-out infinite;
 }
 .ak-cue:hover {
   transform: translateY(3px);
 }
 @keyframes ak-nudge {
   0%,
-  60%,
   100% {
-    transform: translateY(0);
+    transform: translateY(-2px);
+    opacity: 1;
   }
-  30% {
-    transform: translateY(6px);
+  50% {
+    transform: translateY(8px);
+    opacity: 0.7;
   }
 }
 .ak-cue-wrap {
@@ -829,7 +867,7 @@ h1.ak-display {
 .ak-tv-play {
   position: absolute;
   left: 50%;
-  top: 60%;
+  top: 46%;
   display: grid;
   place-items: center;
   width: 16%;
@@ -1014,6 +1052,84 @@ h1.ak-display {
   width: 100%;
 }
 
+/* YouTube counter under the TV */
+.ak-stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px max(14px, calc(22 * var(--u)));
+  padding: 10px 10px 10px max(16px, calc(22 * var(--u)));
+  border: 2.5px solid var(--brown);
+  border-radius: 999px;
+  background: #fffaf1;
+  box-shadow: 0 5px 0 var(--flame);
+}
+.ak-stat {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.ak-stat + .ak-stat {
+  padding-left: max(14px, calc(22 * var(--u)));
+  border-left: 2px solid rgba(62, 28, 16, 0.14);
+}
+.ak-stat-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--orange);
+  color: var(--brown);
+  border: 2px solid var(--brown);
+}
+.ak-stat-icon svg {
+  width: 19px;
+  height: 19px;
+}
+.ak-stat strong {
+  display: block;
+  font-weight: 900;
+  font-size: max(20px, calc(27 * var(--u)));
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.ak-stat small {
+  display: block;
+  margin-top: 2px;
+  font-weight: 700;
+  font-size: calc(var(--fs-small) * 0.86);
+  line-height: 1.15;
+  color: var(--ink-soft);
+}
+.ak-stats .ak-btn {
+  margin-left: auto;
+}
+@media (max-width: 699px) {
+  .ak-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 8px;
+    padding: 16px;
+    border-radius: 24px;
+  }
+  .ak-stat {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .ak-stat + .ak-stat {
+    padding-left: 10px;
+  }
+  .ak-stats .ak-btn {
+    grid-column: 1 / -1;
+    margin: 0;
+  }
+}
+
 /* ------------------------------------------------------------------ */
 /* Agenda                                                              */
 /* ------------------------------------------------------------------ */
@@ -1028,7 +1144,7 @@ h1.ak-display {
   margin-right: auto;
   font-weight: 700;
   font-size: var(--fs-small);
-  color: var(--cream-soft);
+  color: var(--ink-soft);
 }
 .ak-pager {
   display: inline-flex;
@@ -1042,10 +1158,10 @@ h1.ak-display {
   place-items: center;
   width: 46px;
   height: 46px;
-  border: 2px solid rgba(251, 230, 195, 0.4);
+  border: 2px solid var(--brown);
   border-radius: 50%;
-  background: transparent;
-  color: var(--cream);
+  background: var(--paper);
+  color: var(--brown);
   cursor: pointer;
   transition:
     background-color 150ms var(--ease-out),
@@ -1073,7 +1189,7 @@ h1.ak-display {
 }
 .ak-agenda-card {
   display: grid;
-  grid-template-columns: 40% 1fr;
+  grid-template-columns: 36% 1fr;
   min-height: max(232px, calc(272 * var(--u)));
   overflow: hidden;
   animation: ak-card-in 300ms var(--ease-out) both;
@@ -1097,14 +1213,24 @@ h1.ak-display {
     transform: translateY(14px);
   }
 }
-.ak-agenda-card .ak-art {
-  align-self: end;
-  width: 100%;
-  transform-origin: 50% 100%;
-  transition: transform 300ms var(--ease-out);
+.ak-agenda-photo {
+  position: relative;
+  min-height: 100%;
+  overflow: hidden;
+  background: var(--sand);
+  border-right: 2.5px solid var(--brown);
 }
-.ak-agenda-card:hover .ak-art {
-  transform: scale(1.03);
+.ak-agenda-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+  transition: transform 400ms var(--ease-out);
+}
+.ak-agenda-card:hover .ak-agenda-photo img {
+  transform: scale(1.05);
 }
 .ak-agenda-body {
   display: flex;
@@ -1112,7 +1238,7 @@ h1.ak-display {
   align-items: flex-start;
   gap: 6px;
   min-width: 0;
-  padding: max(14px, calc(18 * var(--u))) max(14px, calc(18 * var(--u))) max(14px, calc(18 * var(--u))) 6px;
+  padding: max(14px, calc(18 * var(--u)));
 }
 .ak-chip {
   display: inline-flex;
@@ -1153,10 +1279,12 @@ h1.ak-display {
 }
 .ak-agenda-body .ak-btn {
   margin-top: auto;
+  max-width: 100%;
+  padding-inline: 0.9em;
 }
 .ak-note {
   font-size: var(--fs-small);
-  color: var(--cream-soft);
+  color: var(--ink-soft);
 }
 
 /* ------------------------------------------------------------------ */
@@ -1165,17 +1293,80 @@ h1.ak-display {
 
 .ak-clip {
   display: block;
-  border-radius: 22px;
+  overflow: hidden;
+  background: var(--paper);
+  border: 2.5px solid var(--brown);
+  border-radius: 20px;
+  box-shadow: 0 6px 0 var(--flame);
+  transform: rotate(var(--rot, 0deg));
   transition:
     transform 250ms var(--ease-out),
-    filter 250ms var(--ease-out);
+    box-shadow 250ms var(--ease-out);
 }
 .ak-clip:hover {
-  transform: translateY(-6px) rotate(-1.2deg) scale(1.02);
-  filter: drop-shadow(0 14px 0 rgba(62, 28, 16, 0.18));
+  transform: rotate(0deg) translateY(-6px) scale(1.02);
+  box-shadow: 0 11px 0 var(--flame);
 }
 .ak-clip:active {
-  transform: translateY(-1px) scale(0.99);
+  transform: rotate(0deg) translateY(-1px) scale(0.99);
+  box-shadow: 0 3px 0 var(--flame);
+}
+.ak-clip-media {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-bottom: 2.5px solid var(--brown);
+  background: #1d1428;
+}
+.ak-clip-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 400ms var(--ease-out);
+}
+.ak-clip:hover .ak-clip-media img {
+  transform: scale(1.05);
+}
+.ak-clip-play {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--orange);
+  color: var(--brown);
+  border: 2.5px solid var(--brown);
+  box-shadow: 0 3px 0 var(--brown);
+  transition: transform 200ms var(--ease-out);
+}
+.ak-clip:hover .ak-clip-play {
+  transform: scale(1.1);
+}
+.ak-clip-play svg {
+  width: 18px;
+  height: 18px;
+  margin-left: 2px;
+}
+.ak-clip-cap {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 16px 13px;
+  line-height: 1.15;
+}
+.ak-clip-cap small {
+  font-weight: 800;
+  font-size: calc(var(--fs-small) * 0.86);
+  color: var(--flame);
+}
+.ak-clip-cap strong {
+  font-weight: 900;
+  font-size: max(17px, calc(21 * var(--u)));
+  letter-spacing: -0.01em;
 }
 .ak-clips {
   display: grid;
@@ -1187,7 +1378,6 @@ h1.ak-display {
 }
 .ak-clip-slot--wide {
   grid-column: 1 / -1;
-  order: 3;
 }
 .ak-dashes-wrap {
   display: none;
@@ -1468,6 +1658,15 @@ a.ak-tile:hover,
 .ak-brand-tile--cta:hover {
   background: var(--orange-hi);
 }
+@media (max-width: 1099px) {
+  .ak-brand-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ak-brand-tile {
+    min-height: 128px;
+    padding: 16px 12px;
+  }
+}
 .ak-brand-tile--cta svg {
   width: 40px;
   height: 40px;
@@ -1480,10 +1679,10 @@ a.ak-tile:hover,
 .ak-tabs button {
   min-height: 44px;
   padding: 0 18px;
-  border: 2px solid rgba(251, 230, 195, 0.4);
+  border: 2px solid var(--brown);
   border-radius: 999px;
-  background: transparent;
-  color: var(--cream);
+  background: var(--paper);
+  color: var(--brown);
   font-weight: 800;
   font-size: var(--fs-small);
   cursor: pointer;
@@ -1494,14 +1693,15 @@ a.ak-tile:hover,
     transform 150ms var(--ease-out);
 }
 .ak-tabs button:hover {
-  border-color: var(--orange);
-  color: var(--orange);
+  border-color: var(--flame);
+  color: var(--flame);
   transform: translateY(-2px);
 }
 .ak-tabs button[aria-pressed="true"] {
   background: var(--orange);
-  border-color: var(--orange);
+  border-color: var(--brown);
   color: var(--brown);
+  box-shadow: 0 3px 0 var(--orange-deep);
 }
 .ak-detail {
   display: grid;
@@ -1517,6 +1717,9 @@ a.ak-tile:hover,
   color: var(--cream);
   border: 2px solid rgba(251, 230, 195, 0.14);
   box-shadow: 0 6px 0 var(--orange-deep);
+}
+.ak-sec .ak-detail-card .ak-copy {
+  color: var(--cream-soft);
 }
 .ak-board {
   display: grid;
@@ -1569,24 +1772,21 @@ a.ak-tile:hover,
 /* Footer                                                              */
 /* ------------------------------------------------------------------ */
 
+/* The footer is the last sheet, in brown. */
 .ak-foot {
+  --sheet-r: clamp(32px, 5.4vw, 72px);
   position: relative;
+  isolation: isolate;
+  margin-top: calc(-1 * var(--sheet-r));
+  border-radius: var(--sheet-r) var(--sheet-r) 0 0;
   background: var(--brown);
   color: var(--cream);
-}
-.ak-foot-wave {
-  position: absolute;
-  left: 0;
-  bottom: calc(100% - 1px);
-  display: block;
-  width: 100%;
-  height: clamp(28px, 4vw, 60px);
-  fill: var(--brown);
+  box-shadow: 0 -18px 38px -26px rgba(36, 16, 6, 0.7);
 }
 .ak-foot-inner {
   width: min(100% - 2 * var(--gutter), 1240px);
   margin: 0 auto;
-  padding: 30px 0 34px;
+  padding: calc(30px + var(--sheet-r) * 0.5) 0 34px;
 }
 .ak-foot-row {
   display: flex;
@@ -1735,25 +1935,16 @@ a.ak-tile:hover,
     --fs-small: max(13px, calc(15.5 * var(--u)));
     --fs-btn: max(15px, calc(18.5 * var(--u)));
     --btn-h: max(48px, calc(62 * var(--u)));
+    --sheet-r: max(40px, calc(72 * var(--u)));
+    --du: var(--u);
     height: calc(var(--sh) * var(--u));
     padding: 0;
-    background: none;
   }
   .ak-main > .ak-sec:first-child {
     padding-top: 0;
   }
-  .ak-flow-bg {
-    position: absolute;
-    left: 0;
-    top: 0;
-    z-index: 0;
+  .ak-deco--lg {
     display: block;
-    width: 100%;
-    height: calc(100% + 1px);
-    pointer-events: none;
-  }
-  .ak-seam {
-    display: none;
   }
   .ak-at {
     position: absolute;
@@ -1797,15 +1988,6 @@ a.ak-tile:hover,
   }
   .ak-brand-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  .ak-on-cream {
-    color: var(--brown);
-  }
-  .ak-on-cream .ak-copy {
-    color: var(--ink-soft);
-  }
-  .ak-on-brown {
-    color: var(--cream);
   }
 }
 

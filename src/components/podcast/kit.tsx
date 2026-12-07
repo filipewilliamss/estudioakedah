@@ -1,10 +1,6 @@
 import {
-  createContext,
   useCallback,
-  useContext,
   useEffect,
-  useId,
-  useMemo,
   useRef,
   useState,
   type CSSProperties,
@@ -16,7 +12,7 @@ import {
 } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { ArrowUpRight, Instagram, Menu, X, Youtube } from "lucide-react";
-import { MASTER_WIDTH, blobBack, blobHero, blobMid, ribbon } from "./flowPaths";
+import { Deco, type Piece } from "./deco";
 import { usePodcastMotion } from "./motion";
 import { ART_SIZE, INSTAGRAM, YOUTUBE, artSrc, scrollToId } from "./util";
 import "./podcast.css";
@@ -170,112 +166,46 @@ export function Button({
 }
 
 /* ------------------------------------------------------------------ */
-/* The infinite flow background                                        */
+/* Sections: stacked sheets                                            */
 /* ------------------------------------------------------------------ */
 
-export type Segment = { from: number; to: number; mirror?: boolean };
-const FlowContext = createContext<Segment[]>([{ from: 0, to: 6113 }]);
-
-export function FlowCanvas({ segments, children }: { segments: Segment[]; children: ReactNode }) {
-  return <FlowContext.Provider value={segments}>{children}</FlowContext.Provider>;
-}
-
-function FlowBg({ y0, y1 }: { y0: number; y1: number }) {
-  const segments = useContext(FlowContext);
-  const uid = useId().replace(/:/g, "");
-  const placed = useMemo(() => {
-    let at = 0;
-    return segments.map((segment, index) => {
-      const item = { ...segment, at, index };
-      at += segment.to - segment.from;
-      return item;
-    });
-  }, [segments]);
-  const visible = placed.filter((s) => s.at < y1 && s.at + (s.to - s.from) > y0);
-  return (
-    <svg
-      className="ak-flow-bg"
-      viewBox={`0 ${y0} ${MASTER_WIDTH} ${y1 - y0}`}
-      preserveAspectRatio="none"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <defs>
-        <linearGradient id={`${uid}r`} gradientUnits="userSpaceOnUse" x1="720" y1="0" x2="0" y2="960">
-          <stop offset="0" stopColor="#f17122" />
-          <stop offset="0.38" stopColor="#f98028" />
-          <stop offset="0.68" stopColor="#e9621c" />
-          <stop offset="1" stopColor="#fa7a25" />
-        </linearGradient>
-        {visible.map((s) => (
-          <clipPath id={`${uid}c${s.index}`} key={s.index}>
-            <rect x="0" y={s.from} width={MASTER_WIDTH} height={s.to - s.from} />
-          </clipPath>
-        ))}
-      </defs>
-      {visible.map((s) => (
-        <g key={s.index} transform={`translate(0 ${s.at - s.from})`}>
-          <g clipPath={`url(#${uid}c${s.index})`}>
-            <g transform={s.mirror ? `translate(${MASTER_WIDTH} 0) scale(-1 1)` : undefined}>
-              <path className="ak-flow-brown" d={blobHero} />
-              <path fill={`url(#${uid}r)`} d={ribbon} />
-              <path className="ak-flow-brown" d={blobMid} />
-              <path className="ak-flow-brown" d={blobBack} />
-            </g>
-          </g>
-        </g>
-      ))}
-    </svg>
-  );
-}
-
-type Tone = "light" | "dark";
+export type Tone = "cream" | "paper" | "sand" | "peach";
 
 /**
- * A section of the illustrated canvas. On desktop it is a slice [y0, y1]
- * of the page's flow background, so neighbouring sections continue each
- * other's shapes. On smaller screens it falls back to a solid tone with a
- * curved seam into the next section.
+ * A section of the page: a sheet in one of the beige tones that slides over
+ * the previous one with rounded top corners, so every section reads as its
+ * own block. Its shapes (deco) sit behind the content and move with the
+ * scroll. On desktop the section is h design units tall and its content is
+ * placed with At; on smaller screens the content stacks.
  */
-export function FlowSection({
+export function Section({
   id,
-  y,
+  h,
   tone,
-  next,
+  deco = [],
   label,
   className = "",
   children,
 }: {
   id?: string;
-  y: [number, number];
+  h: number;
   tone: Tone;
-  next?: Tone | "footer";
+  deco?: Piece[];
   label?: string;
   className?: string;
   children: ReactNode;
 }) {
-  const [y0, y1] = y;
   return (
     <section
       id={id}
       className={`ak-sec ak-tone-${tone} ${className}`}
-      style={{ "--sh": y1 - y0 } as CSSProperties}
+      style={{ "--sh": h } as CSSProperties}
       data-scene
       aria-label={label}
     >
-      <FlowBg y0={y0} y1={y1} />
+      {deco.length > 0 && <Deco pieces={deco} />}
       {children}
-      {next && next !== tone && <Seam to={next} ribbon={tone === "dark" && next === "light"} />}
     </section>
-  );
-}
-
-function Seam({ to, ribbon: withRibbon }: { to: Tone | "footer"; ribbon?: boolean }) {
-  return (
-    <svg className={`ak-seam ak-seam--${to}`} viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true">
-      {withRibbon && <path className="ak-seam-ribbon" d="M0 22C70 4 140 44 220 30S340 6 400 20V60H0Z" />}
-      <path className="ak-seam-fill" d="M0 34C80 14 150 54 230 40S350 18 400 32V60H0Z" />
-    </svg>
   );
 }
 
@@ -401,43 +331,48 @@ function Header() {
 
   return (
     <>
+      {/* The logo sits on the page's top-left corner and scrolls away with
+          the opening section; only the navigation pill stays pinned. */}
       <header className={`ak-top${scrolled ? " is-scrolled" : ""}`}>
-        <div className="ak-pill">
-          <Link to="/podcast" className="ak-pill-logo" aria-label="Akedah Podcast — início">
-            <img src={artSrc("logo-cream")} alt="Akedah Podcast" width={520} height={184} />
-          </Link>
-          <nav
-            ref={navRef}
-            className="ak-nav"
-            aria-label="Navegação do podcast"
-            onPointerLeave={() => moveBubble(null)}
-            onBlur={(e) => {
-              if (!e.currentTarget.contains(e.relatedTarget as Node)) moveBubble(null);
-            }}
-          >
-            <span className="ak-nav-bubble" aria-hidden="true" />
-            {NAV.map((item) => renderLink(item))}
-          </nav>
-          <a
-            className="ak-pill-yt"
-            href={YOUTUBE}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Canal do Akedah Podcast no YouTube"
-          >
-            <Youtube aria-hidden="true" />
-          </a>
-          <button
-            ref={menuBtn}
-            type="button"
-            className="ak-menu-btn"
-            aria-expanded={open}
-            aria-controls="ak-menu-panel"
-            aria-label={open ? "Fechar menu" : "Abrir menu"}
-            onClick={() => setOpen((v) => !v)}
-          >
-            {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
-          </button>
+        <Link to="/podcast" className="ak-brand" aria-label="Akedah Podcast — início">
+          <img className="ak-brand-dark" src={artSrc("logo-brown")} alt="Akedah Podcast" width={520} height={184} />
+          <img className="ak-brand-light" src={artSrc("logo-cream")} alt="" width={520} height={184} />
+        </Link>
+        <div className="ak-bar">
+          <div className="ak-pill">
+            <nav
+              ref={navRef}
+              className="ak-nav"
+              aria-label="Navegação do podcast"
+              onPointerLeave={() => moveBubble(null)}
+              onBlur={(e) => {
+                if (!e.currentTarget.contains(e.relatedTarget as Node)) moveBubble(null);
+              }}
+            >
+              <span className="ak-nav-bubble" aria-hidden="true" />
+              {NAV.map((item) => renderLink(item))}
+            </nav>
+            <a
+              className="ak-pill-yt"
+              href={YOUTUBE}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Canal do Akedah Podcast no YouTube"
+            >
+              <Youtube aria-hidden="true" />
+            </a>
+            <button
+              ref={menuBtn}
+              type="button"
+              className="ak-menu-btn"
+              aria-expanded={open}
+              aria-controls="ak-menu-panel"
+              aria-label={open ? "Fechar menu" : "Abrir menu"}
+              onClick={() => setOpen((v) => !v)}
+            >
+              {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+            </button>
+          </div>
         </div>
       </header>
       <div id="ak-menu-panel" ref={panelRef} className={`ak-panel${open ? " is-open" : ""}`} hidden={!open}>
@@ -458,9 +393,6 @@ function Header() {
 function Footer() {
   return (
     <footer className="ak-foot">
-      <svg className="ak-foot-wave" viewBox="0 0 1342 70" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0 40C180 8 330 58 520 36S880 0 1060 22 1270 44 1342 24V70H0Z" />
-      </svg>
       <div className="ak-foot-inner">
         <div className="ak-foot-row">
           <Link to="/podcast" className="ak-foot-logo" aria-label="Akedah Podcast — início">
@@ -498,7 +430,7 @@ function Footer() {
 /* Shell                                                               */
 /* ------------------------------------------------------------------ */
 
-export function PodcastShell({ children, segments }: { children: ReactNode; segments: Segment[] }) {
+export function PodcastShell({ children }: { children: ReactNode }) {
   const { pathname, hash } = useLocation();
   const rootRef = useRef<HTMLDivElement>(null);
   usePodcastMotion(rootRef, pathname);
@@ -532,11 +464,9 @@ export function PodcastShell({ children, segments }: { children: ReactNode; segm
         Pular para o conteúdo
       </a>
       <Header />
-      <FlowCanvas segments={segments}>
-        <main id="ak-main" className="ak-main" tabIndex={-1}>
-          {children}
-        </main>
-      </FlowCanvas>
+      <main id="ak-main" className="ak-main" tabIndex={-1}>
+        {children}
+      </main>
       <Footer />
     </div>
   );

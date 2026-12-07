@@ -21,15 +21,19 @@ afterEach(() => {
 });
 
 describe("Illustrated system: real elements, not pictures with hotspots", () => {
-  it("builds every section from live elements over the vector flow background", () => {
+  it("builds every section as its own sheet with live elements and vector shapes", () => {
     const { container } = mount(<Podcast />);
-    // No section is a flat screenshot: backgrounds are inline SVG shapes.
     expect(container.querySelector("[class*='ak-reference']")).toBeNull();
     const sections = Array.from(container.querySelectorAll("main > section"));
     for (const section of sections) {
-      expect(section.querySelector(":scope > svg.ak-flow-bg path")).not.toBeNull();
+      // A beige sheet tone, its own vector shapes behind the content, and a real heading.
+      expect(section.className).toMatch(/ak-tone-(cream|paper|sand|peach)/);
+      expect(section.querySelector(":scope > .ak-decos svg")).not.toBeNull();
       expect(section.querySelector("h1, h2")).not.toBeNull();
     }
+    // Neighbouring sections never share a tone, so each one reads as its own block.
+    const tones = sections.map((s) => s.className.match(/ak-tone-\w+/)?.[0]);
+    tones.slice(1).forEach((tone, i) => expect(tone).not.toBe(tones[i]));
     // Illustrations are separate pieces from the art kit.
     const art = Array.from(container.querySelectorAll("img.ak-art")).map((img) => img.getAttribute("src"));
     expect(art).toEqual(
@@ -37,7 +41,6 @@ describe("Illustrated system: real elements, not pictures with hotspots", () => 
         "/akedah/art/hosts-hero.webp",
         "/akedah/art/tv.svg",
         "/akedah/art/calendar.svg",
-        "/akedah/art/clip-duo.svg",
         "/akedah/art/hosts-words.webp",
         "/akedah/art/icon-stopwatch.svg",
         "/akedah/art/backstage.webp",
@@ -47,11 +50,15 @@ describe("Illustrated system: real elements, not pictures with hotspots", () => 
     );
   });
 
-  it("shows a brown header pill with the logo and the site's sections", () => {
+  it("puts the logo on the page corner and the sections in a pinned pill", () => {
     mount(<Podcast />);
     const banner = screen.getByRole("banner");
-    expect(within(banner).getByRole("img", { name: "Akedah Podcast" })).toHaveAttribute("src", "/akedah/art/logo-cream.webp");
+    const home = within(banner).getByRole("link", { name: "Akedah Podcast — início" });
+    expect(home).toHaveAttribute("href", "/podcast");
+    expect(home.closest(".ak-pill")).toBeNull();
+    expect(within(home).getByRole("img", { name: "Akedah Podcast" })).toHaveAttribute("src", "/akedah/art/logo-brown.webp");
     const nav = within(banner).getByRole("navigation", { name: "Navegação do podcast" });
+    expect(nav.closest(".ak-pill")).not.toBeNull();
     expect(within(nav).getAllByRole("link").map((a) => a.textContent)).toEqual([
       "Ao vivo",
       "Agenda",
@@ -97,8 +104,10 @@ describe("Akedah Podcast home", () => {
   it("plays the episode inside the illustrated television and closes it", () => {
     const { container } = mount(<Podcast />);
     expect(container.querySelector("iframe")).toBeNull();
-    fireEvent.click(screen.getByRole("button", { name: "Reproduzir episódio com Daniel Silva" }));
-    expect(screen.getByTitle("Akedah Podcast — episódio com Daniel Silva")).toHaveAttribute(
+    // The screen shows a real photo from the recording, not an illustration.
+    expect(container.querySelector(".ak-tv-poster img")).toHaveAttribute("src", expect.stringContaining("i.ytimg.com/vi/"));
+    fireEvent.click(screen.getByRole("button", { name: "Reproduzir episódio com Letícia Silva" }));
+    expect(screen.getByTitle("Podcast Akedah #161 · Ao vivo")).toHaveAttribute(
       "src",
       expect.stringContaining("/embed/nAcTWvqdc-E"),
     );
@@ -110,13 +119,44 @@ describe("Akedah Podcast home", () => {
   it("starts the episode from the hero's watch button", () => {
     mount(<Podcast />);
     fireEvent.click(screen.getByRole("link", { name: /Assistir ao vivo/ }));
-    expect(screen.getByTitle("Akedah Podcast — episódio com Daniel Silva")).toBeInTheDocument();
+    expect(screen.getByTitle("Podcast Akedah #161 · Ao vivo")).toBeInTheDocument();
+  });
+
+  it("shows the guest's real photo and the channel numbers under the TV", () => {
+    const fetchSpy = vi.spyOn(globalThis, "fetch");
+    const { container } = mount(<Podcast />);
+    const guest = within(container.querySelector(".ak-guest") as HTMLElement);
+    expect(guest.getByRole("img", { name: "Foto de Letícia Silva" })).toHaveAttribute("src", "/akedah/photos/leticia-silva.webp");
+    const stats = within(screen.getByLabelText("Números do canal no YouTube"));
+    expect(stats.getByLabelText("446")).toBeInTheDocument();
+    expect(stats.getByText("inscritos no canal")).toBeInTheDocument();
+    expect(stats.getByLabelText("20")).toBeInTheDocument();
+    expect(stats.getByText("curtidas no episódio")).toBeInTheDocument();
+    expect(stats.getByRole("link", { name: "Inscrever-se" })).toHaveAttribute(
+      "href",
+      "https://www.youtube.com/@PodcastAkedah?sub_confirmation=1",
+    );
+    // Without an API key nothing is requested: the snapshot is shown.
+    expect(fetchSpy).not.toHaveBeenCalled();
+  });
+
+  it("shows real cuts from the channel as thumbnail cards", () => {
+    const { container } = mount(<Podcast />);
+    const cuts = within(container.querySelector("#cortes") as HTMLElement);
+    const card = cuts.getByRole("link", { name: "Assistir no YouTube: Em poucas palavras com Paulo Dias" });
+    expect(card).toHaveAttribute("href", "https://www.youtube.com/watch?v=QOE1teMp1yk");
+    expect(card.querySelector("img")).toHaveAttribute("src", "https://i.ytimg.com/vi/QOE1teMp1yk/maxresdefault.jpg");
+    expect(cuts.getAllByRole("link", { name: /^Assistir no YouTube: Em poucas palavras/ })).toHaveLength(3);
   });
 
   it("lets visitors move forward and backward through the agenda", () => {
     const { container } = mount(<Podcast />);
     const agenda = within(container.querySelector("#calendario") as HTMLElement);
     expect(agenda.getByRole("heading", { name: "Daniel Silva" })).toBeInTheDocument();
+    expect(agenda.getByRole("img", { name: "Foto de Camila Vasconcelos" })).toHaveAttribute(
+      "src",
+      expect.stringContaining("images.unsplash.com"),
+    );
     expect(agenda.getByText("1 / 4")).toBeInTheDocument();
     fireEvent.click(agenda.getByRole("button", { name: "Próximos convidados" }));
     expect(agenda.getByRole("heading", { name: "Mariana Bittencourt" })).toBeInTheDocument();

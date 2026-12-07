@@ -3,8 +3,8 @@ import { ArrowRight, Instagram, Mail, Plus } from "lucide-react";
 import SEO from "@/components/SEO";
 import { sponsorsData } from "@/data/podcast-sponsors";
 import { AKEDAH_EMAIL, WHATSAPP_URL } from "@/data/services";
-import { Art, At, Button, Decor, FlowSection, Line, PodcastShell, Tag } from "@/components/podcast/kit";
-import { YOUTUBE } from "@/components/podcast/util";
+import { Art, At, Button, Decor, Line, PodcastShell, Section, Tag } from "@/components/podcast/kit";
+import { ClipFan } from "@/components/podcast/media";
 import { Stage } from "@/components/podcast/stage";
 
 const SPONSOR_WHATSAPP = `${WHATSAPP_URL}?text=${encodeURIComponent("Olá, tenho interesse em patrocinar o Akedah Podcast.")}`;
@@ -14,13 +14,23 @@ export default function PodcastSponsors() {
   const sponsor = sponsorsData[active];
 
   return (
-    <PodcastShell segments={[{ from: 0, to: 3100 }]}>
+    <PodcastShell>
       <SEO
         title="Patrocinadores | Akedah Podcast"
         description="Conheça as marcas que apoiam as conversas do Akedah Podcast e descubra como ser um patrocinador."
       />
 
-      <FlowSection id="vitrine" y={[0, 840]} tone="dark" next="light">
+      <Section
+        id="vitrine"
+        h={840}
+        tone="cream"
+        deco={[
+          { s: "blob", c: "sand", x: 730, y: 110, w: 620, drift: 50, spin: 10 },
+          { s: "pebble", c: "brown", x: -150, y: -150, w: 360, b: true, r: 20, drift: 70, spin: 24 },
+          { s: "stripes", c: "orange", x: 640, y: 130, w: 84, drift: 90, spin: 40, lg: true },
+          { s: "dots", c: "flame", x: 1160, y: 130, w: 110, b: true, drift: 60 },
+        ]}
+      >
         <At x={78} y={176} w={600} className="ak-stack ak-hero-copy">
           <span data-reveal="rise" data-at="0">
             <Tag>Patrocinadores</Tag>
@@ -47,10 +57,19 @@ export default function PodcastSponsors() {
         </At>
         <Decor name="trophy" x={940} y={640} w={46} rot={18} delay={0.9} />
         <Decor name="star" x={1220} y={630} w={78} delay={1} />
-      </FlowSection>
+      </Section>
 
-      <FlowSection id="marcas" y={[840, 1440]} tone="light" next="dark">
-        <At x={93} y={40} w={760} className="ak-stack">
+      <Section
+        id="marcas"
+        h={720}
+        tone="paper"
+        deco={[
+          { s: "bean", c: "cream", x: 700, y: -60, w: 700, drift: 40, spin: 6 },
+          { s: "ring", c: "orange", x: 1220, y: 60, w: 84, drift: 80, spin: 30 },
+          { s: "blob", c: "orange", x: -60, y: -40, w: 190, b: true, drift: 70, spin: 20 },
+        ]}
+      >
+        <At x={93} y={80} w={760} className="ak-stack">
           <h2 className="ak-display" data-reveal="lines" data-at="0">
             <Line>Marcas parceiras.</Line>
           </h2>
@@ -58,7 +77,7 @@ export default function PodcastSponsors() {
             Escolha uma marca para ver o que ela faz e como chega até você.
           </p>
         </At>
-        <At x={93} y={200} w={1160} className="ak-wide" data-reveal="stagger" data-at="0.3">
+        <At x={93} y={240} w={1160} className="ak-wide" data-reveal="stagger" data-at="0.3">
           <div className="ak-tiles ak-brand-grid">
             {sponsorsData.map((item, i) => (
               <a
@@ -78,15 +97,24 @@ export default function PodcastSponsors() {
             </a>
           </div>
         </At>
-      </FlowSection>
+      </Section>
 
-      <FlowSection id="detalhes" y={[1440, 2400]} tone="dark" next="light">
-        <At x={96} y={236} w={620} className="ak-stack">
+      <Section
+        id="detalhes"
+        h={1110}
+        tone="sand"
+        deco={[
+          { s: "blob", c: "cream", x: 760, y: 20, w: 560, drift: 50, spin: 8 },
+          { s: "ribbon", x: -240, y: -70, w: 820, r: 4, drift: 40, lg: true },
+          { s: "pebble", c: "brown", x: 1180, y: -150, w: 280, b: true, r: -30, drift: 70, spin: 28 },
+        ]}
+      >
+        <At x={96} y={250} w={620} className="ak-stack">
           <h2 className="ak-display" data-reveal="lines" data-at="0">
             <Line>Cada marca,</Line> <Line>uma história.</Line>
           </h2>
         </At>
-        <At x={96} y={400} w={1150} className="ak-wide" data-reveal="rise" data-at="0.25">
+        <At x={96} y={420} w={1150} className="ak-wide" data-reveal="rise" data-at="0.25">
           <nav className="ak-tabs" aria-label="Selecionar patrocinador">
             {sponsorsData.map((item, i) => (
               <button key={item.id} type="button" aria-pressed={active === i} onClick={() => setActive(i)}>
@@ -95,7 +123,7 @@ export default function PodcastSponsors() {
             ))}
           </nav>
         </At>
-        <At x={96} y={480} w={1150} className="ak-wide" data-reveal="rise" data-at="0.35">
+        <At x={96} y={500} w={1150} className="ak-wide" data-reveal="rise" data-at="0.35">
           <div className="ak-detail ak-detail-card" key={sponsor.id} aria-live="polite">
             <div className="ak-board">
               <img src={sponsor.logo} alt={sponsor.logoAlt} />
@@ -117,14 +145,23 @@ export default function PodcastSponsors() {
             </div>
           </div>
         </At>
-        <At x={930} y={120} w={300} className="ak-prop" data-depth="0.15">
+        <At x={930} y={130} w={300} className="ak-prop" data-depth="0.15">
           <Art name="icon-youtube" alt="" data-reveal="drop" data-at="0.1" />
         </At>
-        <Decor name="star" x={1250} y={330} w={58} delay={0.8} />
-      </FlowSection>
+        <Decor name="star" x={1250} y={340} w={58} delay={0.8} />
+      </Section>
 
-      <FlowSection id="seja-patrocinador" y={[2400, 3100]} tone="light" next="footer">
-        <At x={85} y={110} w={520} className="ak-stack">
+      <Section
+        id="seja-patrocinador"
+        h={760}
+        tone="cream"
+        deco={[
+          { s: "blob", c: "sand", x: 600, y: 40, w: 700, drift: 50, spin: 8 },
+          { s: "ribbon", x: -260, y: 30, w: 820, b: true, r: 4, drift: 50 },
+          { s: "stripes", c: "orange", x: 520, y: 80, w: 96, drift: 90, spin: 40, lg: true },
+        ]}
+      >
+        <At x={85} y={130} w={520} className="ak-stack">
           <span data-reveal="rise" data-at="0">
             <Tag>Faça parte</Tag>
           </span>
@@ -144,24 +181,8 @@ export default function PodcastSponsors() {
             </Button>
           </div>
         </At>
-        <At x={597} y={60} w={660} h={571} className="ak-clips" data-reveal="fan" data-at="0.1">
-          <At x={0} y={289} w={577} className="ak-clip-slot ak-clip-slot--wide" data-fx="0" data-fy="-80" data-fr="6">
-            <a className="ak-clip" href={YOUTUBE} target="_blank" rel="noopener noreferrer" aria-label="Ver onde as marcas aparecem: cortes no YouTube">
-              <Art name="clip-duo" />
-            </a>
-          </At>
-          <At x={9} y={37} w={278} className="ak-clip-slot" data-fx="150" data-fy="140" data-fr="14">
-            <a className="ak-clip" href={YOUTUBE} target="_blank" rel="noopener noreferrer" aria-label="Cortes com a apresentadora no YouTube">
-              <Art name="clip-host" />
-            </a>
-          </At>
-          <At x={360} y={0} w={300} className="ak-clip-slot" data-fx="-170" data-fy="160" data-fr="-14">
-            <a className="ak-clip" href={YOUTUBE} target="_blank" rel="noopener noreferrer" aria-label="Cortes com o apresentador no YouTube">
-              <Art name="clip-guest" />
-            </a>
-          </At>
-        </At>
-      </FlowSection>
+        <ClipFan x={610} y={90} />
+      </Section>
     </PodcastShell>
   );
 }

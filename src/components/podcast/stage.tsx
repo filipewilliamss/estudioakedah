@@ -1,4 +1,5 @@
 import { useId } from "react";
+import { band, taper, type Seg } from "./geometry";
 import { ART_SIZE } from "./util";
 
 /*
@@ -91,9 +92,6 @@ const PAD_BOTTOM = 0.16; // fraction below it
  * height (right under the sound waves), passes behind the second host and
  * curls up behind their back to a point.
  */
-type Pt = [number, number];
-type Seg = [Pt, Pt, Pt, Pt];
-
 const RIBBON_WIDTH = 92;
 
 function centreLine(d: number, tail: boolean): Seg[] {
@@ -110,50 +108,8 @@ function centreLine(d: number, tail: boolean): Seg[] {
   ];
 }
 
-function bez([p0, p1, p2, p3]: Seg, t: number): Pt {
-  const u = 1 - t;
-  const a = u * u * u, b = 3 * u * u * t, c = 3 * u * t * t, e = t * t * t;
-  return [a * p0[0] + b * p1[0] + c * p2[0] + e * p3[0], a * p0[1] + b * p1[1] + c * p2[1] + e * p3[1]];
-}
-
 function ribbonPath(d: number, tail: boolean) {
-  const pts: Pt[] = [];
-  const segs = centreLine(d, tail);
-  segs.forEach((seg, i) => {
-    for (let k = i === 0 ? 0 : 1; k <= 28; k++) pts.push(bez(seg, k / 28));
-  });
-  const n = pts.length;
-  const width = (u: number) => {
-    const start = tail ? 0.4 + 0.6 * Math.min(1, u / 0.1) : 0.3 + 0.7 * Math.min(1, u / 0.14);
-    const end = u < 0.76 ? 1 : Math.pow(Math.max(0, 1 - (u - 0.76) / 0.24), 0.75);
-    return RIBBON_WIDTH * Math.min(start, end);
-  };
-  const left: string[] = [];
-  const right: string[] = [];
-  for (let i = 0; i < n; i++) {
-    const a = pts[Math.max(0, i - 1)];
-    const b = pts[Math.min(n - 1, i + 1)];
-    const len = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
-    const nx = -(b[1] - a[1]) / len;
-    const ny = (b[0] - a[0]) / len;
-    const h = width(i / (n - 1)) / 2;
-    const [x, y] = pts[i];
-    left.push(`${(x + nx * h).toFixed(1)} ${(y + ny * h).toFixed(1)}`);
-    right.push(`${(x - nx * h).toFixed(1)} ${(y - ny * h).toFixed(1)}`);
-  }
-  return `M${left.join("L")}L${right.reverse().join("L")}Z`;
-}
-
-/* Cream backdrop behind the hosts, shown only where a scene stacks on a
-   solid brown section (tablet and phone), so dark hair keeps its outline. */
-function haloPath(d: number) {
-  return [
-    `M-50 ${0.55 * d}`,
-    `C-50 ${0.15 * d} 200 -60 480 -60`,
-    `C780 -60 1050 ${0.05 * d} 1050 ${0.45 * d}`,
-    `C1050 ${0.85 * d} 800 ${d + 60} 500 ${d + 60}`,
-    `C200 ${d + 60} -50 ${0.95 * d} -50 ${0.55 * d}Z`,
-  ].join("");
+  return band(centreLine(d, tail), tail ? taper(RIBBON_WIDTH, 0.4, 0.1, 0.76) : taper(RIBBON_WIDTH, 0.3, 0.14, 0.76));
 }
 
 function arc(cx: number, cy: number, r: number, from = -152, to = -28) {
@@ -173,7 +129,7 @@ function sparkPath([x, y, s]: Spark) {
 /**
  * flip: the ribbon rises on the left instead (for scenes on the left side).
  * tail: false hides the ribbon's low end behind the first host, for scenes
- * where it would run into the flow background's own ribbon.
+ * where the loop would crowd the text next to them.
  */
 export function Stage({
   art,
@@ -224,7 +180,6 @@ export function Stage({
           </linearGradient>
         </defs>
         <g transform={mirror}>
-          <path className="ak-stage-halo" d={haloPath(spec.desk)} />
           <path className="ak-stage-edge" d={ribbon} transform="translate(12 16)" />
           <path fill={`url(#${uid}g)`} d={ribbon} />
         </g>

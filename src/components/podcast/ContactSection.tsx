@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { ArrowRight } from "lucide-react";
 import { AKEDAH_EMAIL, WHATSAPP_URL } from "@/data/services";
-import { Art, At, Decor, FlowSection, Line, Tag } from "./kit";
+import { Art, At, Line, Section, Tag } from "./kit";
 import { Stage } from "./stage";
 
 type Field = "name" | "email" | "subject" | "message";
@@ -20,9 +20,10 @@ function validate(data: FormData): Partial<Record<Field, string>> {
 
 /**
  * "Vamos conversar?" — the closing scene of the home page and the opening
- * scene of the contact page. It sits on the master canvas slice 5260–6000.
+ * scene of the contact page (page), where it starts lower to clear the logo
+ * and the navigation.
  */
-export function ContactSection({ page = false, y = [5260, 6000] }: { page?: boolean; y?: [number, number] }) {
+export function ContactSection({ page = false }: { page?: boolean }) {
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
   const [prepared, setPrepared] = useState(false);
   const Heading = page ? "h1" : "h2";
@@ -76,9 +77,19 @@ export function ContactSection({ page = false, y = [5260, 6000] }: { page?: bool
   };
 
   return (
-    <FlowSection id="contato" y={y} tone="light" next="footer" label="Vamos conversar?">
-      {/* As the page's opening scene it starts lower, clear of the header. */}
-      <At x={100} y={page ? 118 : 84} w={560} className="ak-stack">
+    <Section
+      id="contato"
+      h={page ? 900 : 860}
+      tone="cream"
+      label="Vamos conversar?"
+      deco={[
+        { s: "bean", c: "sand", x: -90, y: 0, w: 780, b: true, drift: 40, spin: 6 },
+        { s: "ribbon", x: 600, y: -30, w: 840, b: true, flip: true, r: 4, drift: 40 },
+        { s: "pebble", c: "brown", x: 1210, y: -70, w: 230, b: true, r: -20, drift: 70, spin: 26 },
+        { s: "stripes", c: "orange", x: 560, y: page ? 150 : 110, w: 96, drift: 90, spin: 40, lg: true },
+      ]}
+    >
+      <At x={100} y={page ? 160 : 110} w={560} className="ak-stack">
         <span data-reveal="rise" data-at="0">
           <Tag>Contato</Tag>
         </span>
@@ -89,7 +100,7 @@ export function ContactSection({ page = false, y = [5260, 6000] }: { page?: bool
           Ideias, parcerias ou uma boa história. O próximo papo pode começar com você.
         </p>
       </At>
-      <At x={742} y={page ? 100 : 56} w={530} as="div" data-reveal="rise" data-at="0.25">
+      <At x={742} y={page ? 120 : 80} w={530} as="div" data-reveal="rise" data-at="0.25">
         <form className="ak-card ak-form" onSubmit={submit} noValidate aria-label="Contato por e-mail">
           {field("name")}
           {field("email", "email")}
@@ -111,11 +122,10 @@ export function ContactSection({ page = false, y = [5260, 6000] }: { page?: bool
           </a>
         </form>
       </At>
-      <At x={70} y={page ? 436 : 386} w={530} data-depth="0.08">
+      <At x={80} y={page ? 486 : 400} w={page ? 460 : 490} data-depth="0.08">
         <Stage art="hosts-contact" flip at={0.45} />
         <Art name="hosts-contact" alt="Apresentadores do Akedah Podcast trocando mensagens e ideias" data-reveal="art" data-at="0.3" />
       </At>
-      {!page && <Decor name="contact-sun" x={1176} y={-170} w={168} rot={0} depth={0.25} />}
-    </FlowSection>
+    </Section>
   );
 }
