@@ -139,13 +139,6 @@ const builders: Record<string, Build> = {
     }),
   stagger: (el) =>
     gsap.from(el.children, { y: 34, autoAlpha: 0, duration: 0.9, ease: "expo.out", stagger: 0.1 }),
-  // Two halves of one illustration move toward each other: the handshake.
-  meet: (el) => {
-    const tl = gsap.timeline();
-    tl.from(el.querySelector('[data-half="l"]'), { xPercent: -7, autoAlpha: 0, duration: 1.3, ease: "expo.out" }, 0);
-    tl.from(el.querySelector('[data-half="r"]'), { xPercent: 7, autoAlpha: 0, duration: 1.3, ease: "expo.out" }, 0);
-    return tl;
-  },
 };
 
 export function usePodcastMotion(rootRef: RefObject<HTMLElement>, key: string) {

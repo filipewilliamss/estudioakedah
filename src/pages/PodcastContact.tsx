@@ -130,7 +130,7 @@ export default function PodcastContact() {
           <Stage art="backstage" flip at={0.45} />
           <Art
             name="backstage"
-            alt="O estúdio ilustrado: câmera no tripé, luz e os apresentadores na mesa de som"
+            alt="O estúdio ilustrado: câmera no tripé, luz, uma convidada ao microfone e o apresentador na mesa de som"
             data-reveal="art"
             data-at="0.3"
           />

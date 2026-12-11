@@ -50,10 +50,15 @@ export default function PodcastSponsors() {
             </Button>
           </div>
         </At>
-        <At x={690} y={190} w={630} className="ak-meet" data-reveal="meet" data-at="0.2">
+        <At x={690} y={190} w={630} data-depth="0.12">
           <Stage art="hosts-sponsors" tail={false} at={0.45} />
-          <Art name="hosts-sponsors" eager data-half="l" alt="Apresentadores do Akedah Podcast fechando uma parceria com um aperto de mão" />
-          <Art name="hosts-sponsors" eager data-half="r" />
+          <Art
+            name="hosts-sponsors"
+            eager
+            alt="O apresentador do Akedah Podcast estendendo a mão para um novo parceiro"
+            data-reveal="art"
+            data-at="0.2"
+          />
         </At>
         <Decor name="trophy" x={940} y={640} w={46} rot={18} delay={0.9} />
         <Decor name="star" x={1220} y={630} w={78} delay={1} />

@@ -163,7 +163,7 @@ export default function Podcast() {
           <Art
             name="hosts-hero"
             eager
-            alt="Apresentadores do Akedah Podcast conversando ao microfone, envolvidos por uma fita laranja"
+            alt="O apresentador do Akedah Podcast falando ao microfone, envolvido por uma fita laranja"
             data-reveal="art"
             data-at="0.2"
           />
@@ -308,7 +308,7 @@ export default function Podcast() {
           <Stage art="hosts-words" at={0.3} />
           <Art
             name="hosts-words"
-            alt="Apresentadora e apresentador conversando diante de um microfone"
+            alt="O apresentador do Akedah Podcast explicando uma ideia ao microfone"
             data-reveal="art"
             data-at="0.15"
           />
@@ -366,7 +366,7 @@ export default function Podcast() {
           <Stage art="backstage" at={0.35} />
           <Art
             name="backstage"
-            alt="Bastidores ilustrados: câmera no tripé, luz de estúdio e os apresentadores na mesa de som"
+            alt="Bastidores ilustrados: câmera no tripé, luz de estúdio, uma convidada ao microfone e o apresentador na mesa de som"
             data-reveal="art-right"
             data-at="0.2"
           />
@@ -402,10 +402,14 @@ export default function Podcast() {
             </Button>
           </span>
         </At>
-        <At x={670} y={100} w={620} className="ak-meet" data-reveal="meet" data-at="0.15">
+        <At x={690} y={96} w={590} data-depth="0.1">
           <Stage art="hosts-sponsors" at={0.4} />
-          <Art name="hosts-sponsors" data-half="l" alt="Apresentadores do Akedah Podcast fechando uma parceria com um aperto de mão" />
-          <Art name="hosts-sponsors" data-half="r" />
+          <Art
+            name="hosts-sponsors"
+            alt="O apresentador do Akedah Podcast estendendo a mão para um novo parceiro"
+            data-reveal="art"
+            data-at="0.15"
+          />
         </At>
       </Section>
 

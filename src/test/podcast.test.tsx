@@ -50,6 +50,21 @@ describe("Illustrated system: real elements, not pictures with hotspots", () => 
     );
   });
 
+  it("presents a single host in every illustration", () => {
+    const pages: [ReactElement, string][] = [
+      [<Podcast />, "/podcast"],
+      [<PodcastAbout />, "/podcast/sobre"],
+      [<PodcastSponsors />, "/podcast/patrocinadores"],
+      [<PodcastContact />, "/podcast/contato"],
+    ];
+    for (const [ui, path] of pages) {
+      const { container, unmount } = mount(ui, path);
+      const alts = Array.from(container.querySelectorAll("img.ak-art")).map((img) => img.getAttribute("alt") ?? "");
+      for (const alt of alts) expect(alt).not.toMatch(/apresentadora|apresentadores/i);
+      unmount();
+    }
+  });
+
   it("puts the logo on the page corner and the sections in a pinned pill", () => {
     mount(<Podcast />);
     const banner = screen.getByRole("banner");

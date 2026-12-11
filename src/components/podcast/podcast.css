@@ -1385,9 +1385,6 @@ h1.ak-display {
 .ak-steps > .ak-at {
   margin: 0;
 }
-.ak-meet .ak-art[data-half="r"] {
-  pointer-events: none;
-}
 
 /* ------------------------------------------------------------------ */
 /* Process icons (bastidores)                                          */
@@ -1416,23 +1413,6 @@ h1.ak-display {
   stroke-width: 3;
   stroke-linecap: round;
   stroke-dasharray: 7 9;
-}
-
-/* Two halves of the handshake illustration */
-.ak-meet {
-  position: relative;
-}
-.ak-meet .ak-art + .ak-art {
-  position: absolute;
-  inset: 0;
-}
-/* Split through the handshake (49.5%). The halves overlap a little so no
-   hairline shows once they meet. */
-.ak-meet [data-half="l"] {
-  clip-path: inset(0 50.2% 0 0);
-}
-.ak-meet [data-half="r"] {
-  clip-path: inset(0 0 0 49.3%);
 }
 
 /* ------------------------------------------------------------------ */

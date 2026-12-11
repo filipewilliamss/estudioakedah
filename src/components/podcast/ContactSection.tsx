@@ -122,9 +122,9 @@ export function ContactSection({ page = false }: { page?: boolean }) {
           </a>
         </form>
       </At>
-      <At x={80} y={page ? 486 : 400} w={page ? 460 : 490} data-depth="0.08">
+      <At x={90} y={page ? 470 : 396} w={page ? 430 : 460} data-depth="0.08">
         <Stage art="hosts-contact" flip at={0.45} />
-        <Art name="hosts-contact" alt="Apresentadores do Akedah Podcast trocando mensagens e ideias" data-reveal="art" data-at="0.3" />
+        <Art name="hosts-contact" alt="O apresentador do Akedah Podcast acenando ao microfone, cercado de mensagens" data-reveal="art" data-at="0.3" />
       </At>
     </Section>
   );

@@ -4,10 +4,10 @@ import { ART_SIZE } from "./util";
 
 /*
  * The vector "stage" drawn behind each illustrated scene: an orange ribbon
- * that passes behind the desk and rises behind one of the hosts, sound
- * waves between their heads, a dashed orbit and a few sparkles.
+ * that passes behind the desk and rises behind the host's back, sound waves
+ * coming off the microphone, a dashed orbit and a few sparkles.
  *
- * It is drawn in code, in the same gradient as the flow background, so the
+ * It is drawn in code, in the same gradient as the section shapes, so the
  * illustrations themselves stay clean cut-outs. All coordinates are in a
  * 1000-unit-wide space laid over the illustration (height follows its
  * aspect ratio); the SVG box reaches past the illustration on every side so
@@ -19,6 +19,8 @@ type Spark = [x: number, y: number, size: number];
 type StageSpec = {
   /** y of the desk top: the ribbon passes just behind it */
   desk: number;
+  /** without a tail, the ribbon starts here, hidden behind the host */
+  from?: number;
   /** centre and inner radius of the sound waves */
   waves?: [cx: number, cy: number, r: number];
   /** dashed orbit: from (x0, y0) to (x1, y1), arching up by lift */
@@ -26,43 +28,49 @@ type StageSpec = {
   sparks?: Spark[];
 };
 
+/* The four solo scenes (2026-12-11) show only the host. Bastidores keeps the
+   host with a guest at the microphone. */
 const STAGES: Record<string, StageSpec> = {
   "hosts-hero": {
-    desk: 505,
-    waves: [468, 262, 108],
-    orbit: [150, 40, 860, -10, 210],
+    desk: 640,
+    from: 430,
+    waves: [280, 290, 80],
+    orbit: [120, 110, 900, 60, 200],
     sparks: [
-      [392, 34, 26],
-      [604, -30, 15],
-      [918, 70, 21],
+      [150, 70, 24],
+      [770, 20, 16],
+      [930, 240, 22],
     ],
   },
   "hosts-words": {
     desk: 515,
-    waves: [490, 276, 92],
-    orbit: [120, 30, 880, 10, 200],
+    from: 600,
+    waves: [420, 260, 70],
+    orbit: [90, 70, 880, 10, 190],
     sparks: [
-      [92, 70, 22],
-      [492, -18, 15],
-      [905, 60, 24],
+      [120, 90, 22],
+      [330, 30, 15],
+      [930, 90, 22],
     ],
   },
   "hosts-sponsors": {
-    desk: 515,
-    waves: [495, 300, 118],
-    orbit: [170, 10, 860, 0, 200],
+    desk: 615,
+    from: 450,
+    waves: [220, 380, 70],
+    orbit: [110, 90, 900, 40, 200],
     sparks: [
-      [362, 52, 24],
-      [628, 16, 15],
-      [44, 70, 18],
+      [80, 140, 22],
+      [370, 70, 16],
+      [890, 130, 24],
     ],
   },
   "hosts-contact": {
-    desk: 555,
+    desk: 665,
+    from: 450,
     sparks: [
-      [150, 150, 22],
-      [960, 110, 24],
-      [640, 40, 14],
+      [930, 120, 22],
+      [880, 560, 16],
+      [110, 360, 18],
     ],
   },
   backstage: {
@@ -87,19 +95,22 @@ const PAD_BOTTOM = 0.16; // fraction below it
  * the middle and narrowing to a point at the end.
  *
  * With a tail it starts tucked behind the left end of the desk, loops out to
- * the left and up behind the first host. Without one it starts hidden behind
- * the first host. Either way it crosses the gap between the two at shoulder
- * height (right under the sound waves), passes behind the second host and
+ * the left and up. Without one it starts hidden behind the host (at `from`).
+ * Either way it runs across at shoulder height, passes behind the host and
  * curls up behind their back to a point.
  */
 const RIBBON_WIDTH = 92;
 
-function centreLine(d: number, tail: boolean): Seg[] {
+function centreLine(d: number, tail: boolean, from = 230): Seg[] {
   const shared: Seg[] = [
     [[560, d - 205], [700, d - 195], [820, d - 160], [930, d - 215]],
     [[930, d - 215], [1020, d - 260], [1080, d - 360], [1190, d - 410]],
   ];
-  if (!tail) return [[[230, d - 196], [330, d - 210], [440, d - 215], [560, d - 205]], ...shared];
+  if (!tail) {
+    if (from >= 540) return shared;
+    const k = (560 - from) / 3;
+    return [[[from, d - 196], [from + k, d - 210], [from + 2 * k, d - 215], [560, d - 205]], ...shared];
+  }
   return [
     [[70, d + 76], [-10, d + 40], [-100, d - 10], [-95, d - 72]],
     [[-95, d - 72], [-90, d - 142], [20, d - 192], [160, d - 202]],
@@ -108,8 +119,11 @@ function centreLine(d: number, tail: boolean): Seg[] {
   ];
 }
 
-function ribbonPath(d: number, tail: boolean) {
-  return band(centreLine(d, tail), tail ? taper(RIBBON_WIDTH, 0.4, 0.1, 0.76) : taper(RIBBON_WIDTH, 0.3, 0.14, 0.76));
+function ribbonPath(d: number, tail: boolean, from?: number) {
+  return band(
+    centreLine(d, tail, from),
+    tail ? taper(RIBBON_WIDTH, 0.4, 0.1, 0.76) : taper(RIBBON_WIDTH, 0.3, 0.14, 0.76),
+  );
 }
 
 function arc(cx: number, cy: number, r: number, from = -152, to = -28) {
@@ -156,7 +170,7 @@ export function Stage({
     height: `${(1 + PAD_TOP + PAD_BOTTOM) * 100}%`,
   };
   const mirror = flip ? "translate(1000 0) scale(-1 1)" : undefined;
-  const ribbon = ribbonPath(spec.desk, tail);
+  const ribbon = ribbonPath(spec.desk, tail, spec.from);
   const [cx, cy, r] = spec.waves ?? [0, 0, 0];
   const wavesX = flip ? 1000 - cx : cx;
 

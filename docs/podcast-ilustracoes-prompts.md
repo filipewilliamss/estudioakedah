@@ -1,5 +1,11 @@
 # Akedah Podcast — prompts para regerar as ilustrações
 
+> **Atualização (11/12/2026): o podcast tem um único apresentador, o homem.** A mulher não faz parte do programa.
+>
+> - As cenas do topo, "Em poucas palavras", Patrocinadores e Contato foram refeitas só com ele, no Google Flow (Nano Banana 3). Para isso, as ilustrações antigas foram usadas como referência, com o pedido de remover a personagem. Os originais estão em `art-source/podcast-solo/`.
+> - A personagem aparece apenas em Bastidores, como convidada ao microfone.
+> - Ao gerar novas cenas, use só o bloco do "Host 2, the man" abaixo e não inclua a mulher.
+
 ## Por que regerar
 
 As ilustrações atuais foram recortadas de cenas prontas, em que os personagens estão misturados com fitas, arcos, estrelas e o fundo. Por isso aparecem:

@@ -57,7 +57,7 @@ export default function PodcastAbout() {
           <Art
             name="hosts-words"
             eager
-            alt="Apresentadora e apresentador do Akedah Podcast conversando diante de um microfone"
+            alt="O apresentador do Akedah Podcast explicando uma ideia ao microfone"
             data-reveal="art"
             data-at="0.2"
           />
