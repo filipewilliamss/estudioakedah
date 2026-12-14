@@ -1,144 +1,55 @@
-import founderPicture from "@/assets/akedah-founder.jpg";
-import { WHATSAPP_URL } from "@/data/services";
-export const agendaPodcastCards = [
-  // Conjunto 1 (Cards 1 a 4)
-  [
-    {
-      date: "15.AGO",
-      time: "19:00",
-      episode: "EP. 15",
-      guestName: "DANIEL SILVA",
-      role: "HOST & ESTRATEGISTA EXECUTIVO",
-      topic: "Engenharia de Vendas, Governança & Retenção de Alto Ticket",
-      image: founderPicture,
-      link: WHATSAPP_URL,
-    },
-    {
-      date: "22.AGO",
-      time: "19:00",
-      episode: "EP. 16",
-      guestName: "CAMILA VASCONCELOS",
-      role: "FUNDADORA & C-LEVEL TECH",
-      topic: "Inteligência Artificial & Automação Operacional de Escala",
-      image:
-        "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80",
-      link: WHATSAPP_URL,
-    },
-    {
-      date: "29.AGO",
-      time: "19:00",
-      episode: "EP. 17",
-      guestName: "RODRIGO ALBUQUERQUE",
-      role: "GESTOR DE FUNDOS & M&A",
-      topic: "Fusões, Aquisições & Métricas Reais de Valuation Corporativo",
-      image:
-        "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=800&q=80",
-      link: WHATSAPP_URL,
-    },
-    {
-      date: "05.SET",
-      time: "19:00",
-      episode: "EP. 18",
-      guestName: "MARIANA BITTENCOURT",
-      role: "DIRETORA DE BRANDING & GROWTH",
-      topic: "Posicionamento de Autoridade & Estratégia de Marca Premium",
-      image:
-        "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=800&q=80",
-      link: WHATSAPP_URL,
-    },
-  ],
-  // Conjunto 2 (Cards 5 a 8)
-  [
-    {
-      date: "12.SET",
-      time: "19:00",
-      episode: "EP. 19",
-      guestName: "EDUARDO GUIMARÃES",
-      role: "CEO & EMPREENDEDOR SERIAL",
-      topic: "Playbooks Comerciais de 8 Dígitos e Construção de Máquina B2B",
-      image:
-        "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=800&q=80",
-      link: WHATSAPP_URL,
-    },
-    {
-      date: "19.SET",
-      time: "19:00",
-      episode: "EP. 20",
-      guestName: "BEATRIZ FONTANA",
-      role: "ESPECIALISTA EM LIDERANÇA",
-      topic: "Retenção de Talentos & Cultura de Alta Performance Executiva",
-      image:
-        "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=800&q=80",
-      link: WHATSAPP_URL,
-    },
-    {
-      date: "26.SET",
-      time: "19:00",
-      episode: "EP. 21",
-      guestName: "LUCAS MENDONÇA",
-      role: "CONSELHEIRO & ESTRATEGISTA",
-      topic: "Governança Familiar, Proteção Patrimonial & Sucessão",
-      image:
-        "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80",
-      link: WHATSAPP_URL,
-    },
-    {
-      date: "03.OUT",
-      time: "19:00",
-      episode: "EP. 22",
-      guestName: "JULIANA MEIRELLES",
-      role: "HEAD DE FINANÇAS CORPORATIVAS",
-      topic: "Fluxo de Caixa Blindado, Margem Líquida & Expansão Segura",
-      image:
-        "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80",
-      link: WHATSAPP_URL,
-    },
-  ],
-  // Conjunto 3 (Cards 9 a 12)
-  [
-    {
-      date: "10.OUT",
-      time: "19:00",
-      episode: "EP. 23",
-      guestName: "MARCELO FAGUNDES",
-      role: "ESTRATEGISTA DE EXPANSÃO",
-      topic: "Modelagem de Franquias, Canais de Distribuição & Escala Nacional",
-      image:
-        "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=80",
-      link: WHATSAPP_URL,
-    },
-    {
-      date: "17.OUT",
-      time: "19:00",
-      episode: "EP. 24",
-      guestName: "FERNANDA PRADO",
-      role: "NEUROCIÊNCIA APLICADA A NEGÓCIOS",
-      topic: "Tomada de Decisão Sob Pressão, Clareza Mental & Negociação",
-      image:
-        "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=800&q=80",
-      link: WHATSAPP_URL,
-    },
-    {
-      date: "24.OUT",
-      time: "19:00",
-      episode: "EP. 25",
-      guestName: "GUSTAVO ZANETTI",
-      role: "DIRETOR DE OPERAÇÕES LOGÍSTICAS",
-      topic: "Infraestrutura Crítica, Suprimentos & Redução de Desperdícios",
-      image:
-        "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=800&q=80",
-      link: WHATSAPP_URL,
-    },
-    {
-      date: "31.OUT",
-      time: "19:00",
-      episode: "EP. 26",
-      guestName: "SOFIA BRANDÃO",
-      role: "COMPLIANCE & DIREITO EMPRESARIAL",
-      topic: "Segurança Contratual, Mitigação de Riscos & Acordos de Sócios",
-      image:
-        "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=800&q=80",
-      link: WHATSAPP_URL,
-    },
-  ],
+/*
+ * Agenda de entrevistas do Akedah Podcast.
+ *
+ * Regra do site: sempre exatamente 4 entrevistas, 2 desta semana e 2 da
+ * próxima. A Home mostra a primeira que ainda não terminou como "Próxima
+ * entrevista", e durante o horário de uma delas o player entra ao vivo.
+ *
+ * ATENÇÃO: os convidados abaixo são de exemplo (nomes e fotos provisórios).
+ * Troque pelos convidados confirmados antes de publicar. A foto deve ser um
+ * retrato vertical 4:5 com espaço acima da cabeça.
+ */
+
+export interface Interview {
+  /** Nome do convidado. */
+  guest: string;
+  /** Tema da conversa ou especialidade do convidado, em poucas palavras. */
+  topic: string;
+  /** Início da transmissão, no horário de Brasília (-03:00). */
+  start: string;
+  /** Retrato vertical 4:5 do convidado. */
+  photo: string;
+}
+
+/** Quanto tempo dura uma transmissão ao vivo, em minutos. */
+export const LIVE_LENGTH_MIN = 120;
+
+const portrait = (id: string) =>
+  `https://images.unsplash.com/${id}?auto=format&fit=crop&crop=faces,top&w=640&h=800&q=80`;
+
+export const interviews: Interview[] = [
+  {
+    guest: "Camila Vasconcelos",
+    topic: "Inteligência artificial nos negócios",
+    start: "2026-12-15T19:00:00-03:00",
+    photo: portrait("photo-1573496359142-b8d87734a5a2"),
+  },
+  {
+    guest: "Rodrigo Albuquerque",
+    topic: "Como uma empresa é avaliada para venda",
+    start: "2026-12-17T19:00:00-03:00",
+    photo: portrait("photo-1560250097-0b93528c311a"),
+  },
+  {
+    guest: "Mariana Bittencourt",
+    topic: "Marca pessoal e posicionamento",
+    start: "2026-12-22T19:00:00-03:00",
+    photo: portrait("photo-1580489944761-15a19d654956"),
+  },
+  {
+    guest: "Eduardo Guimarães",
+    topic: "Vendas para outras empresas",
+    start: "2026-12-23T19:00:00-03:00",
+    photo: portrait("photo-1519085360753-af0119f7cbe7"),
+  },
 ];

@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { Play, ThumbsUp, Youtube } from "lucide-react";
+import { Play, ThumbsUp } from "lucide-react";
 import { At, Button } from "./kit";
+import { SocialIcon } from "./social";
 import { useYoutubeStats } from "./useYoutubeStats";
-import { CUTS, PODCAST_CHANNEL, ytThumb, ytWatch } from "./util";
+import { PODCAST_CHANNEL, ytFrame, ytThumb } from "./util";
 
 const fmt = (n: number) =>
   new Intl.NumberFormat("pt-BR", { notation: n >= 10000 ? "compact" : "standard", maximumFractionDigits: 1 }).format(n);
@@ -74,7 +75,7 @@ export function YoutubeCounter() {
     <div className="ak-stats" data-live={stats.live || undefined}>
       <div className="ak-stat">
         <span className="ak-stat-icon" aria-hidden="true">
-          <Youtube />
+          <SocialIcon name="youtube" />
         </span>
         <span>
           <strong>
@@ -101,10 +102,65 @@ export function YoutubeCounter() {
   );
 }
 
+/**
+ * A still from inside a video (the studio footage, not the old designed
+ * thumbnail); falls back to the thumbnail when YouTube has no such frame.
+ */
+export function Frame({ id, n = 2, pos = 56, className = "" }: { id: string; n?: 1 | 2 | 3; pos?: number; className?: string }) {
+  const [src, setSrc] = useState(ytFrame(id, n));
+  return (
+    <img
+      className={className}
+      src={src}
+      alt=""
+      width={1280}
+      height={720}
+      loading="lazy"
+      decoding="async"
+      style={{ objectPosition: `${pos}% 40%` }}
+      onError={() => setSrc(ytThumb(id, "hqdefault"))}
+    />
+  );
+}
+
+/** A clickable video still with a play mark and who is in it. */
+export function FrameCard({
+  id,
+  n,
+  pos,
+  href,
+  label,
+  name,
+  shape = "portrait",
+}: {
+  id: string;
+  n?: 1 | 2 | 3;
+  /** horizontal focus of the crop, in percent of the frame's width */
+  pos?: number;
+  href: string;
+  label: string;
+  name: string;
+  shape?: "portrait" | "short";
+}) {
+  return (
+    <a className={`ak-frame ak-frame--${shape}`} href={href} target="_blank" rel="noopener noreferrer" aria-label={label}>
+      <span className="ak-frame-media">
+        <Frame id={id} n={n} pos={pos} />
+      </span>
+      <span className="ak-frame-play" aria-hidden="true">
+        <Play fill="currentColor" />
+      </span>
+      <span className="ak-frame-name" aria-hidden="true">
+        {name}
+      </span>
+    </a>
+  );
+}
+
 /*
- * The "Em Poucas Palavras" cuts as real thumbnail cards. On desktop they lie
- * fanned out on the canvas (they start stacked and fan out: data-reveal="fan");
- * on smaller screens they become a grid.
+ * Video cards lying fanned out on the canvas (they start stacked and fan
+ * out: data-reveal="fan"); on smaller screens they become a grid. Each card
+ * shows a still from inside the video, cropped on the people.
  */
 const FAN = [
   { x: 160, y: 268, w: 440, rot: -1.5, fx: 0, fy: -80, fr: 6, z: 4, wide: true },
@@ -112,14 +168,39 @@ const FAN = [
   { x: 290, y: 0, w: 370, rot: 4.5, fx: -150, fy: 150, fr: -10, z: 3 },
 ];
 
-export function ClipFan({ x, y, at = 0.1, label = "Em poucas palavras" }: { x: number; y: number; at?: number; label?: string }) {
+export type FanCard = {
+  id: string;
+  n: 1 | 2 | 3;
+  /** horizontal focus of the crop, in percent of the frame's width */
+  pos: number;
+  guest: string;
+  href: string;
+};
+
+export function ClipFan({
+  x,
+  y,
+  cards,
+  label,
+  linkLabel,
+  at = 0.1,
+}: {
+  x: number;
+  y: number;
+  cards: FanCard[];
+  /** small line on each card (the show's name) */
+  label: string;
+  /** how the link is announced, before the guest's name */
+  linkLabel: string;
+  at?: number;
+}) {
   return (
     <At x={x} y={y} w={660} h={571} className="ak-clips" data-reveal="fan" data-at={at}>
-      {CUTS.slice(0, 3).map((cut, i) => {
+      {cards.slice(0, 3).map((card, i) => {
         const p = FAN[i];
         return (
           <At
-            key={cut.videoId}
+            key={`${card.id}-${card.n}`}
             x={p.x}
             y={p.y}
             w={p.w}
@@ -131,21 +212,21 @@ export function ClipFan({ x, y, at = 0.1, label = "Em poucas palavras" }: { x: n
           >
             <a
               className="ak-clip"
-              href={ytWatch(cut.videoId)}
+              href={card.href}
               target="_blank"
               rel="noopener noreferrer"
               style={{ "--rot": `${p.rot}deg` } as CSSProperties}
-              aria-label={`Assistir no YouTube: ${label} com ${cut.guest}`}
+              aria-label={`${linkLabel} com ${card.guest}`}
             >
-              <span className="ak-clip-media">
-                <img src={ytThumb(cut.videoId)} alt="" loading="lazy" decoding="async" width={1280} height={720} />
+              <span className="ak-clip-media" style={{ "--pos": `${card.pos}%` } as CSSProperties}>
+                <Frame id={card.id} n={card.n} />
                 <span className="ak-clip-play" aria-hidden="true">
                   <Play fill="currentColor" />
                 </span>
               </span>
               <span className="ak-clip-cap">
                 <small>{label}</small>
-                <strong>{cut.guest}</strong>
+                <strong>{card.guest}</strong>
               </span>
             </a>
           </At>

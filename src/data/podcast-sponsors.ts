@@ -3,115 +3,94 @@ import logoDunamis from "@/assets/patrocinadores/dunamis.svg";
 import logoFecar from "@/assets/patrocinadores/logo-fecar.png";
 import logoTabernaculo from "@/assets/patrocinadores/logo-tabernaculo.png";
 import logoHorizontalSimbolo from "@/assets/patrocinadores/logo-horizontal-simbolo.png";
-interface SponsorDetail {
+import danielPortrait from "@/assets/daniel/daniel-hero-youtube.jpg";
+import { WHATSAPP_URL } from "@/data/services";
+
+/*
+ * Patrocinadores do Akedah Podcast.
+ *
+ * Cada logo aparece na cor original. `plate` diz em que fundo ele fica
+ * legível: "dark" para logos claros (brancos, dourados), "light" para logos
+ * escuros. Nunca recolorir um logo para combinar com o site.
+ *
+ * ATENÇÃO: os cupons abaixo são de exemplo. Confirme o código e o benefício
+ * com cada patrocinador antes de publicar. WhatsApp e foto do fundador só
+ * aparecem quando preenchidos.
+ */
+
+export interface Sponsor {
   id: string;
-  number: string;
+  name: string;
+  /** O ramo do negócio, em duas ou três palavras. */
   category: string;
-  titleLine1: string; // Linha 1: PerfectCorporate Black
-  titleLine2: string; // Linha 2: Fonte Podcast
+  /** O que o negócio faz, em uma ou duas frases simples. */
   description: string;
-  highlights: string[];
   logo: string;
-  logoAlt: string;
-  logoSizeClass: string;
-  instagramUrl: string;
+  plate: "dark" | "light";
+  /** Size in the moving strip, for logo files with a lot of empty margin (1 = normal). */
+  stripScale?: number;
+  instagram?: string;
+  /** Link wa.me do patrocinador. */
+  whatsapp?: string;
+  coupon?: { code: string; benefit: string };
+  /** Foto do proprietário ou fundador (opcional). */
+  owner?: { name: string; role: string; photo: string };
 }
 
-// 5 Patrocinadores Oficiais com dados detalhados para o Card 2 (Slider Horizontal)
-export const sponsorsData: SponsorDetail[] = [
+export const sponsorsData: Sponsor[] = [
   {
     id: "estudio-akedah",
-    number: "01",
-    category: "INFRAESTRUTURA & PRODUÇÃO 4K HDR",
-    titleLine1: "Estúdio Akedah",
-    titleLine2: "Produção & Infraestrutura",
+    name: "Estúdio Akedah",
+    category: "Produção de vídeo",
     description:
-      "Estúdio de alta performance para gravações corporativas, podcasts em 4K HDR e produções audiovisuais cinematográficas. Infraestrutura técnica de ponta, isolamento acústico broadcast, ilhas dedicadas de edição rápida e curadoria estratégica para grandes marcas e líderes do mercado.",
-    highlights: [
-      "Transmissão e gravação multicâmera em 4K HDR Cinema",
-      "Mesa de áudio com microfones Shure SM7B Broadcast",
-      "Ilha dedicada para extração de cortes virais em tempo real",
-    ],
+      "Estúdio de gravação para podcasts, vídeos de empresas e cortes para redes sociais, com câmeras 4K e áudio profissional.",
     logo: logoEstudioAkedah,
-    logoAlt: "Estúdio Akedah",
-    logoSizeClass:
-      "max-w-[320px] sm:max-w-[420px] md:max-w-[480px] lg:max-w-[540px] xl:max-w-[580px]",
-    instagramUrl: "https://www.instagram.com/estudioakedah",
+    plate: "dark",
+    instagram: "https://www.instagram.com/estudioakedah",
+    whatsapp: WHATSAPP_URL,
+    coupon: { code: "AKEDAH10", benefit: "Desconto na primeira gravação" },
+    owner: { name: "Daniel Silva", role: "Fundador", photo: danielPortrait },
   },
   {
     id: "dunamis",
-    number: "02",
-    category: "LIDERANÇA GLOBAL & TRANSFORMAÇÃO",
-    titleLine1: "Dunamis",
-    titleLine2: "Movimento & Transformação",
-    description:
-      "Movimento global de impacto cultural e liderança, focado em capacitar e despertar uma geração para estabelecer princípios inegociáveis, transformação social contínua e relevância no ecossistema de trabalho, negócios e sociedade.",
-    highlights: [
-      "Conferências e convenções de grande escala internacional",
-      "Programas contínuos de desenvolvimento de liderança e mentoria",
-      "Projetos educacionais e culturais com impacto contínuo",
-    ],
+    name: "Dunamis Confeitaria",
+    category: "Confeitaria",
+    // Texto a confirmar: o logo é de uma confeitaria; o Instagram abaixo veio
+    // dos dados antigos e pode não ser o da confeitaria.
+    description: "Confeitaria com bolos e doces por encomenda.",
     logo: logoDunamis,
-    logoAlt: "Dunamis Movement",
-    logoSizeClass:
-      "max-w-[240px] sm:max-w-[300px] md:max-w-[360px] lg:max-w-[420px] xl:max-w-[460px]",
-    instagramUrl: "https://www.instagram.com/dunamismovement",
+    plate: "dark",
+    stripScale: 1.5,
+    instagram: "https://www.instagram.com/dunamismovement",
+    coupon: { code: "AKEDAHDNM", benefit: "Desconto na sua encomenda" },
   },
   {
     id: "fecar",
-    number: "03",
-    category: "VEÍCULOS DE LUXO & CORPORATIVOS",
-    titleLine1: "FE-CAR Multimarcas",
-    titleLine2: "Veículos & Procedência",
+    name: "FE-CAR Multimarcas",
+    category: "Veículos",
     description:
-      "Com sólida credibilidade no segmento automotivo premium e corporativo, a FE-CAR Multimarcas entrega curadoria rigorosa de procedência, pós-venda exemplar e assessoria completa em frotas executivas e veículos de altíssimo padrão com garantia total.",
-    highlights: [
-      "Curadoria rigorosa de procedência com laudo pericial aprovado",
-      "Assessoria VIP para compras corporativas e veículos executivos",
-      "Atendimento exclusivo e suporte integral de pós-venda",
-    ],
+      "Loja de carros multimarcas com procedência verificada, atendimento a empresas e suporte depois da compra.",
     logo: logoFecar,
-    logoAlt: "FE-CAR Multimarcas",
-    logoSizeClass:
-      "max-w-[300px] sm:max-w-[400px] md:max-w-[460px] lg:max-w-[520px] xl:max-w-[560px]",
-    instagramUrl: "https://www.instagram.com/fecarmultimarcas",
+    plate: "dark",
+    instagram: "https://www.instagram.com/fecarmultimarcas",
+    coupon: { code: "AKEDAHCAR", benefit: "Condição especial na compra do seu carro" },
   },
   {
     id: "tabernaculo",
-    number: "04",
-    category: "AÇÃO SOCIAL, FÉ & DESENVOLVIMENTO",
-    titleLine1: "Tabernáculo",
-    titleLine2: "Da Trindade",
-    description:
-      "Fundamentada em princípios inegociáveis de fé, integridade e acolhimento familiar, a instituição lidera projetos humanitários de grande alcance, formação de valores éticos e iniciativas comunitárias contínuas de transformação e suporte familiar.",
-    highlights: [
-      "Ações sociais e iniciativas humanitárias de suporte a famílias",
-      "Formação de princípios éticos, caráter e integridade geracional",
-      "Espaços de acolhimento, desenvolvimento comunitário e voluntariado",
-    ],
+    name: "Tabernáculo da Trindade",
+    category: "Fé e ação social",
+    description: "Igreja com ações sociais, acolhimento de famílias e projetos para a comunidade.",
     logo: logoTabernaculo,
-    logoAlt: "Tabernáculo da Trindade",
-    logoSizeClass:
-      "max-w-[300px] sm:max-w-[400px] md:max-w-[460px] lg:max-w-[520px] xl:max-w-[560px]",
-    instagramUrl: "https://www.instagram.com/tabernaculodatrindade",
+    plate: "dark",
+    instagram: "https://www.instagram.com/tabernaculodatrindade",
   },
   {
-    id: "studio",
-    number: "05",
-    category: "ENGENHARIA DE ÁUDIO & SOUND DESIGN",
-    titleLine1: "Studio Akedah",
-    titleLine2: "Engenharia de Som",
-    description:
-      "Engenharia sonora avançada, produção musical, pós-produção acústica e identidade auditiva corporativa. Criação de trilhas originais, mixagem e masterização para produções de altíssimo padrão com equipamentos analógicos e digitais de padrão internacional.",
-    highlights: [
-      "Tratamento acústico de sala calibrado para máxima fidelidade sonora",
-      "Mixagem e masterização de áudio para streaming e cinema 4K",
-      "Criação de identidade sonora corporativa e sound design exclusivo",
-    ],
+    id: "kiiro",
+    name: "Kiiro Studio",
+    category: "Estúdio criativo",
+    // Texto a confirmar com o cliente: o logo é do Kiiro Studio.
+    description: "Estúdio criativo de produção e design para marcas.",
     logo: logoHorizontalSimbolo,
-    logoAlt: "Studio Akedah",
-    logoSizeClass:
-      "max-w-[280px] sm:max-w-[360px] md:max-w-[420px] lg:max-w-[480px] xl:max-w-[520px]",
-    instagramUrl: "https://www.instagram.com/estudioakedah",
+    plate: "dark",
   },
 ];

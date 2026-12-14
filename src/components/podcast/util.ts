@@ -36,11 +36,42 @@ export const CUTS = [
 
 export const ytThumb = (id: string, size: "maxresdefault" | "hqdefault" = "maxresdefault") =>
   `https://i.ytimg.com/vi/${id}/${size}.jpg`;
+/**
+ * A frame from inside the video (1 = a quarter in, 2 = halfway, 3 = three
+ * quarters). Unlike the designed thumbnail, it is the studio footage itself,
+ * without the channel's old blue artwork.
+ */
+export const ytFrame = (id: string, n: 1 | 2 | 3 = 2) => `https://i.ytimg.com/vi/${id}/maxres${n}.jpg`;
 export const ytWatch = (id: string) => `https://www.youtube.com/watch?v=${id}`;
+
+/** The channel's live stream, played inside the site's player. */
+export const LIVE_EMBED = `https://www.youtube.com/embed/live_stream?channel=${PODCAST_CHANNEL.id}&autoplay=1`;
+
+/**
+ * Where "Canal de cortes" leads. The cuts channel is not defined yet, so it
+ * opens the podcast channel; replace with the cuts channel's address.
+ */
+export const CUTS_CHANNEL = PODCAST_CHANNEL.url;
+
+/**
+ * Where "Quero ser convidado" leads: the qualification form on the contact
+ * page. Point it at the CRM's form when there is one.
+ */
+export const GUEST_FORM = "/podcast/contato#seja-convidado";
+
+/** The podcast's social profiles, in the order they are shown. */
+export const SOCIAL = {
+  youtube: { url: PODCAST_CHANNEL.url, handle: "@PodcastAkedah" },
+  instagram: { url: INSTAGRAM, handle: "@estudioakedah" },
+  // No Spotify page has been given yet: the link searches the podcast there.
+  spotify: { url: "https://open.spotify.com/search/Akedah%20Podcast", handle: "Akedah Podcast" },
+};
 
 /** Intrinsic size and format of every piece in /akedah/art. */
 export const ART_SIZE: Record<string, [number, number, string]> = {
   tv: [711, 448, "svg"],
+  /** Vintage TV with rabbit ears (Flow, art-source/podcast-solo/tv-retro_*.jpg, cut by tools/podcast-art/tv_art.py). */
+  "tv-retro": [1176, 1254, "webp"],
   calendar: [417, 390, "svg"],
   "clip-guest": [886, 1015, "webp"],
   "icon-chat": [176, 110, "svg"],
@@ -51,6 +82,12 @@ export const ART_SIZE: Record<string, [number, number, string]> = {
   star: [85, 82, "svg"],
   trophy: [52, 63, "svg"],
   "hosts-hero": [1754, 1372, "webp"],
+  /** Daniel at the microphone: the client's photo, cut out (art-source/podcast-photo). */
+  "host-photo": [1400, 1274, "webp"],
+  /* "Por onde começar" doors (Flow sheet art-source/podcast-solo/portas-ilustracoes_*.jpg, split by tools/podcast-art/split_sheet.py) */
+  "door-about": [498, 640, "webp"],
+  "door-guest": [640, 606, "webp"],
+  "door-sponsor": [612, 640, "webp"],
   "hosts-words": [1800, 1127, "webp"],
   "hosts-sponsors": [1800, 1291, "webp"],
   "hosts-contact": [1713, 1356, "webp"],
@@ -69,8 +106,11 @@ function prefersReducedMotion() {
 }
 
 /** Glides to a section with the page's smooth scroll (Lenis) when present. */
+/** Old section addresses still lead to their sections. */
+const ALIASES: Record<string, string> = { destaque: "ao-vivo", calendario: "agenda" };
+
 export function scrollToId(id: string) {
-  const el = document.getElementById(id);
+  const el = document.getElementById(ALIASES[id] ?? id);
   if (!el) return;
   const lenis = (window as unknown as { lenis?: { scrollTo: (t: Element, o?: object) => void } }).lenis;
   if (lenis) lenis.scrollTo(el, { offset: -84, duration: 1.4 });

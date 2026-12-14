@@ -58,7 +58,7 @@ export function ContactSection({ page = false }: { page?: boolean }) {
       <div className="ak-field" data-invalid={error ? "" : undefined}>
         <label htmlFor={id}>{LABELS[key]}</label>
         {key === "message" ? (
-          <textarea {...props} rows={4} maxLength={4000} />
+          <textarea {...props} rows={3} maxLength={4000} />
         ) : (
           <input
             {...props}
@@ -79,12 +79,11 @@ export function ContactSection({ page = false }: { page?: boolean }) {
   return (
     <Section
       id="contato"
-      h={page ? 900 : 860}
+      h={page ? 880 : 840}
       tone="cream"
       label="Vamos conversar?"
       deco={[
         { s: "bean", c: "sand", x: -90, y: 0, w: 780, b: true, drift: 40, spin: 6 },
-        { s: "ribbon", x: 600, y: -30, w: 840, b: true, flip: true, r: 4, drift: 40 },
         { s: "pebble", c: "brown", x: 1210, y: -70, w: 230, b: true, r: -20, drift: 70, spin: 26 },
         { s: "stripes", c: "orange", x: 560, y: page ? 150 : 110, w: 96, drift: 90, spin: 40, lg: true },
       ]}
@@ -100,8 +99,9 @@ export function ContactSection({ page = false }: { page?: boolean }) {
           Ideias, parcerias ou uma boa história. O próximo papo pode começar com você.
         </p>
       </At>
-      <At x={742} y={page ? 120 : 80} w={530} as="div" data-reveal="rise" data-at="0.25">
-        <form className="ak-card ak-form" onSubmit={submit} noValidate aria-label="Contato por e-mail">
+      {/* A little narrower than before, so the form reads lighter. */}
+      <At x={800} y={page ? 130 : 90} w={460} as="div" data-reveal="rise" data-at="0.25">
+        <form className="ak-card ak-form ak-form--compact" onSubmit={submit} noValidate aria-label="Contato por e-mail">
           {field("name")}
           {field("email", "email")}
           {field("subject")}

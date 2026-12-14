@@ -2,6 +2,7 @@ import { ArrowRight } from "lucide-react";
 import SEO from "@/components/SEO";
 import { Art, At, Button, Decor, Line, PodcastShell, Section, Tag } from "@/components/podcast/kit";
 import { Stage } from "@/components/podcast/stage";
+import danielPortrait from "@/assets/daniel/daniel-hero-youtube.jpg";
 
 const steps = [
   ["O primeiro episódio", "O Akedah Podcast nasce com o propósito de levar conversas comerciais sem rodeios para o ecossistema empresarial."],
@@ -43,17 +44,17 @@ export default function PodcastAbout() {
             <Line>Nossa</Line> <Line>história.</Line>
           </h1>
           <p className="ak-copy" data-reveal="rise" data-at="0.4">
-            Um encontro de histórias, ideias e novas perspectivas. Conversas profundas com grandes realizadores, em um
-            espaço feito para ouvir e compartilhar.
+            O Akedah Podcast é um programa de entrevistas transmitido ao vivo aqui no site. Daniel Silva conversa com
+            empresários, líderes e pessoas que venceram desafios, para que essas histórias inspirem quem assiste.
           </p>
           <div className="ak-actions" data-reveal="rise" data-at="0.55">
-            <Button href="/podcast#destaque">
-              Conhecer os episódios <ArrowRight aria-hidden="true" />
+            <Button href="/podcast#ao-vivo">
+              Assistir ao vivo <ArrowRight aria-hidden="true" />
             </Button>
           </div>
         </At>
         <At x={40} y={190} w={620} data-depth="0.12">
-          <Stage art="hosts-words" flip tail={false} at={0.35} />
+          <Stage art="hosts-words" flip at={0.35} />
           <Art
             name="hosts-words"
             eager
@@ -72,7 +73,6 @@ export default function PodcastAbout() {
         tone="paper"
         deco={[
           { s: "bean", c: "cream", x: 620, y: 60, w: 760, drift: 40, spin: 6 },
-          { s: "ribbon", x: -260, y: 120, w: 760, b: true, r: 6, drift: 50 },
           { s: "ring", c: "orange", x: 1240, y: 40, w: 84, drift: 80, spin: 30 },
         ]}
       >
@@ -145,12 +145,11 @@ export default function PodcastAbout() {
         tone="sand"
         deco={[
           { s: "blob", c: "cream", x: 60, y: -60, w: 520, drift: 50, spin: 8 },
-          { s: "ribbon", x: 640, y: 40, w: 760, r: -4, drift: 40, lg: true },
           { s: "dots", c: "flame", x: 1180, y: 300, w: 110, drift: 60, lg: true },
         ]}
       >
         <At x={120} y={50} w={330} className="ak-prop" data-depth="0.15">
-          <Art name="calendar" alt="" data-reveal="drop" data-at="0.15" />
+          <Art name="icon-youtube" alt="" data-reveal="drop" data-at="0.15" />
         </At>
         <At x={700} y={150} w={560} className="ak-stack">
           <h2 className="ak-display" data-reveal="lines" data-at="0">
@@ -182,8 +181,10 @@ export default function PodcastAbout() {
           { s: "ring", c: "orange", x: 1240, y: 80, w: 84, drift: 80, spin: 30 },
         ]}
       >
-        <At x={170} y={70} w={330} className="ak-prop" data-depth="0.1">
-          <Art name="clip-guest" alt="Daniel Silva ilustrado ao microfone" data-reveal="art-left" data-at="0.15" />
+        <At x={170} y={70} w={360} className="ak-prop" data-depth="0.1">
+          <div className="ak-portrait" data-reveal="photo" data-at="0.15">
+            <img src={danielPortrait} alt="Daniel Silva, apresentador do Akedah Podcast" width={768} height={1376} loading="lazy" decoding="async" />
+          </div>
         </At>
         <Decor name="star" x={520} y={90} w={60} delay={0.8} />
         <At x={700} y={80} w={560} className="ak-stack">

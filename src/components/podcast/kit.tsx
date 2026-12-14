@@ -11,10 +11,13 @@ import {
   type ReactNode,
 } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { ArrowUpRight, Instagram, Menu, X, Youtube } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
+import "@fontsource-variable/schibsted-grotesk";
+import "@fontsource-variable/figtree";
 import { Deco, type Piece } from "./deco";
 import { usePodcastMotion } from "./motion";
-import { ART_SIZE, INSTAGRAM, YOUTUBE, artSrc, scrollToId } from "./util";
+import { SocialIcon } from "./social";
+import { ART_SIZE, PODCAST_CHANNEL, SOCIAL, artSrc, scrollToId } from "./util";
 import "./podcast.css";
 
 /* ------------------------------------------------------------------ */
@@ -169,14 +172,54 @@ export function Button({
 /* Sections: stacked sheets                                            */
 /* ------------------------------------------------------------------ */
 
-export type Tone = "cream" | "paper" | "sand" | "peach";
+export type Tone = "cream" | "paper" | "sand" | "peach" | "studio" | "brown";
+
+/** The centred column of a flow section. */
+export function Wrap({ children, className = "" }: { children: ReactNode; className?: string }) {
+  return <div className={`ak-wrap ${className}`}>{children}</div>;
+}
+
+/** A section heading block: title, then an optional line under it. */
+export function Heading({
+  title,
+  lead,
+  level = 2,
+  id,
+  center = false,
+  children,
+}: {
+  title: ReactNode;
+  lead?: ReactNode;
+  level?: 1 | 2;
+  id?: string;
+  center?: boolean;
+  children?: ReactNode;
+}) {
+  const H = level === 1 ? "h1" : "h2";
+  return (
+    <div className={`ak-head${center ? " ak-head--center" : ""}`}>
+      <H className="ak-display" id={id} data-reveal="lines" data-at="0">
+        {typeof title === "string" ? <Line>{title}</Line> : title}
+      </H>
+      {lead && (
+        <p className="ak-copy ak-head-lead" data-reveal="rise" data-at="0.2">
+          {lead}
+        </p>
+      )}
+      {children}
+    </div>
+  );
+}
 
 /**
- * A section of the page: a sheet in one of the beige tones that slides over
- * the previous one with rounded top corners, so every section reads as its
- * own block. Its shapes (deco) sit behind the content and move with the
- * scroll. On desktop the section is h design units tall and its content is
- * placed with At; on smaller screens the content stacks.
+ * A section of the page: a sheet in one of the beige tones (or the dark
+ * studio tone) that slides over the previous one with rounded top corners,
+ * so every section reads as its own block. Its shapes (deco) sit behind the
+ * content and move with the scroll.
+ *
+ * Two layouts: with `h`, the section is h design units tall on desktop and
+ * its content is placed with At (illustrated scenes); without it, the
+ * section grows with its content, laid out in a centred Wrap.
  */
 export function Section({
   id,
@@ -188,18 +231,19 @@ export function Section({
   children,
 }: {
   id?: string;
-  h: number;
+  h?: number;
   tone: Tone;
   deco?: Piece[];
   label?: string;
   className?: string;
   children: ReactNode;
 }) {
+  const flow = h === undefined;
   return (
     <section
       id={id}
-      className={`ak-sec ak-tone-${tone} ${className}`}
-      style={{ "--sh": h } as CSSProperties}
+      className={`ak-sec ak-tone-${tone}${flow ? " ak-sec--flow" : ""} ${className}`}
+      style={flow ? undefined : ({ "--sh": h } as CSSProperties)}
       data-scene
       aria-label={label}
     >
@@ -215,10 +259,9 @@ export function Section({
 
 type NavItem = { label: string; hash?: string; to?: string };
 const NAV: NavItem[] = [
-  { label: "Ao vivo", hash: "destaque" },
-  { label: "Agenda", hash: "calendario" },
+  { label: "Ao vivo", hash: "ao-vivo" },
+  { label: "Agenda", hash: "agenda" },
   { label: "Cortes", hash: "cortes" },
-  { label: "Bastidores", hash: "bastidores" },
   { label: "Nossa história", to: "/podcast/sobre" },
   { label: "Patrocinadores", to: "/podcast/patrocinadores" },
   { label: "Contato", to: "/podcast/contato" },
@@ -354,12 +397,12 @@ function Header() {
             </nav>
             <a
               className="ak-pill-yt"
-              href={YOUTUBE}
+              href={PODCAST_CHANNEL.url}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Canal do Akedah Podcast no YouTube"
             >
-              <Youtube aria-hidden="true" />
+              <SocialIcon name="youtube" />
             </a>
             <button
               ref={menuBtn}
@@ -378,11 +421,14 @@ function Header() {
       <div id="ak-menu-panel" ref={panelRef} className={`ak-panel${open ? " is-open" : ""}`} hidden={!open}>
         <nav aria-label="Menu do podcast">{NAV.map((item) => renderLink(item, true))}</nav>
         <div className="ak-panel-social">
-          <a href={YOUTUBE} target="_blank" rel="noopener noreferrer">
-            <Youtube aria-hidden="true" /> YouTube
+          <a href={SOCIAL.youtube.url} target="_blank" rel="noopener noreferrer">
+            <SocialIcon name="youtube" /> YouTube
           </a>
-          <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer">
-            <Instagram aria-hidden="true" /> Instagram
+          <a href={SOCIAL.instagram.url} target="_blank" rel="noopener noreferrer">
+            <SocialIcon name="instagram" /> Instagram
+          </a>
+          <a href={SOCIAL.spotify.url} target="_blank" rel="noopener noreferrer">
+            <SocialIcon name="spotify" /> Spotify
           </a>
         </div>
       </div>
@@ -398,13 +444,16 @@ function Footer() {
           <Link to="/podcast" className="ak-foot-logo" aria-label="Akedah Podcast — início">
             <img src={artSrc("logo-cream")} alt="Akedah Podcast" width={520} height={184} loading="lazy" />
           </Link>
-          <p className="ak-foot-tagline">Boas conversas conectam.</p>
+          <p className="ak-foot-tagline">O lugar onde vozes vencedoras se conectam.</p>
           <div className="ak-foot-social">
-            <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer" aria-label="Instagram do Akedah">
-              <Instagram aria-hidden="true" />
+            <a href={SOCIAL.youtube.url} target="_blank" rel="noopener noreferrer" aria-label="YouTube do Akedah Podcast">
+              <SocialIcon name="youtube" />
             </a>
-            <a href={YOUTUBE} target="_blank" rel="noopener noreferrer" aria-label="YouTube do Akedah">
-              <Youtube aria-hidden="true" />
+            <a href={SOCIAL.instagram.url} target="_blank" rel="noopener noreferrer" aria-label="Instagram do Akedah Podcast">
+              <SocialIcon name="instagram" />
+            </a>
+            <a href={SOCIAL.spotify.url} target="_blank" rel="noopener noreferrer" aria-label="Akedah Podcast no Spotify">
+              <SocialIcon name="spotify" />
             </a>
           </div>
         </div>

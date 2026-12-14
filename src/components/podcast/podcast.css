@@ -8,14 +8,13 @@
  * any width. Tablet and phone: the content stacks in normal flow.
  */
 
-@font-face {
-  font-family: "Akedah Script";
-  src: url("/font/Podcast.otf") format("opentype");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
+/* Type: Schibsted Grotesk for titles (a firm editorial grotesque, made for a
+   media group), Figtree for text and buttons (clean, very legible). */
+body.ak-podcast-body,
+.ak-site {
+  --font-display: "Schibsted Grotesk Variable", "Figtree Variable", system-ui, sans-serif;
+  --font-text: "Figtree Variable", system-ui, sans-serif;
 }
-
 body.ak-podcast-body {
   background: #fbe6c3;
 }
@@ -25,7 +24,7 @@ body.ak-podcast-body [data-cookie-banner] {
   background: #3e1c10;
   border: 1.5px solid rgba(251, 230, 195, 0.16);
   color: #fbe6c3;
-  font-family: "PerfectCorporate", sans-serif;
+  font-family: "Figtree Variable", system-ui, sans-serif;
   box-shadow:
     0 6px 0 #c44a0a,
     0 24px 44px -20px rgba(36, 16, 6, 0.7);
@@ -33,8 +32,8 @@ body.ak-podcast-body [data-cookie-banner] {
 }
 body.ak-podcast-body [data-cookie-banner] h3 {
   color: #fbe6c3;
-  font-family: "PerfectCorporate", sans-serif;
-  font-weight: 900;
+  font-family: var(--font-display);
+  font-weight: 800;
 }
 body.ak-podcast-body [data-cookie-banner] p {
   color: #efd3aa;
@@ -43,8 +42,8 @@ body.ak-podcast-body [data-cookie-banner] svg {
   color: #fe8a2c;
 }
 body.ak-podcast-body [data-cookie-banner] button {
-  font-family: "PerfectCorporate", sans-serif;
-  font-weight: 800;
+  font-family: var(--font-display);
+  font-weight: 700;
 }
 body.ak-podcast-body [data-cookie-banner] button:not([aria-label]) {
   min-height: 44px;
@@ -86,12 +85,15 @@ body.ak-podcast-body [data-cookie-banner] button[aria-label] {
   --orange-hi: #ff9d4b;
   --orange-deep: #c44a0a;
   --flame: #e55717;
+  --studio: #2a130a;
+  --studio-2: #3a1c0f;
+  --line: rgba(62, 28, 16, 0.14);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
   --gutter: clamp(20px, 5vw, 48px);
   --u: 1px;
 
-  --fs-h1: clamp(46px, 12.6vw, 74px);
+  --fs-h1: clamp(40px, 11.2vw, 74px);
   --fs-h2: clamp(40px, 10.8vw, 62px);
   --fs-h3: clamp(21px, 5.2vw, 27px);
   --fs-body: 17px;
@@ -102,7 +104,7 @@ body.ak-podcast-body [data-cookie-banner] button[aria-label] {
   position: relative;
   background: var(--cream);
   color: var(--brown);
-  font-family: "PerfectCorporate", "Nunito Sans", system-ui, sans-serif;
+  font-family: var(--font-text);
   font-weight: 400;
   font-size: var(--fs-body);
   line-height: 1.5;
@@ -122,8 +124,9 @@ body.ak-podcast-body [data-cookie-banner] button[aria-label] {
   line-height: inherit;
 }
 .ak-site :where(h1, h2, h3, h4) {
+  font-family: var(--font-display);
   line-height: 1.05;
-  letter-spacing: normal;
+  letter-spacing: -0.01em;
 }
 
 /* Resets carry zero specificity so component rules always win. */
@@ -163,7 +166,7 @@ body.ak-podcast-body [data-cookie-banner] button[aria-label] {
   border-radius: 999px;
   background: var(--cream);
   color: var(--brown);
-  font-weight: 800;
+  font-weight: 700;
   box-shadow: 0 4px 0 var(--orange-deep);
 }
 .ak-skip:focus {
@@ -371,7 +374,7 @@ html.ak-menu-open .ak-brand-light {
 .ak-panel-link {
   display: block;
   padding: 8px 0;
-  font-weight: 900;
+  font-weight: 800;
   font-size: clamp(30px, 8vw, 44px);
   line-height: 1.05;
   letter-spacing: -0.02em;
@@ -464,6 +467,57 @@ html.ak-menu-open {
 .ak-tone-peach {
   background: var(--peach);
 }
+/* The studio: the dark sheet of the TV section. */
+.ak-tone-studio {
+  background: var(--studio);
+  color: var(--cream);
+  box-shadow: 0 -18px 38px -26px rgba(36, 16, 6, 0.8);
+}
+.ak-tone-studio .ak-copy,
+.ak-sec.ak-tone-studio .ak-copy {
+  color: var(--cream-soft);
+}
+.ak-tone-studio .ak-deco--brown {
+  color: var(--studio-2);
+}
+.ak-tone-studio :focus-visible {
+  outline-color: var(--orange);
+}
+
+/* Flow sections: the content stacks in a centred column at every width. */
+.ak-wrap {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1180px;
+  margin-inline: auto;
+}
+.ak-wrap--narrow {
+  max-width: 1040px;
+}
+.ak-head {
+  display: grid;
+  gap: 14px;
+  max-width: 720px;
+  margin-bottom: clamp(28px, 4vw, 44px);
+}
+.ak-head--center {
+  margin-inline: auto;
+  text-align: center;
+  justify-items: center;
+}
+.ak-head-lead {
+  font-size: calc(var(--fs-body) * 1.08);
+  max-width: 52ch;
+}
+.ak-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
 
 /* Section shapes (deco.tsx) */
 .ak-decos {
@@ -549,9 +603,6 @@ html.ak-menu-open {
   position: relative;
   z-index: 1;
 }
-.ak-stage-edge {
-  fill: var(--orange-deep);
-}
 .ak-stage-wave {
   fill: none;
   stroke: var(--orange);
@@ -597,11 +648,11 @@ html.ak-menu-open {
 
 /* Section titles: the heaviest weight and tight leading. */
 .ak-display {
-  font-family: "PerfectCorporate", sans-serif;
-  font-weight: 900;
+  font-family: var(--font-display);
+  font-weight: 800;
   font-size: var(--fs-h2);
-  line-height: 0.94;
-  letter-spacing: -0.032em;
+  line-height: 1;
+  letter-spacing: -0.038em;
   text-wrap: balance;
 }
 h1.ak-display {
@@ -617,7 +668,7 @@ h1.ak-display {
   display: inline-block;
 }
 .ak-lead {
-  font-weight: 800;
+  font-weight: 700;
   font-size: var(--fs-h3);
   line-height: 1.12;
   letter-spacing: -0.012em;
@@ -657,7 +708,7 @@ h1.ak-display {
   border-radius: 999px;
   background: var(--orange);
   color: var(--brown);
-  font-weight: 800;
+  font-weight: 700;
   font-size: var(--fs-small);
   line-height: 1.1;
   box-shadow: 0 3px 0 var(--orange-deep);
@@ -690,7 +741,7 @@ h1.ak-display {
   border-radius: 999px;
   background: var(--orange);
   color: var(--brown);
-  font-weight: 800;
+  font-weight: 700;
   font-size: var(--fs-btn);
   line-height: 1.1;
   white-space: nowrap;
@@ -789,7 +840,7 @@ h1.ak-display {
   flex-direction: column;
   align-items: center;
   gap: 2px;
-  font-family: "Akedah Script", cursive;
+  font-family: var(--font-display);
   font-size: calc(var(--fs-body) * 1.4);
   line-height: 1;
   transition: transform 200ms var(--ease-out);
@@ -998,7 +1049,7 @@ h1.ak-display {
   display: flex;
   align-items: center;
   gap: 12px;
-  font-weight: 800;
+  font-weight: 700;
   font-size: var(--fs-small);
   color: var(--flame);
 }
@@ -1037,7 +1088,7 @@ h1.ak-display {
   transform: scale(1.05) rotate(-2deg);
 }
 .ak-guest h3 {
-  font-weight: 900;
+  font-weight: 800;
   font-size: max(24px, calc(34 * var(--u)));
   line-height: 1;
   letter-spacing: -0.02em;
@@ -1091,7 +1142,7 @@ h1.ak-display {
 }
 .ak-stat strong {
   display: block;
-  font-weight: 900;
+  font-weight: 800;
   font-size: max(20px, calc(27 * var(--u)));
   line-height: 1;
   letter-spacing: -0.02em;
@@ -1150,7 +1201,7 @@ h1.ak-display {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-weight: 800;
+  font-weight: 700;
   font-size: var(--fs-small);
 }
 .ak-pager button {
@@ -1247,11 +1298,11 @@ h1.ak-display {
   padding: 2px 11px;
   border-radius: 999px;
   background: var(--orange);
-  font-weight: 800;
+  font-weight: 700;
   font-size: calc(var(--fs-small) * 0.86);
 }
 .ak-agenda-body h3 {
-  font-weight: 900;
+  font-weight: 800;
   font-size: max(18px, calc(22 * var(--u)));
   line-height: 1.02;
   letter-spacing: -0.015em;
@@ -1359,12 +1410,12 @@ h1.ak-display {
   line-height: 1.15;
 }
 .ak-clip-cap small {
-  font-weight: 800;
+  font-weight: 700;
   font-size: calc(var(--fs-small) * 0.86);
   color: var(--flame);
 }
 .ak-clip-cap strong {
-  font-weight: 900;
+  font-weight: 800;
   font-size: max(17px, calc(21 * var(--u)));
   letter-spacing: -0.01em;
 }
@@ -1426,14 +1477,16 @@ h1.ak-display {
 }
 .ak-field {
   display: grid;
+  align-content: start;
   gap: 5px;
 }
 .ak-field label {
-  font-weight: 800;
+  font-weight: 700;
   font-size: var(--fs-small);
 }
 .ak-field input,
-.ak-field textarea {
+.ak-field textarea,
+.ak-field select {
   width: 100%;
   min-height: max(44px, calc(48 * var(--u)));
   padding: 9px 16px;
@@ -1450,18 +1503,29 @@ h1.ak-display {
   min-height: max(84px, calc(100 * var(--u)));
   resize: vertical;
 }
+.ak-field select {
+  appearance: none;
+  padding-right: 40px;
+  background: #fff
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233e1c10' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+    no-repeat right 14px center / 18px;
+  cursor: pointer;
+}
 .ak-field input:hover,
-.ak-field textarea:hover {
+.ak-field textarea:hover,
+.ak-field select:hover {
   background: #fff;
 }
 .ak-field input:focus,
-.ak-field textarea:focus {
+.ak-field textarea:focus,
+.ak-field select:focus {
   outline: none;
   border-color: var(--flame);
   box-shadow: 0 0 0 4px rgba(254, 138, 44, 0.3);
 }
 .ak-field[data-invalid] input,
-.ak-field[data-invalid] textarea {
+.ak-field[data-invalid] textarea,
+.ak-field[data-invalid] select {
   border-color: #b3260b;
 }
 .ak-error {
@@ -1487,7 +1551,7 @@ h1.ak-display {
 }
 .ak-text-link {
   justify-self: center;
-  font-weight: 800;
+  font-weight: 700;
   font-size: var(--fs-small);
   background-image: linear-gradient(currentColor, currentColor);
   background-size: 0% 2px;
@@ -1526,7 +1590,7 @@ a.ak-tile:hover,
 }
 .ak-tile h2,
 .ak-tile h3 {
-  font-weight: 900;
+  font-weight: 800;
   font-size: max(21px, calc(26 * var(--u)));
   line-height: 1.04;
   letter-spacing: -0.015em;
@@ -1558,14 +1622,14 @@ a.ak-tile:hover,
   transform: rotate(-8deg) scale(1.06);
 }
 .ak-tile-num {
-  font-weight: 900;
+  font-weight: 800;
   font-size: max(30px, calc(40 * var(--u)));
   line-height: 1;
   color: var(--flame);
 }
 .ak-spec strong {
   display: block;
-  font-weight: 900;
+  font-weight: 800;
   font-size: max(22px, calc(28 * var(--u)));
   line-height: 1;
 }
@@ -1575,7 +1639,7 @@ a.ak-tile:hover,
 }
 
 .ak-quote {
-  font-weight: 800;
+  font-weight: 700;
   font-size: max(22px, calc(30 * var(--u)));
   line-height: 1.22;
   letter-spacing: -0.012em;
@@ -1585,8 +1649,8 @@ a.ak-tile:hover,
   display: block;
   height: 0.42em;
   margin-bottom: 0.08em;
-  font-family: "PerfectCorporate", sans-serif;
-  font-weight: 900;
+  font-family: var(--font-display);
+  font-weight: 800;
   font-size: 3.6em;
   line-height: 0.9;
   color: var(--orange);
@@ -1604,7 +1668,7 @@ a.ak-tile:hover,
   border-color: var(--brown);
   box-shadow: 0 6px 0 var(--orange-deep);
   text-align: center;
-  font-weight: 800;
+  font-weight: 700;
   font-size: var(--fs-small);
   cursor: pointer;
   transition:
@@ -1663,7 +1727,7 @@ a.ak-tile:hover,
   border-radius: 999px;
   background: var(--paper);
   color: var(--brown);
-  font-weight: 800;
+  font-weight: 700;
   font-size: var(--fs-small);
   cursor: pointer;
   transition:
@@ -1716,14 +1780,14 @@ a.ak-tile:hover,
   object-fit: contain;
 }
 .ak-detail h3 {
-  font-weight: 900;
+  font-weight: 800;
   font-size: max(30px, calc(44 * var(--u)));
   line-height: 1;
   letter-spacing: -0.02em;
 }
 .ak-detail h4 {
   margin: 6px 0 0;
-  font-weight: 800;
+  font-weight: 700;
   font-size: max(18px, calc(22 * var(--u)));
   color: var(--orange);
 }
@@ -1792,8 +1856,10 @@ a.ak-tile:hover,
   display: flex;
   align-items: center;
   gap: 16px;
-  font-family: "Akedah Script", cursive;
-  font-size: 26px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 18px;
+  letter-spacing: -0.01em;
   color: var(--cream-soft);
 }
 .ak-foot-tagline::before,
@@ -1982,4 +2048,2184 @@ a.ak-tile:hover,
     animation: none !important;
     transition-duration: 1ms !important;
   }
+}
+
+/* ================================================================== */
+/* 2026-12 redesign: flow sections, live, doors, agenda, sponsors      */
+/* ================================================================== */
+
+/* Single-column grids never grow past the screen (the moving logo strip
+   is as wide as all its logos). */
+.ak-hero,
+.ak-doors,
+.ak-tv-grid,
+.ak-agenda,
+.ak-words,
+.ak-contact,
+.ak-offer,
+.ak-signup,
+.ak-sponsor-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+.ak-tv-main,
+.ak-tv-side,
+.ak-hero-copy,
+.ak-contact-intro {
+  min-width: 0;
+}
+.ak-guest-when > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+.ak-guest-when > span + span {
+  margin-left: 6px;
+}
+
+/* Hero ------------------------------------------------------------- */
+.ak-hero {
+  display: grid;
+  gap: 44px;
+  align-items: center;
+}
+.ak-hero-copy {
+  display: grid;
+  gap: 18px;
+  justify-items: start;
+}
+.ak-hero-title {
+  font-size: var(--fs-h1);
+}
+.ak-hero-lead {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--fs-h3);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  max-width: 24ch;
+}
+.ak-hero-copy .ak-copy {
+  max-width: 46ch;
+}
+.ak-hero-copy .ak-actions {
+  margin-top: 8px;
+}
+.ak-hero-visual {
+  position: relative;
+  width: min(100%, 470px);
+  justify-self: center;
+}
+.ak-hero-visual::before {
+  content: "";
+  position: absolute;
+  inset: 8% -6% -5% 10%;
+  border-radius: 40px;
+  background: var(--orange);
+}
+.ak-hero-photo {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 34px;
+  background: var(--sand);
+  box-shadow: 0 34px 60px -34px rgba(62, 28, 16, 0.6);
+}
+.ak-hero-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 24%;
+  /* A slightly closer crop keeps the studio's blue lights out of frame. */
+  transform: scale(1.14);
+  transform-origin: 62% 26%;
+  filter: sepia(0.08) saturate(1.04);
+  transition: transform 700ms var(--ease-out);
+}
+.ak-hero-visual:hover .ak-hero-photo img {
+  transform: scale(1.17);
+}
+.ak-hero-bubble {
+  position: absolute;
+  left: -14%;
+  top: 9%;
+  width: 34%;
+}
+.ak-hero-mic {
+  position: absolute;
+  right: -12%;
+  bottom: 7%;
+  width: 27%;
+}
+
+/* "Ao vivo" badge -------------------------------------------------- */
+.ak-onair {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 8px 20px 8px 16px;
+  border-radius: 999px;
+  background: var(--brown);
+  color: var(--cream);
+  box-shadow: 0 4px 0 #1c0b04;
+  transition:
+    transform 150ms var(--ease-out),
+    box-shadow 150ms var(--ease-out),
+    background-color 150ms var(--ease-out);
+}
+.ak-onair:hover {
+  background: var(--brown-2);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 #1c0b04;
+}
+.ak-onair:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #1c0b04;
+}
+.ak-onair-text {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 8px;
+  font-size: var(--fs-small);
+  line-height: 1.25;
+}
+.ak-onair-text strong {
+  font-weight: 700;
+}
+.ak-onair-text span {
+  color: var(--cream-soft);
+}
+.ak-onair-dot {
+  position: relative;
+  flex: none;
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #ff3b1f;
+}
+.ak-onair-dot::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+  border: 2px solid #ff3b1f;
+  animation: ak-ping 1.7s ease-out 5;
+}
+.is-live .ak-onair-dot::after,
+.ak-onair:hover .ak-onair-dot::after {
+  animation-iteration-count: infinite;
+}
+@keyframes ak-ping {
+  from {
+    transform: scale(0.5);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+
+/* The four doors --------------------------------------------------- */
+.ak-doors {
+  display: grid;
+  gap: 16px;
+}
+.ak-pedestal {
+  display: grid;
+  overflow: hidden;
+  border-radius: 28px;
+  background: var(--brown);
+  color: var(--cream);
+  box-shadow:
+    0 6px 0 var(--orange-deep),
+    0 40px 60px -40px rgba(36, 16, 6, 0.8);
+}
+.ak-pedestal-photo {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: var(--brown-2);
+}
+.ak-pedestal-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Anchored to the top: if anything is trimmed, it is below the shoulders. */
+  object-position: 50% 0%;
+  transform-origin: 50% 0%;
+  transition: transform 700ms var(--ease-out);
+}
+.ak-pedestal:hover .ak-pedestal-photo img {
+  transform: scale(1.03);
+}
+.ak-pedestal-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: clamp(22px, 3vw, 34px);
+}
+.ak-pedestal-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: var(--fs-small);
+  color: var(--orange);
+}
+.ak-pedestal-kicker svg {
+  width: 18px;
+  height: 18px;
+}
+.ak-pedestal h3 {
+  font-weight: 800;
+  font-size: clamp(30px, 3.4vw, 46px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.ak-pedestal-topic {
+  font-size: calc(var(--fs-body) * 1.05);
+  color: var(--cream-soft);
+  max-width: 30ch;
+}
+.ak-pedestal-when {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 6px 0 10px;
+}
+.ak-pedestal-when div {
+  padding: 10px 16px;
+  border-radius: 14px;
+  background: rgba(251, 230, 195, 0.08);
+  border: 1px solid rgba(251, 230, 195, 0.14);
+}
+.ak-pedestal-when dt {
+  font-size: calc(var(--fs-small) * 0.9);
+  color: var(--cream-soft);
+}
+.ak-pedestal-when dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: calc(var(--fs-body) * 1.12);
+}
+.ak-pedestal .ak-actions {
+  margin-top: auto;
+}
+.ak-pedestal .ak-btn--ghost {
+  color: var(--cream);
+}
+.ak-pedestal .ak-btn--ghost:hover {
+  background: var(--cream);
+  color: var(--brown);
+  box-shadow: inset 0 0 0 2.5px var(--cream);
+}
+.ak-door {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: start;
+  gap: 6px 16px;
+  padding: 22px 24px;
+  border-radius: 22px;
+  background: #fffaf1;
+  border: 1.5px solid var(--line);
+  transition:
+    transform 200ms var(--ease-out),
+    box-shadow 200ms var(--ease-out),
+    border-color 200ms var(--ease-out);
+}
+.ak-door:hover,
+.ak-door:focus-within {
+  transform: translateY(-2px);
+  border-color: rgba(62, 28, 16, 0.3);
+  box-shadow: 0 24px 40px -28px rgba(62, 28, 16, 0.5);
+}
+.ak-door > :not(.ak-door-icon) {
+  grid-column: 2;
+}
+.ak-door-icon {
+  grid-row: 1 / span 3;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--orange);
+  color: var(--brown);
+  transition: transform 250ms var(--ease-out);
+}
+.ak-door:hover .ak-door-icon {
+  transform: rotate(-8deg) scale(1.05);
+}
+.ak-door-icon svg {
+  width: 22px;
+  height: 22px;
+}
+.ak-door h3 {
+  font-weight: 700;
+  font-size: clamp(20px, 1.7vw, 24px);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+.ak-door p {
+  font-size: var(--fs-small);
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+.ak-door .ak-btn {
+  justify-self: start;
+  margin-top: 8px;
+}
+.ak-door--accent {
+  background: var(--peach);
+  border-color: rgba(196, 74, 10, 0.25);
+}
+.ak-door--accent .ak-door-icon {
+  background: var(--brown);
+  color: var(--orange);
+}
+@media (min-width: 760px) {
+  .ak-pedestal {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+  }
+  .ak-pedestal-photo {
+    aspect-ratio: auto;
+    min-height: 100%;
+  }
+}
+@media (min-width: 1000px) {
+  .ak-doors {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  }
+  .ak-pedestal {
+    grid-row: 1 / span 3;
+  }
+}
+
+/* TV Akedah Podcast ------------------------------------------------ */
+.ak-tv-grid {
+  display: grid;
+  gap: 18px;
+  align-items: start;
+}
+.ak-player {
+  padding: 10px;
+  border-radius: 26px;
+  background: #140804;
+  box-shadow:
+    inset 0 0 0 1.5px rgba(251, 230, 195, 0.1),
+    0 40px 70px -40px #000;
+}
+.ak-player-screen {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #000;
+  transform-origin: 50% 50%;
+}
+.ak-player-screen iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.ak-player-poster {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--cream);
+  cursor: pointer;
+}
+.ak-player-poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* A closer crop on the guest keeps the studio's old blue screen out. */
+  transform: scale(1.42);
+  transform-origin: 14% 52%;
+  transition: transform 600ms var(--ease-out);
+}
+.ak-player-poster::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(20, 8, 4, 0.35) 0%, rgba(20, 8, 4, 0) 30%, rgba(20, 8, 4, 0) 60%, rgba(20, 8, 4, 0.55) 100%);
+}
+.ak-player-poster:hover img {
+  transform: scale(1.46);
+}
+.ak-player-play {
+  position: absolute;
+  z-index: 1;
+  /* Beside the guest, not over the face. */
+  left: 20%;
+  top: 56%;
+  display: grid;
+  place-items: center;
+  width: clamp(64px, 9vw, 96px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--orange);
+  color: var(--brown);
+  box-shadow: 0 6px 0 var(--orange-deep), 0 20px 40px -10px rgba(0, 0, 0, 0.6);
+  transform: translate(-50%, -50%);
+  transition:
+    transform 200ms var(--ease-out),
+    box-shadow 200ms var(--ease-out);
+}
+.ak-player-play svg {
+  width: 40%;
+  height: 40%;
+  margin-left: 8%;
+}
+.ak-player-poster:hover .ak-player-play {
+  transform: translate(-50%, calc(-50% - 3px)) scale(1.05);
+  box-shadow: 0 9px 0 var(--orange-deep), 0 24px 44px -10px rgba(0, 0, 0, 0.6);
+}
+.ak-player-poster:active .ak-player-play {
+  transform: translate(-50%, calc(-50% + 3px)) scale(0.98);
+  box-shadow: 0 2px 0 var(--orange-deep);
+}
+.ak-player-state {
+  position: absolute;
+  z-index: 1;
+  left: 16px;
+  top: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(20, 8, 4, 0.75);
+  font-weight: 700;
+  font-size: var(--fs-small);
+}
+.ak-player-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--cream);
+  color: var(--brown);
+  cursor: pointer;
+  transition: transform 150ms var(--ease-out);
+}
+.ak-player-close:hover {
+  transform: rotate(90deg);
+}
+.ak-player-close svg {
+  width: 20px;
+  height: 20px;
+}
+.ak-player-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  padding: 12px 8px 4px;
+  font-size: var(--fs-small);
+}
+.ak-player-channel {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.ak-player-next {
+  color: var(--cream-soft);
+}
+.ak-player-bar a {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(251, 230, 195, 0.25);
+  font-weight: 700;
+  transition:
+    background-color 150ms var(--ease-out),
+    color 150ms var(--ease-out),
+    transform 150ms var(--ease-out);
+}
+.ak-player-bar a:hover {
+  background: var(--cream);
+  color: var(--brown);
+  transform: translateY(-1px);
+}
+.ak-player-bar a svg {
+  width: 15px;
+  height: 15px;
+}
+.ak-tv-sponsors {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 14px;
+  padding: 10px 10px 10px 18px;
+  border-radius: 20px;
+  background: rgba(251, 230, 195, 0.06);
+  border: 1px solid rgba(251, 230, 195, 0.12);
+}
+.ak-tv-sponsors-title {
+  flex: none;
+  font-weight: 700;
+  font-size: var(--fs-small);
+  color: var(--cream-soft);
+}
+.ak-tv-side {
+  display: grid;
+  gap: 14px;
+}
+.ak-tv-card {
+  padding: 18px 20px;
+  border-radius: 20px;
+  background: var(--studio-2);
+  border: 1px solid rgba(251, 230, 195, 0.1);
+}
+.ak-tv-card-title {
+  font-weight: 700;
+  font-size: var(--fs-small);
+  color: var(--orange);
+}
+.ak-tv-card-when {
+  margin-top: 4px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(20px, 1.9vw, 26px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.ak-tv-card-guest {
+  margin-top: 4px;
+  color: var(--cream-soft);
+}
+.ak-tv-guest {
+  display: grid;
+  grid-template-columns: 60px minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+  margin: 12px 0 8px;
+}
+.ak-tv-guest img {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 20%;
+}
+.ak-tv-guest h3 {
+  font-weight: 700;
+  font-size: 19px;
+}
+.ak-tv-guest p {
+  margin-top: 2px;
+  font-size: calc(var(--fs-small) * 0.93);
+  line-height: 1.4;
+  color: var(--cream-soft);
+}
+.ak-tv-episode .ak-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 32px;
+}
+.ak-tv-episode .ak-text-link svg {
+  width: 15px;
+  height: 15px;
+}
+.ak-tone-studio .ak-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 10px;
+  padding: 16px 18px;
+  border-radius: 20px;
+  background: var(--studio-2);
+  border: 1px solid rgba(251, 230, 195, 0.1);
+  box-shadow: none;
+}
+.ak-tone-studio .ak-stat {
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+.ak-tone-studio .ak-stat + .ak-stat {
+  padding-left: 10px;
+  border-left: 1px solid rgba(251, 230, 195, 0.14);
+}
+.ak-tone-studio .ak-stat-icon {
+  width: 38px;
+  height: 38px;
+  border: 0;
+  background: rgba(251, 230, 195, 0.1);
+  color: var(--cream);
+}
+.ak-tone-studio .ak-stat:first-child .ak-stat-icon {
+  background: #ff0000;
+  color: #fff;
+}
+.ak-tone-studio .ak-stat small {
+  color: var(--cream-soft);
+}
+.ak-tone-studio .ak-stats .ak-btn {
+  grid-column: 1 / -1;
+  margin: 0;
+  width: 100%;
+}
+@media (min-width: 1000px) {
+  .ak-tv-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 340px);
+    gap: 22px;
+  }
+}
+
+/* Sponsor plates and the moving strip ------------------------------ */
+.ak-plate {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 176px;
+  height: 78px;
+  padding: 14px 22px;
+  border-radius: 16px;
+}
+.ak-plate--dark {
+  background: #1a0b04;
+  box-shadow: inset 0 0 0 1px rgba(251, 230, 195, 0.1);
+}
+.ak-plate--light {
+  background: #fff;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.ak-plate img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.ak-marquee {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
+}
+.ak-marquee-window {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+}
+.ak-marquee-track {
+  display: flex;
+  gap: 14px;
+  width: max-content;
+  animation: ak-marquee 32s linear infinite;
+}
+.ak-marquee:hover .ak-marquee-track,
+.ak-marquee:focus-within .ak-marquee-track,
+.ak-marquee[data-paused] .ak-marquee-track {
+  animation-play-state: paused;
+}
+@keyframes ak-marquee {
+  to {
+    transform: translateX(calc(-50% - 7px));
+  }
+}
+.ak-marquee-toggle {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  opacity: 0.75;
+  cursor: pointer;
+  transition:
+    opacity 150ms var(--ease-out),
+    transform 150ms var(--ease-out);
+}
+.ak-marquee-toggle:hover {
+  opacity: 1;
+  transform: scale(1.06);
+}
+.ak-marquee-toggle svg {
+  width: 16px;
+  height: 16px;
+}
+.ak-marquee--compact .ak-plate {
+  width: 136px;
+  height: 56px;
+  padding: 10px 16px;
+  border-radius: 12px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ak-marquee-track {
+    flex-wrap: wrap;
+    width: auto;
+  }
+  .ak-marquee-track > [aria-hidden] {
+    display: none;
+  }
+  .ak-marquee-toggle {
+    display: none;
+  }
+}
+
+/* Agenda ------------------------------------------------------------ */
+.ak-agenda {
+  display: grid;
+  gap: 28px;
+}
+.ak-week-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  font-family: var(--font-text);
+  font-weight: 700;
+  font-size: var(--fs-body);
+  letter-spacing: 0;
+}
+.ak-week-title::after {
+  content: "";
+  flex: 1;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--line);
+}
+.ak-week-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.ak-guest-card {
+  overflow: hidden;
+  border-radius: 20px;
+  background: #fffaf1;
+  border: 1.5px solid var(--line);
+  transition:
+    transform 200ms var(--ease-out),
+    box-shadow 200ms var(--ease-out);
+}
+.ak-guest-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 24px 40px -26px rgba(62, 28, 16, 0.55);
+}
+.ak-guest-photo {
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--peach);
+}
+.ak-guest-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0%;
+  transform-origin: 50% 0%;
+  transition: transform 600ms var(--ease-out);
+}
+.ak-guest-card:hover .ak-guest-photo img {
+  transform: scale(1.03);
+}
+.ak-guest-info {
+  display: grid;
+  gap: 5px;
+  padding: 14px 16px 18px;
+}
+.ak-guest-when {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  font-weight: 700;
+  font-size: calc(var(--fs-small) * 0.93);
+  color: var(--orange-deep);
+}
+.ak-guest-when svg {
+  width: 15px;
+  height: 15px;
+}
+
+.ak-guest-info h4 {
+  font-weight: 700;
+  font-size: clamp(17px, 1.5vw, 21px);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+.ak-guest-topic {
+  font-size: var(--fs-small);
+  line-height: 1.35;
+  color: var(--ink-soft);
+}
+@media (min-width: 760px) {
+  .ak-agenda {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+}
+
+/* Video stills (Em poucas palavras, Cortes) ------------------------- */
+.ak-frame {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 20px;
+  background: var(--brown);
+  color: var(--cream);
+  transition:
+    transform 200ms var(--ease-out),
+    box-shadow 200ms var(--ease-out);
+}
+.ak-frame--portrait {
+  aspect-ratio: 4 / 5;
+}
+.ak-frame--short {
+  aspect-ratio: 9 / 16;
+}
+.ak-frame-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 56% 40%;
+  transition: transform 600ms var(--ease-out);
+}
+.ak-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(36, 16, 6, 0) 52%, rgba(36, 16, 6, 0.82) 100%);
+}
+.ak-frame:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 26px 40px -24px rgba(62, 28, 16, 0.6);
+}
+.ak-frame:hover img {
+  transform: scale(1.03);
+}
+.ak-frame-play {
+  position: absolute;
+  z-index: 2;
+  left: 12px;
+  top: 12px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--orange);
+  color: var(--brown);
+  transition: transform 200ms var(--ease-out);
+}
+.ak-frame:hover .ak-frame-play {
+  transform: scale(1.08);
+}
+.ak-frame-play svg {
+  width: 16px;
+  height: 16px;
+  margin-left: 2px;
+}
+.ak-frame-name {
+  position: absolute;
+  z-index: 2;
+  left: 14px;
+  right: 14px;
+  bottom: 12px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-small);
+  line-height: 1.2;
+}
+.ak-frame--short .ak-frame-play {
+  left: auto;
+  right: 12px;
+  border-radius: 12px;
+  background: #ff0000;
+  color: #fff;
+}
+.ak-words {
+  display: grid;
+  gap: 32px;
+  align-items: start;
+}
+.ak-words-copy .ak-head {
+  margin-bottom: 14px;
+}
+.ak-words-copy .ak-head-lead {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--fs-h3);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: var(--brown);
+}
+.ak-words-copy .ak-actions {
+  margin-top: 22px;
+}
+.ak-words-frames {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.ak-cuts-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px 32px;
+  margin-bottom: clamp(24px, 3vw, 36px);
+}
+.ak-cuts-head .ak-head {
+  margin-bottom: 0;
+}
+.ak-cuts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+@media (max-width: 759px) {
+  .ak-cuts > li:nth-child(5) {
+    display: none;
+  }
+}
+@media (min-width: 760px) {
+  .ak-cuts {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 14px;
+  }
+}
+@media (min-width: 1000px) {
+  .ak-words {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 56px;
+  }
+}
+
+/* Sponsors on the home page ---------------------------------------- */
+.ak-sponsors-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px 32px;
+  margin-bottom: clamp(24px, 3vw, 36px);
+}
+.ak-sponsors-head .ak-head {
+  margin-bottom: 0;
+}
+
+/* Sponsor cards (sponsors page) ------------------------------------ */
+.ak-sponsor-grid {
+  display: grid;
+  gap: 20px;
+}
+.ak-sponsor {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  overflow: hidden;
+  border-radius: 26px;
+  background: #fffaf1;
+  border: 1.5px solid var(--line);
+  box-shadow: 0 26px 50px -36px rgba(62, 28, 16, 0.5);
+  scroll-margin-top: 100px;
+  transition:
+    transform 200ms var(--ease-out),
+    box-shadow 200ms var(--ease-out);
+}
+.ak-sponsor:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 34px 56px -34px rgba(62, 28, 16, 0.6);
+}
+.ak-sponsor-plate.ak-plate {
+  width: 100%;
+  height: 150px;
+  padding: 30px 48px;
+  border-radius: 0;
+}
+.ak-sponsor-plate img {
+  max-height: 84px;
+  transition: transform 400ms var(--ease-out);
+}
+.ak-sponsor:hover .ak-sponsor-plate img {
+  transform: scale(1.03);
+}
+.ak-sponsor-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px 24px 24px;
+}
+.ak-sponsor-cat {
+  font-weight: 700;
+  font-size: var(--fs-small);
+  color: var(--orange-deep);
+}
+.ak-sponsor h3 {
+  font-weight: 800;
+  font-size: clamp(24px, 2.2vw, 30px);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+.ak-sponsor-text {
+  color: var(--ink-soft);
+  max-width: 52ch;
+}
+.ak-coupon {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  margin-top: 4px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 2px dashed rgba(196, 74, 10, 0.45);
+  background: rgba(254, 138, 44, 0.1);
+}
+.ak-coupon-info {
+  display: grid;
+  gap: 1px;
+  flex: 1 1 170px;
+}
+.ak-coupon-label {
+  font-weight: 700;
+  font-size: calc(var(--fs-small) * 0.9);
+  color: var(--ink-soft);
+}
+.ak-coupon code {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 22px;
+  letter-spacing: 0.04em;
+  color: var(--brown);
+}
+.ak-coupon-benefit {
+  font-size: var(--fs-small);
+}
+.ak-coupon-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--brown);
+  color: var(--cream);
+  font-weight: 700;
+  font-size: var(--fs-small);
+  cursor: pointer;
+  box-shadow: 0 3px 0 #1c0b04;
+  transition:
+    transform 150ms var(--ease-out),
+    box-shadow 150ms var(--ease-out),
+    background-color 150ms var(--ease-out);
+}
+.ak-coupon-copy:hover {
+  background: var(--brown-2);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 0 #1c0b04;
+}
+.ak-coupon-copy:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #1c0b04;
+}
+.ak-coupon-copy svg {
+  width: 17px;
+  height: 17px;
+}
+.ak-sponsor-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 8px;
+}
+.ak-owner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.ak-owner img {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 28%;
+  background: var(--sand);
+}
+.ak-owner strong {
+  display: block;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.ak-owner small {
+  font-size: calc(var(--fs-small) * 0.93);
+  color: var(--ink-soft);
+}
+.ak-sponsor-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ak-sponsor-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line);
+  background: #fff;
+  font-weight: 700;
+  font-size: var(--fs-small);
+  transition:
+    border-color 150ms var(--ease-out),
+    transform 150ms var(--ease-out);
+}
+.ak-sponsor-links a:hover {
+  border-color: var(--brown);
+  transform: translateY(-2px);
+}
+.ak-sponsor-links svg {
+  width: 18px;
+  height: 18px;
+}
+@media (min-width: 900px) {
+  .ak-sponsor-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Sponsor offer (what a sponsor gets) ------------------------------- */
+.ak-offer {
+  display: grid;
+  gap: 32px;
+  align-items: center;
+}
+.ak-offer-list {
+  display: grid;
+  gap: 12px;
+}
+.ak-offer-list li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 4px 16px;
+  padding: 18px 20px;
+  border-radius: 20px;
+  background: #fffaf1;
+  border: 1.5px solid var(--line);
+}
+.ak-offer-list svg {
+  grid-row: 1 / span 2;
+  width: 26px;
+  height: 26px;
+  color: var(--orange-deep);
+}
+.ak-offer-list strong {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: -0.015em;
+}
+.ak-offer-list span {
+  font-size: var(--fs-small);
+  color: var(--ink-soft);
+}
+@media (min-width: 1000px) {
+  .ak-offer {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 64px;
+  }
+}
+
+/* Social channels and the contact form ----------------------------- */
+.ak-socials {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.ak-social {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 78px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: #fffaf1;
+  border: 1.5px solid var(--line);
+  transition:
+    transform 200ms var(--ease-out),
+    box-shadow 200ms var(--ease-out),
+    border-color 200ms var(--ease-out);
+}
+.ak-social:hover {
+  transform: translateY(-2px);
+  border-color: rgba(62, 28, 16, 0.3);
+  box-shadow: 0 22px 36px -26px rgba(62, 28, 16, 0.55);
+}
+.ak-social-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  color: #fff;
+}
+.ak-social-icon svg {
+  width: 24px;
+  height: 24px;
+}
+.ak-social--youtube .ak-social-icon {
+  background: #ff0000;
+}
+.ak-social--instagram .ak-social-icon {
+  background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
+}
+.ak-social--spotify .ak-social-icon {
+  background: #1ed760;
+  color: #000;
+}
+.ak-social--whatsapp .ak-social-icon {
+  background: #25d366;
+}
+.ak-social-text {
+  min-width: 0;
+}
+.ak-social-text strong {
+  display: block;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.ak-social-text small {
+  display: block;
+  font-size: calc(var(--fs-small) * 0.93);
+  line-height: 1.3;
+  color: var(--ink-soft);
+}
+.ak-social-go {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-left: auto;
+  opacity: 0.5;
+  transition:
+    transform 200ms var(--ease-out),
+    opacity 200ms var(--ease-out);
+}
+.ak-social:hover .ak-social-go {
+  opacity: 1;
+  transform: translate(2px, -2px);
+}
+.ak-contact {
+  display: grid;
+  gap: 32px;
+  align-items: start;
+}
+.ak-contact-intro .ak-head {
+  margin-bottom: 24px;
+}
+.ak-contact-form {
+  padding: clamp(20px, 2.4vw, 28px);
+}
+.ak-form-title {
+  margin-bottom: 14px;
+  font-weight: 700;
+  font-size: clamp(20px, 1.8vw, 24px);
+  letter-spacing: -0.02em;
+}
+.ak-form--guest {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding: 0;
+}
+.ak-field--wide,
+.ak-form-end,
+.ak-form-status {
+  grid-column: 1 / -1;
+}
+.ak-form-end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+}
+.ak-form-end .ak-btn {
+  width: auto;
+  margin-top: 0;
+}
+.ak-form-end .ak-form-help {
+  flex: 1 1 200px;
+  text-align: left;
+}
+.ak-hint {
+  font-size: calc(var(--fs-small) * 0.9);
+  color: var(--ink-soft);
+}
+@media (max-width: 599px) {
+  .ak-form--guest {
+    grid-template-columns: 1fr;
+  }
+  .ak-form-end .ak-btn {
+    width: 100%;
+  }
+  .ak-socials {
+    grid-template-columns: 1fr;
+  }
+}
+@media (min-width: 1000px) {
+  .ak-contact {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 540px);
+    gap: 56px;
+  }
+}
+
+/* Guest sign-up (contact page) -------------------------------------- */
+.ak-signup {
+  display: grid;
+  gap: 32px;
+  align-items: start;
+}
+.ak-signup-steps {
+  display: grid;
+  gap: 12px;
+  margin-top: 8px;
+}
+.ak-signup-steps li {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+.ak-signup-steps b {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--brown);
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+.ak-signup-steps span {
+  padding-top: 6px;
+  color: var(--ink-soft);
+}
+@media (min-width: 1000px) {
+  .ak-signup {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 600px);
+    gap: 56px;
+  }
+}
+
+/* Flow sections on the desktop canvas ------------------------------- */
+@media (min-width: 1100px) {
+  .ak-sec.ak-sec--flow {
+    --fs-h2: max(36px, calc(52 * var(--u)));
+    height: auto;
+    padding: calc(var(--sheet-r) + 80 * var(--u)) 0 calc(var(--sheet-r) + 96 * var(--u));
+  }
+  .ak-main > .ak-sec--flow:first-child {
+    padding-top: calc(150 * var(--u));
+  }
+  .ak-sec--flow .ak-wrap {
+    width: calc(1180 * var(--u));
+    max-width: none;
+  }
+  .ak-sec--flow .ak-wrap--narrow {
+    width: calc(980 * var(--u));
+  }
+  .ak-hero .ak-hero-title {
+    font-size: max(44px, calc(62 * var(--u)));
+  }
+  .ak-main > #inicio.ak-sec--flow {
+    padding-top: calc(130 * var(--u));
+    padding-bottom: calc(var(--sheet-r) + 40 * var(--u));
+  }
+  #comece.ak-sec--flow {
+    padding-top: calc(var(--sheet-r) + 36 * var(--u));
+  }
+  .ak-sec--flow .ak-head {
+    max-width: calc(760 * var(--u));
+    margin-bottom: calc(40 * var(--u));
+  }
+  .ak-sec--flow .ak-head--center {
+    margin-inline: auto;
+  }
+  .ak-hero {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: calc(90 * var(--u));
+  }
+  .ak-hero-visual {
+    width: calc(440 * var(--u));
+  }
+  .ak-tv-grid {
+    grid-template-columns: minmax(0, 1fr) calc(350 * var(--u));
+  }
+  .ak-contact {
+    grid-template-columns: minmax(0, 1fr) calc(560 * var(--u));
+  }
+}
+@media (max-width: 1099px) {
+  .ak-hero-visual {
+    margin-top: 12px;
+  }
+  .ak-hero-bubble {
+    left: -6%;
+  }
+  .ak-hero-mic {
+    right: -4%;
+  }
+}
+
+/* A short band section (one title and one row) ---------------------- */
+.ak-band-title {
+  margin-bottom: 18px;
+  font-weight: 700;
+  font-size: clamp(22px, 2vw, 28px);
+  letter-spacing: -0.02em;
+}
+.ak-marquee-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 18px;
+}
+.ak-marquee-row .ak-marquee {
+  flex: 1 1 420px;
+}
+.ak-hero-art {
+  position: relative;
+  width: min(100%, 600px);
+  justify-self: center;
+}
+@media (min-width: 1100px) {
+  .ak-sec.ak-sec--band {
+    padding-top: calc(var(--sheet-r) + 44 * var(--u));
+    padding-bottom: calc(var(--sheet-r) + 56 * var(--u));
+  }
+  .ak-hero-art {
+    width: calc(600 * var(--u));
+  }
+}
+@media (max-width: 599px) {
+  .ak-marquee-row .ak-btn {
+    flex: 1 1 100%;
+  }
+}
+
+/* A real portrait on an illustrated page ---------------------------- */
+.ak-portrait {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 30px;
+  background: var(--brown);
+  box-shadow:
+    14px 14px 0 var(--orange),
+    0 34px 60px -34px rgba(62, 28, 16, 0.6);
+}
+.ak-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 22%;
+  transition: transform 700ms var(--ease-out);
+}
+.ak-portrait:hover img {
+  transform: scale(1.03);
+}
+
+.ak-sponsor--cta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 10px;
+  min-height: 320px;
+  padding: 32px;
+  background: var(--orange);
+  border-color: transparent;
+  color: var(--brown);
+}
+.ak-sponsor--cta strong {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(26px, 2.4vw, 34px);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+.ak-sponsor--cta > span:not(.ak-btn):not(.ak-sponsor-cta-plus) {
+  max-width: 34ch;
+}
+.ak-sponsor--cta .ak-btn {
+  margin-top: 10px;
+  background: var(--brown);
+  color: var(--cream);
+  --edge: #1c0b04;
+}
+.ak-sponsor-cta-plus {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--brown);
+  color: var(--orange);
+  transition: transform 250ms var(--ease-out);
+}
+.ak-sponsor--cta:hover .ak-sponsor-cta-plus {
+  transform: rotate(90deg);
+}
+.ak-sponsor-cta-plus svg {
+  width: 28px;
+  height: 28px;
+}
+
+/* ================================================================== */
+/* 2026-12-14 (2nd pass): illustrated look back                        */
+/* ================================================================== */
+
+/* Hero: the host's photo set like the illustrations, stage behind. */
+.ak-hero-host .ak-art {
+  filter: drop-shadow(0 26px 30px rgba(62, 28, 16, 0.18));
+}
+/* The desk's bottom edge (and its right end) tuck under the next sheet and
+   the screen's edge, so the photo sits on the page like the illustrations. */
+.ak-hero-art.ak-hero-host {
+  align-self: end;
+  margin-bottom: calc(-1 * clamp(76px, 11vw, 112px));
+}
+@media (max-width: 699px) {
+  .ak-hero-art.ak-hero-host {
+    width: calc(100% + 2 * var(--gutter));
+    max-width: none;
+    margin-inline: calc(-1 * var(--gutter));
+  }
+}
+@media (min-width: 1100px) {
+  .ak-hero-art.ak-hero-host {
+    width: calc(600 * var(--u));
+    margin-right: calc(-95 * var(--u));
+    /* only the desk's last ~40px go under the next sheet: the hand and the
+       microphone stay in view, with room for the scroll parallax */
+    margin-bottom: calc(-1 * (40 * var(--u) + 40px));
+  }
+}
+
+/* TV section: the title on the TV's top line, the next live on its
+   bottom line. */
+.ak-display--sm {
+  font-size: clamp(34px, 8.6vw, 52px);
+}
+.ak-tv-col {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.ak-tv-col.has-h {
+  justify-content: space-between;
+}
+.ak-tv-col .ak-guest {
+  padding: max(18px, calc(22 * var(--u)));
+}
+.ak-tv-col .ak-guest-body {
+  grid-template-columns: 24% 1fr;
+  margin: max(10px, calc(14 * var(--u))) 0;
+}
+.ak-tv-col .ak-guest h3 {
+  font-size: max(22px, calc(27 * var(--u)));
+}
+/* Beside the sponsor strip the counter keeps one line: subscribers and the
+   subscribe button (the episode's likes are left to the YouTube page). */
+.ak-tv-counter .ak-stats {
+  flex-wrap: nowrap;
+}
+.ak-tv-counter .ak-stat + .ak-stat {
+  display: none;
+}
+.ak-tv-counter .ak-stat-icon {
+  background: #ff0000;
+  color: #fff;
+  border-color: #ff0000;
+}
+.ak-tv-col .ak-avatar img {
+  object-position: 50% 0%;
+}
+@media (min-width: 1100px) {
+  .ak-display--sm {
+    font-size: max(32px, calc(46 * var(--u)));
+  }
+  .ak-tv-col .ak-stack > .ak-display + * {
+    margin-top: calc(16 * var(--u));
+  }
+}
+/* The TV's poster: a closer crop on the guest keeps the studio's old blue
+   screen out, and the play button sits beside the face. */
+.ak-tv-poster img {
+  transform: scale(1.42);
+  transform-origin: 14% 52%;
+}
+.ak-tv-poster:hover img {
+  transform: scale(1.46);
+}
+.ak-tv-play {
+  left: 24%;
+  top: 50%;
+}
+/* The sponsor strip under the TV, as a sticker like the counter. */
+.ak-tv-sponsors {
+  background: #fffaf1;
+  border: 2.5px solid var(--brown);
+  border-radius: 22px;
+  box-shadow: 0 5px 0 var(--flame);
+  color: var(--brown);
+  padding: 8px 8px 8px 18px;
+}
+.ak-tv-sponsors-title {
+  color: var(--brown);
+}
+
+/* Agenda: two cards at a time, the pair slides out and the next one in. */
+.ak-agenda-switch {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+.ak-agenda-switch button {
+  min-height: 44px;
+  padding: 0 20px;
+  border: 2px solid var(--brown);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--brown);
+  font-weight: 700;
+  font-size: var(--fs-small);
+  cursor: pointer;
+  transition:
+    background-color 150ms var(--ease-out),
+    transform 150ms var(--ease-out),
+    box-shadow 150ms var(--ease-out);
+}
+.ak-agenda-switch button:hover {
+  transform: translateY(-2px);
+}
+.ak-agenda-switch button[aria-pressed="true"] {
+  background: var(--orange);
+  box-shadow: 0 3px 0 var(--orange-deep);
+}
+.ak-agenda-switch .ak-agenda-pause {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  padding: 0;
+}
+.ak-agenda-pause svg {
+  width: 16px;
+  height: 16px;
+}
+.ak-agenda-pair {
+  display: grid;
+  gap: 18px;
+}
+.ak-agenda-pair .ak-agenda-card {
+  min-height: 0;
+  grid-template-columns: 40% 1fr;
+  animation: ak-agenda-in 520ms var(--ease-out) both;
+}
+.ak-agenda-pair .ak-agenda-card:nth-child(2) {
+  animation-delay: 90ms;
+}
+.ak-agenda-pair.is-leaving .ak-agenda-card {
+  animation: ak-agenda-out 380ms var(--ease-in) both;
+}
+.ak-agenda-pair.is-leaving .ak-agenda-card:nth-child(2) {
+  animation-delay: 60ms;
+}
+@keyframes ak-agenda-in {
+  from {
+    opacity: 0;
+    transform: translateX(48px);
+  }
+}
+@keyframes ak-agenda-out {
+  to {
+    opacity: 0;
+    transform: translateX(-48px);
+  }
+}
+.ak-agenda-pair .ak-agenda-photo {
+  aspect-ratio: 4 / 5;
+}
+.ak-agenda-pair .ak-agenda-photo img {
+  object-position: 50% 0%;
+}
+.ak-agenda-pair .ak-agenda-body {
+  justify-content: center;
+  gap: 8px;
+  padding: max(18px, calc(24 * var(--u)));
+}
+.ak-agenda-pair .ak-chip {
+  gap: 6px;
+}
+.ak-agenda-pair .ak-chip svg {
+  width: 14px;
+  height: 14px;
+}
+.ak-agenda-pair .ak-agenda-body h3 {
+  font-size: max(22px, calc(30 * var(--u)));
+}
+.ak-agenda-pair .ak-agenda-topic {
+  font-size: var(--fs-body);
+  -webkit-line-clamp: unset;
+}
+@media (min-width: 760px) {
+  .ak-agenda-pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+}
+
+/* Fanned video cards: a closer crop on the people. */
+.ak-clip-media img {
+  transform: scale(1.32);
+  transform-origin: var(--pos, 50%) 45%;
+}
+.ak-clip:hover .ak-clip-media img {
+  transform: scale(1.38);
+}
+
+/* The contact form, a little lighter than the original. */
+.ak-form--compact {
+  gap: max(10px, calc(11 * var(--u)));
+  padding: max(18px, calc(22 * var(--u)));
+}
+.ak-form--compact .ak-field input {
+  min-height: max(42px, calc(44 * var(--u)));
+}
+.ak-form--compact .ak-field textarea {
+  min-height: max(76px, calc(84 * var(--u)));
+}
+
+/* The agenda block holds the week switch above the pair. */
+.ak-agenda {
+  display: block;
+}
+
+@media (min-width: 1000px) {
+  #redes .ak-socials {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Phones and tablets: in the TV section the TV comes right after the title,
+   with the sponsor strip under it; the next live and the counter follow. */
+@media (max-width: 1099px) {
+  #ao-vivo {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  #ao-vivo > .ak-at {
+    margin: 0 auto;
+  }
+  #ao-vivo .ak-tv-col {
+    display: contents;
+  }
+  #ao-vivo .ak-tv-col > .ak-stack {
+    order: 1;
+  }
+  #ao-vivo .ak-tv-wrap {
+    order: 2;
+  }
+  #ao-vivo .ak-at:has(.ak-tv-sponsors) {
+    order: 3;
+  }
+  #ao-vivo .ak-tv-col > .ak-guest {
+    order: 4;
+  }
+  #ao-vivo .ak-tv-counter {
+    order: 5;
+  }
+  #ao-vivo .ak-tv-col > * {
+    width: 100%;
+    max-width: 660px;
+    margin-inline: auto;
+  }
+}
+@media (max-width: 699px) {
+  .ak-tv-bar {
+    gap: 8px;
+    min-height: 34px;
+    padding: 4px 4px 4px 12px;
+    font-size: 12px;
+  }
+  .ak-tv-bar a {
+    min-height: 28px;
+    padding: 0 10px;
+  }
+}
+.ak-tv-counter .ak-stats {
+  display: flex;
+  flex-wrap: nowrap;
+  border-radius: 999px;
+  padding: 10px 10px 10px 16px;
+}
+.ak-tv-counter .ak-stats .ak-stat {
+  flex-direction: row;
+  align-items: center;
+}
+.ak-tv-counter .ak-stats .ak-btn {
+  grid-column: auto;
+  margin-left: auto;
+}
+
+/* Agenda cards: the photo fills its column at the card's height. */
+.ak-agenda-pair .ak-agenda-photo {
+  aspect-ratio: auto;
+  min-height: 0;
+}
+.ak-agenda-pair .ak-agenda-card {
+  min-height: 230px;
+}
+.ak-agenda-pair .ak-agenda-body h3 {
+  font-size: clamp(20px, 5.6vw, 26px);
+}
+@media (min-width: 1100px) {
+  .ak-agenda-pair .ak-agenda-card {
+    min-height: calc(260 * var(--u));
+  }
+  .ak-agenda-pair .ak-agenda-body h3 {
+    font-size: max(22px, calc(30 * var(--u)));
+  }
+}
+
+.ak-socials > li {
+  display: flex;
+}
+.ak-socials .ak-social {
+  flex: 1;
+}
+
+/* ------------------------------------------------------------------ */
+/* "Por onde começar": a poster for the next interview and three      */
+/* sticker doors, each with its own illustration popping out           */
+/* ------------------------------------------------------------------ */
+.ak-poster {
+  display: grid;
+  grid-template-columns: 42% 1fr;
+  gap: max(16px, calc(24 * var(--u)));
+  padding: max(14px, calc(18 * var(--u)));
+  border-radius: 30px;
+}
+.ak-poster-photo {
+  position: relative;
+  min-height: 260px;
+  overflow: hidden;
+  border: 2.5px solid var(--brown);
+  border-radius: 20px;
+  background: var(--sand);
+}
+.ak-poster-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* anchored to the top: the head is never trimmed */
+  object-position: 50% 0%;
+  transform-origin: 50% 0%;
+  transition: transform 600ms var(--ease-out);
+}
+.ak-poster:hover .ak-poster-photo img {
+  transform: scale(1.04);
+}
+.ak-poster-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: max(8px, calc(10 * var(--u)));
+  padding: max(6px, calc(10 * var(--u))) max(4px, calc(8 * var(--u))) max(6px, calc(8 * var(--u))) 0;
+}
+.ak-poster-tag i {
+  position: relative;
+  background: #d8261b;
+}
+.ak-poster-tag i::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid #d8261b;
+  animation: ak-ping 1.7s ease-out 5;
+}
+.ak-poster:hover .ak-poster-tag i::after {
+  animation-iteration-count: infinite;
+}
+.ak-poster h3 {
+  margin-top: 4px;
+  font-weight: 800;
+  font-size: max(30px, calc(46 * var(--u)));
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+}
+.ak-poster-topic {
+  font-size: var(--fs-body);
+  line-height: 1.35;
+  color: var(--ink-soft);
+}
+.ak-poster-when {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ak-poster-when span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 0 12px;
+  border: 2px solid var(--brown);
+  border-radius: 999px;
+  background: var(--cream);
+  font-weight: 700;
+  font-size: var(--fs-small);
+  white-space: nowrap;
+}
+.ak-poster-when svg {
+  width: 15px;
+  height: 15px;
+  color: var(--flame);
+}
+.ak-poster .ak-actions {
+  margin-top: auto;
+  padding-top: 6px;
+  gap: 10px;
+}
+
+.ak-doors-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 96px;
+  padding-top: 72px;
+}
+.ak-door2 {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: max(70px, calc(84 * var(--u))) max(18px, calc(24 * var(--u))) max(20px, calc(24 * var(--u)));
+  transition:
+    transform 220ms var(--ease-out),
+    box-shadow 220ms var(--ease-out);
+}
+.ak-door2:hover,
+.ak-door2:focus-within {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 0 var(--flame);
+}
+.ak-door2--accent {
+  background: var(--peach);
+}
+.ak-door2-art {
+  position: absolute;
+  left: max(12px, calc(18 * var(--u)));
+  top: calc(-1 * max(70px, calc(84 * var(--u))));
+  display: flex;
+  align-items: flex-end;
+  width: max(140px, calc(170 * var(--u)));
+  height: max(130px, calc(156 * var(--u)));
+  rotate: -3deg;
+  filter: drop-shadow(0 8px 10px rgba(62, 28, 16, 0.16));
+  transition: transform 300ms var(--ease-out);
+}
+.ak-door2-art .ak-art {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: left bottom;
+}
+.ak-door2:hover .ak-door2-art {
+  transform: translateY(-6px) scale(1.04);
+}
+.ak-door2 h3 {
+  font-weight: 800;
+  font-size: max(21px, calc(26 * var(--u)));
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+}
+.ak-door2 p {
+  margin-bottom: 8px;
+  font-size: var(--fs-small);
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+.ak-door2 .ak-btn {
+  margin-top: auto;
+}
+@media (min-width: 760px) {
+  .ak-doors-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+  }
+}
+@media (max-width: 599px) {
+  .ak-poster {
+    grid-template-columns: 1fr;
+  }
+  .ak-poster-photo {
+    aspect-ratio: 1;
+    min-height: 0;
+  }
+}
+@media (min-width: 1100px) {
+  .ak-doors-row {
+    gap: calc(30 * var(--u));
+    padding-top: 0;
+  }
+  .ak-poster-photo {
+    min-height: 0;
+  }
+}
+
+/* A small ghost button keeps its outline (the small size's edge shadow would replace it). */
+.ak-btn--ghost.ak-btn--sm,
+.ak-btn--ghost.ak-btn--sm:hover {
+  box-shadow: inset 0 0 0 2px currentColor;
+}
+.ak-btn--ghost.ak-btn--sm:hover {
+  box-shadow: inset 0 0 0 2px var(--brown);
+}
+
+/* Brown sheet (the home's sponsors): cream text, deeper brown shapes. */
+.ak-tone-brown {
+  background: var(--brown);
+  color: var(--cream);
+  box-shadow: 0 -18px 38px -26px rgba(36, 16, 6, 0.8);
+}
+.ak-sec.ak-tone-brown .ak-copy {
+  color: var(--cream-soft);
+}
+.ak-tone-brown .ak-deco--brown {
+  color: var(--brown-2);
+}
+.ak-tone-brown :focus-visible {
+  outline-color: var(--orange);
+}
+.ak-tone-brown .ak-btn--ghost:hover {
+  background: var(--cream);
+  color: var(--brown);
+  box-shadow: inset 0 0 0 2.5px var(--cream);
+}
+
+/* The moving strip with bare logos: each one whole, in its own colours. */
+.ak-marquee-track {
+  gap: var(--mq-gap, 14px);
+}
+@keyframes ak-marquee {
+  to {
+    transform: translateX(calc(-50% - var(--mq-gap, 14px) / 2));
+  }
+}
+.ak-marquee--bare {
+  --mq-gap: 64px;
+}
+.ak-marquee--bare .ak-marquee-track {
+  align-items: center;
+  padding-block: 6px;
+}
+.ak-marquee--bare .ak-marquee-track > li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 210px;
+  height: 70px;
+}
+.ak-logo {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  scale: var(--logo-scale, 1);
+  transition: transform 250ms var(--ease-out);
+}
+.ak-marquee--bare li:hover .ak-logo {
+  transform: scale(1.06);
+}
+@media (max-width: 699px) {
+  .ak-marquee--bare {
+    --mq-gap: 40px;
+  }
+  .ak-marquee--bare .ak-marquee-track > li {
+    width: 160px;
+    height: 56px;
+  }
+}
+
+/* The vintage TV (tv-retro, from Flow): the video fills the exact shape of
+   its curved screen, measured by tools/podcast-art/tv_art.py. */
+.ak-tv-screen {
+  left: 9.439%;
+  top: 32.695%;
+  width: 63.605%;
+  height: 44.976%;
+  border-radius: 0;
+  background: #120804;
+  -webkit-mask: url("/akedah/art/tv-retro-screen.png") center / 100% 100% no-repeat;
+  mask: url("/akedah/art/tv-retro-screen.png") center / 100% 100% no-repeat;
+}
+.ak-tv-poster img {
+  transform: none;
+  /* a 4:3 screen shows the left three quarters of the frame: the guest,
+     not the studio's old blue screen */
+  object-position: 0% 45%;
+  transform-origin: 30% 50%;
+}
+.ak-tv-poster:hover img {
+  transform: scale(1.04);
+}
+.ak-tv-play {
+  left: 22%;
+  top: 52%;
+}
+.ak-tv-close {
+  top: 10%;
+  right: 8%;
 }

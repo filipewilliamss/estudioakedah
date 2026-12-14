@@ -107,6 +107,13 @@ const builders: Record<string, Build> = {
       { clipPath: "inset(0 0 0 100%)" },
       { clipPath: "inset(0 0 0 0%)", duration: 1.3, ease: "power3.inOut", clearProps: "clipPath" },
     ),
+  // A photograph opens from a smaller window to its full frame.
+  photo: (el) =>
+    gsap.fromTo(
+      el,
+      { clipPath: "inset(14% 10% 14% 10% round 32px)", autoAlpha: 0 },
+      { clipPath: "inset(0% 0% 0% 0% round 0px)", autoAlpha: 1, duration: 1.25, ease: "expo.out", clearProps: "clipPath" },
+    ),
   // The stage behind a scene: sound waves ripple out, then the sparkles pop.
   waves: (el) => {
     const tl = gsap.timeline();
@@ -163,9 +170,28 @@ export function usePodcastMotion(rootRef: RefObject<HTMLElement>, key: string) {
         );
         if (!items.length) return;
         const tl = gsap.timeline({ paused: true });
+        // Everything an entrance moves: the element itself and the children
+        // some builders animate one by one (sequences, fans, staggers).
+        const moved: HTMLElement[] = [];
         items.forEach((el, i) => {
-          const build = builders[el.dataset.reveal ?? "rise"] ?? builders.rise;
+          const kind = el.dataset.reveal ?? "rise";
+          const parts = [
+            el,
+            ...Array.from(el.querySelectorAll<HTMLElement>("[data-seq], [data-fx]")),
+            ...(kind === "stagger" ? Array.from(el.children as HTMLCollectionOf<HTMLElement>) : []),
+          ];
+          moved.push(...parts);
+          // A CSS transition on transform (hover lifts) would fight the
+          // entrance: GSAP could read a half-finished value as the end state
+          // and leave the element stuck. Transitions wait until it is in.
+          gsap.set(parts, { transition: "none" });
+          const build = builders[kind] ?? builders.rise;
           tl.add(build(el), num(el.dataset.at, i * 0.08));
+        });
+        // Once in, every element is back to its stylesheet state, so hover
+        // effects work again.
+        tl.eventCallback("onComplete", () => {
+          gsap.set(moved, { clearProps: "transition,transform,opacity,visibility" });
         });
         if (sceneIndex === 0) {
           tl.delay(0.15).play();
@@ -185,8 +211,7 @@ export function usePodcastMotion(rootRef: RefObject<HTMLElement>, key: string) {
       });
 
       // Section shapes follow the scroll: they drift and turn while their
-      // section crosses the screen, and ribbons draw themselves in.
-      const firstScene = scenes[0];
+      // section crosses the screen.
       const small = window.innerWidth < 700;
       root.querySelectorAll<HTMLElement>("[data-drift]").forEach((el) => {
         const scene = el.closest<HTMLElement>("[data-scene]") ?? el;
@@ -203,25 +228,34 @@ export function usePodcastMotion(rootRef: RefObject<HTMLElement>, key: string) {
           },
         );
       });
-      root.querySelectorAll<HTMLElement>("[data-draw]").forEach((el) => {
-        const hidden = el.dataset.draw === "rtl" ? "inset(-10% -10% -10% 100%)" : "inset(-10% 100% -10% -10%)";
-        const shown = "inset(-10% -10% -10% -10%)";
-        if (firstScene?.contains(el)) {
-          gsap.fromTo(el, { clipPath: hidden }, { clipPath: shown, duration: 1.6, delay: 0.5, ease: "power3.inOut" });
-          return;
-        }
-        gsap.fromTo(
-          el,
-          { clipPath: hidden },
-          {
-            clipPath: shown,
-            ease: "none",
-            scrollTrigger: { trigger: el, start: "top 95%", end: "top 55%", scrub: 0.6 },
-          },
-        );
+      const mm = gsap.matchMedia();
+      // With a mouse, the shapes and props of the section under the pointer
+      // lean a little towards it (deeper pieces lean more).
+      mm.add("(min-width: 1100px) and (pointer: fine)", () => {
+        const cleanups = scenes.map((scene) => {
+          const pieces = Array.from(scene.querySelectorAll<HTMLElement>("[data-drift], [data-depth] > .ak-art, [data-tilt]"))
+            .filter((el) => el.closest("[data-scene]") === scene)
+            .map((el) => {
+              const reach = el.hasAttribute("data-drift") ? num(el.dataset.drift, 40) * 0.22 : 10;
+              return { reach, x: gsap.quickTo(el, "x", { duration: 1.1, ease: "power3.out" }) };
+            });
+          if (!pieces.length) return () => {};
+          const onMove = (event: PointerEvent) => {
+            const box = scene.getBoundingClientRect();
+            const dx = (event.clientX - box.left) / box.width - 0.5;
+            pieces.forEach((p) => p.x(dx * p.reach));
+          };
+          const onLeave = () => pieces.forEach((p) => p.x(0));
+          scene.addEventListener("pointermove", onMove);
+          scene.addEventListener("pointerleave", onLeave);
+          return () => {
+            scene.removeEventListener("pointermove", onMove);
+            scene.removeEventListener("pointerleave", onLeave);
+          };
+        });
+        return () => cleanups.forEach((fn) => fn());
       });
 
-      const mm = gsap.matchMedia();
       mm.add("(min-width: 1100px)", () => {
         root.querySelectorAll<HTMLElement>("[data-depth]").forEach((el) => {
           const depth = num(el.dataset.depth, 0.4);

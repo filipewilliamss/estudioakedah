@@ -59,12 +59,13 @@ def matte_from_flat_background(rgb: np.ndarray) -> np.ndarray:
     if bg[1] > bg[0] + 60 and bg[1] > bg[2] + 60:
         # Green screen: green-difference keyer. The warm palette never has
         # green above red, so alpha follows how much green dominates a pixel.
+        # Where green does not dominate (browns, oranges, skin, black, grey)
+        # the pixel is fully opaque: dark outlines and black screens stay solid.
         f = rgb.astype(np.float32)
         diff = f[..., 1] - np.maximum(f[..., 0], f[..., 2])
         full = bg[1] - max(bg[0], bg[2])
-        warm = -50.0  # typical (green - red) of the Akedah palette: browns, oranges, skin
-        alpha = np.clip(1 - (diff - warm) / (full - warm), 0, 1)
-        alpha = np.where(diff <= warm, 1.0, alpha)
+        alpha = np.clip(1 - diff / full, 0, 1)
+        alpha = np.where(diff <= 0, 1.0, alpha)
         alpha = np.where(alpha > 0.97, 1.0, np.where(alpha < 0.04, 0.0, alpha))
         return alpha.astype(np.float32), bg
     lab = cv2.cvtColor(rgb, cv2.COLOR_RGB2LAB).astype(np.float32)
