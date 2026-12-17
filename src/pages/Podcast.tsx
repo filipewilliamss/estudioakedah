@@ -233,12 +233,12 @@ export default function Podcast() {
             </aside>
           )}
         </At>
-        {/* The TV: 660 wide, so its legs run from y≈656 to y≈730. */}
-        <At x={74} y={26} w={660} className="ak-tv-wrap" data-reveal="tv" data-at="0.15">
+        {/* The TV: 690 wide (736 tall), so its legs run from y≈671 to y≈748. */}
+        <At x={23} y={12} w={690} className="ak-tv-wrap" data-reveal="tv" data-at="0.15">
           <Television now={now} playing={playing} onPlay={watch} onStop={() => setPlaying(false)} />
         </At>
         {/* "Patrocinadores:" centred between the TV's legs */}
-        <At x={74} y={668} w={660} className="ak-tv-legs-label" data-reveal="rise" data-at="0.5">
+        <At x={23} y={709} w={690} className="ak-tv-legs-label" data-reveal="rise" data-at="0.5">
           <p className="ak-tv-sponsors-title">Patrocinadores:</p>
         </At>
         {/* the logo strip and the subscriber counter share one row */}
