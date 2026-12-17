@@ -190,7 +190,7 @@ export default function Podcast() {
         ]}
       >
         {/* Right column: the title on the TV's top line, the episode's guest on its bottom line. */}
-        <At x={740} y={110} w={520} h={460} className="ak-tv-col">
+        <At x={760} y={110} w={500} h={460} className="ak-tv-col">
           <div className="ak-stack">
             <h2 className="ak-display ak-display--sm" data-reveal="lines" data-at="0">
               <Line>TV Akedah Podcast:</Line> <Line>assista ao vivo</Line>
@@ -233,16 +233,21 @@ export default function Podcast() {
             </aside>
           )}
         </At>
-        <At x={93} y={41} w={600} className="ak-tv-wrap" data-reveal="tv" data-at="0.15">
+        {/* The TV: 660 wide, so its legs run from y≈656 to y≈730. */}
+        <At x={74} y={26} w={660} className="ak-tv-wrap" data-reveal="tv" data-at="0.15">
           <Television now={now} playing={playing} onPlay={watch} onStop={() => setPlaying(false)} />
         </At>
-        <At x={93} y={700} w={600} className="ak-wide" data-reveal="rise" data-at="0.55">
+        {/* "Patrocinadores:" centred between the TV's legs */}
+        <At x={74} y={668} w={660} className="ak-tv-legs-label" data-reveal="rise" data-at="0.5">
+          <p className="ak-tv-sponsors-title">Patrocinadores:</p>
+        </At>
+        {/* the logo strip and the subscriber counter share one row */}
+        <At x={74} y={752} w={660} h={84} className="ak-wide ak-tv-row" data-reveal="rise" data-at="0.55">
           <div className="ak-tv-sponsors">
-            <p className="ak-tv-sponsors-title">Patrocinadores:</p>
             <SponsorMarquee label="Patrocinadores da transmissão" compact bare />
           </div>
         </At>
-        <At x={740} y={700} w={520} className="ak-wide ak-tv-counter" data-reveal="rise" data-at="0.6" role="group" aria-label="Números do canal no YouTube">
+        <At x={760} y={752} w={500} h={84} className="ak-wide ak-tv-counter ak-tv-row" data-reveal="rise" data-at="0.6" role="group" aria-label="Números do canal no YouTube">
           <YoutubeCounter />
         </At>
       </Section>
