@@ -16,6 +16,7 @@ import "@fontsource-variable/schibsted-grotesk";
 import "@fontsource-variable/figtree";
 import { Deco, type Piece } from "./deco";
 import { usePodcastMotion } from "./motion";
+import { useBoards } from "./boards";
 import { SocialIcon } from "./social";
 import { ART_SIZE, PODCAST_CHANNEL, SOCIAL, artSrc, scrollToId } from "./util";
 import "./podcast.css";
@@ -248,7 +249,9 @@ export function Section({
       aria-label={label}
     >
       {deco.length > 0 && <Deco pieces={deco} />}
-      {children}
+      {/* The artboard: on desktop it is scaled to fit the screen (boards.ts);
+          on smaller screens it has no box of its own (display: contents). */}
+      <div className="ak-artboard">{children}</div>
     </section>
   );
 }
@@ -483,6 +486,7 @@ export function PodcastShell({ children }: { children: ReactNode }) {
   const { pathname, hash } = useLocation();
   const rootRef = useRef<HTMLDivElement>(null);
   usePodcastMotion(rootRef, pathname);
+  useBoards(rootRef, pathname);
 
   useEffect(() => {
     document.body.classList.add("ak-podcast-body");

@@ -162,6 +162,7 @@ export function usePodcastMotion(rootRef: RefObject<HTMLElement>, key: string) {
     }
     root.classList.remove("ak-still");
 
+    const boardsLayout = window.matchMedia("(min-width: 1100px)").matches;
     const ctx = gsap.context(() => {
       const scenes = Array.from(root.querySelectorAll<HTMLElement>("[data-scene]"));
       scenes.forEach((scene, sceneIndex) => {
@@ -197,14 +198,17 @@ export function usePodcastMotion(rootRef: RefObject<HTMLElement>, key: string) {
           tl.delay(0.15).play();
           return;
         }
+        // With artboards (boards.ts, desktop) a section rises as a whole
+        // sheet, so its entrance starts as soon as it begins to rise.
+        const at = boardsLayout ? 0.97 : 0.72;
         const st = ScrollTrigger.create({
           trigger: scene,
-          start: "top 72%",
+          start: `top ${at * 100}%`,
           once: true,
           onEnter: () => tl.play(),
         });
         // Landing mid-page (a #hash): scenes already above the fold play at once.
-        if (scene.getBoundingClientRect().top < window.innerHeight * 0.72) {
+        if (scene.getBoundingClientRect().top < window.innerHeight * at) {
           tl.play();
           st.kill();
         }

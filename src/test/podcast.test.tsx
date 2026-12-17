@@ -1,5 +1,5 @@
 import { describe, it, expect, afterEach, vi } from "vitest";
-import { render, screen, fireEvent, cleanup, within } from "@testing-library/react";
+import { render, screen, fireEvent, cleanup, within, act } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import Podcast from "@/pages/Podcast";
@@ -115,6 +115,7 @@ describe("Akedah Podcast home", () => {
       "agenda",
       "em-poucas-palavras",
       "cortes",
+      "bastidores",
       "patrocinadores",
       "contato",
     ]);
@@ -137,6 +138,34 @@ describe("Akedah Podcast home", () => {
     );
   });
 
+  it("turns the hero through four boards every 4 seconds, and by the dots", () => {
+    vi.useFakeTimers({ toFake: ["Date", "setTimeout", "clearTimeout"] });
+    vi.setSystemTime(MONDAY);
+    const { container } = mount(<Podcast />);
+    const hero = container.querySelector("#inicio") as HTMLElement;
+    const boards = Array.from(hero.querySelectorAll(".ak-slide"));
+    expect(boards).toHaveLength(4);
+    const current = () => boards.find((b) => !b.hasAttribute("aria-hidden"))?.getAttribute("aria-label");
+    expect(current()).toBe("1 de 4: Boas-vindas");
+    act(() => {
+      vi.advanceTimersByTime(4000);
+    });
+    expect(current()).toBe("2 de 4: Assista ao vivo");
+    expect(within(hero).getByText(`Próxima entrevista: ${interviews[0].guest}.`)).toBeInTheDocument();
+    fireEvent.click(within(hero).getByRole("button", { name: "Mostrar destaque 4: Seja um patrocinador" }));
+    expect(current()).toBe("4 de 4: Seja um patrocinador");
+    expect(within(hero).getByRole("heading", { name: /Divulgue sua marca no Akedah Podcast/ })).toBeInTheDocument();
+    expect(within(hero).getByRole("link", { name: /Seja um patrocinador/ })).toHaveAttribute(
+      "href",
+      "/podcast/patrocinadores#seja-patrocinador",
+    );
+    // Paused, it stays put.
+    fireEvent.click(within(hero).getByRole("button", { name: "Pausar a troca automática dos destaques" }));
+    act(() => {
+      vi.advanceTimersByTime(12000);
+    });
+    expect(current()).toBe("4 de 4: Seja um patrocinador");
+  });
   it("plays the latest episode inside the TV and closes it", () => {
     vi.useFakeTimers({ toFake: ["Date"] });
     vi.setSystemTime(MONDAY);
@@ -175,6 +204,11 @@ describe("Akedah Podcast home", () => {
     );
     expect(fetchSpy).not.toHaveBeenCalled();
     const tv = within(container.querySelector("#ao-vivo") as HTMLElement);
+    // Beside the TV: the episode's guest with her description.
+    expect(tv.getByText("Neste episódio")).toBeInTheDocument();
+    expect(tv.getByRole("img", { name: "Foto de Letícia Silva" })).toHaveAttribute("src", "/akedah/photos/leticia-silva.webp");
+    expect(tv.getByRole("link", { name: /Conhecer a convidada/ })).toHaveAttribute("href", "https://www.youtube.com/@umageeknaweb");
+    expect(tv.getByText("Patrocinadores:")).toBeInTheDocument();
     const strip = tv.getByRole("list", { name: "Patrocinadores da transmissão" });
     expect(within(strip).getAllByRole("img").map((img) => img.getAttribute("alt"))).toEqual(sponsorsData.map((s) => s.name));
     expect(tv.getByRole("button", { name: "Pausar a faixa de patrocinadores" })).toBeInTheDocument();

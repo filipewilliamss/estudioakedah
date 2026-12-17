@@ -35,7 +35,7 @@ export function Television({ now, playing, onPlay, onStop }: { now: number; play
   const title = live ? `Akedah Podcast ao vivo com ${live.guest}` : FEATURED.title;
   return (
     <div className="ak-tv">
-      <Art name="tv-retro" className="ak-tv-body" />
+      <Art name="tv-classica" className="ak-tv-body" />
       <div className="ak-tv-screen">
         {playing ? (
           <>

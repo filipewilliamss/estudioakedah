@@ -1,8 +1,27 @@
 import { ArrowRight } from "lucide-react";
 import SEO from "@/components/SEO";
-import { Art, At, Button, Decor, Line, PodcastShell, Section, Tag } from "@/components/podcast/kit";
+import { Art, At, Button, Decor, Heading, Line, PodcastShell, Section, Tag, Wrap } from "@/components/podcast/kit";
 import { Stage } from "@/components/podcast/stage";
 import danielPortrait from "@/assets/daniel/daniel-hero-youtube.jpg";
+
+/* What each symbol means, from the identity manual (page "Símbolos"). */
+const SYMBOLS = [
+  {
+    art: "trophy",
+    name: "O troféu",
+    text: "Reflete a vitória, a superação e as conquistas, pessoais e coletivas, que o podcast quer incentivar em quem ouve e em quem participa.",
+  },
+  {
+    art: "star",
+    name: "A estrela",
+    text: "Evoca inspiração, propósito e destaque. Simboliza a relevância do projeto e sua contribuição positiva para os debates e as reflexões.",
+  },
+  {
+    art: "key",
+    name: "A chave",
+    text: "Representa a virada de chave que as conversas e reflexões do podcast provocam: novas perspectivas e mudanças reais para convidados e público.",
+  },
+];
 
 const steps = [
   ["O primeiro episódio", "O Akedah Podcast nasce com o propósito de levar conversas comerciais sem rodeios para o ecossistema empresarial."],
@@ -32,7 +51,7 @@ export default function PodcastAbout() {
         deco={[
           { s: "blob", c: "sand", x: -40, y: 90, w: 640, drift: 50, spin: 10 },
           { s: "pebble", c: "brown", x: 1190, y: -160, w: 320, b: true, r: -20, drift: 70, spin: 24 },
-          { s: "stripes", c: "orange", x: 600, y: 640, w: 90, drift: 90, spin: 40, lg: true },
+          { s: "key", x: 600, y: 650, w: 84, r: -25, drift: 90, spin: 12, lg: true },
           { s: "dots", c: "flame", x: 1180, y: 130, w: 110, drift: 60 },
         ]}
       >
@@ -73,7 +92,7 @@ export default function PodcastAbout() {
         tone="paper"
         deco={[
           { s: "bean", c: "cream", x: 620, y: 60, w: 760, drift: 40, spin: 6 },
-          { s: "ring", c: "orange", x: 1240, y: 40, w: 84, drift: 80, spin: 30 },
+          { s: "star", x: 1225, y: 80, w: 66, r: 10, drift: 80, spin: 14 },
         ]}
       >
         <At x={112} y={90} w={530} className="ak-stack">
@@ -120,7 +139,7 @@ export default function PodcastAbout() {
         deco={[
           { s: "blob", c: "peach", x: 40, y: 20, w: 460, drift: 50, spin: 10 },
           { s: "pebble", c: "brown", x: 1200, y: -30, w: 240, r: 30, drift: 70, spin: 24 },
-          { s: "stripes", c: "orange", x: 400, y: 470, w: 100, drift: 90, spin: 40, lg: true },
+          { s: "trophy", x: 420, y: 470, w: 54, r: 12, drift: 90, spin: 10, lg: true },
         ]}
       >
         <At x={110} y={80} w={330} className="ak-prop" data-depth="0.15">
@@ -139,6 +158,35 @@ export default function PodcastAbout() {
         <Decor name="star" x={330} y={340} w={56} delay={0.8} />
       </Section>
 
+      {/* The identity's three symbols and what they stand for (identity manual, "Símbolos") */}
+      <Section
+        id="simbolos"
+        tone="brown"
+        deco={[
+          { s: "blob", c: "brown", x: 980, y: -80, w: 460, drift: 50, spin: 8 },
+          { s: "dots", c: "flame", x: 60, y: 70, w: 100, b: true, drift: 60, lg: true },
+        ]}
+      >
+        <Wrap>
+          <Heading
+            title="Os símbolos do Akedah"
+            lead="O troféu, a estrela e a chave aparecem em tudo o que o podcast publica. Eles não substituem o logotipo: reforçam os valores do projeto."
+            center
+          />
+          <ul className="ak-symbols" data-reveal="stagger" data-at="0.25" aria-label="Os três símbolos do Akedah Podcast">
+            {SYMBOLS.map((symbol) => (
+              <li className="ak-card ak-symbol" key={symbol.art}>
+                <span className="ak-symbol-art">
+                  <Art name={symbol.art} />
+                </span>
+                <h3>{symbol.name}</h3>
+                <p>{symbol.text}</p>
+              </li>
+            ))}
+          </ul>
+        </Wrap>
+      </Section>
+
       <Section
         id="linha-do-tempo"
         h={860}
@@ -149,7 +197,7 @@ export default function PodcastAbout() {
         ]}
       >
         <At x={120} y={50} w={330} className="ak-prop" data-depth="0.15">
-          <Art name="icon-youtube" alt="" data-reveal="drop" data-at="0.15" />
+          <Art name="calendar-play" alt="" data-reveal="drop" data-at="0.15" />
         </At>
         <At x={700} y={150} w={560} className="ak-stack">
           <h2 className="ak-display" data-reveal="lines" data-at="0">
@@ -178,13 +226,17 @@ export default function PodcastAbout() {
         deco={[
           { s: "blob", c: "sand", x: 110, y: 40, w: 460, drift: 50, spin: 8 },
           { s: "pebble", c: "brown", x: -110, y: -60, w: 260, b: true, r: 20, drift: 70, spin: 24 },
-          { s: "ring", c: "orange", x: 1240, y: 80, w: 84, drift: 80, spin: 30 },
+          { s: "trophy", x: 1245, y: 80, w: 54, r: -10, drift: 80, spin: 10 },
         ]}
       >
         <At x={170} y={70} w={360} className="ak-prop" data-depth="0.1">
           <div className="ak-portrait" data-reveal="photo" data-at="0.15">
             <img src={danielPortrait} alt="Daniel Silva, apresentador do Akedah Podcast" width={768} height={1376} loading="lazy" decoding="async" />
           </div>
+        </At>
+        {/* The illustrated Daniel, back as a sticker on the photo's corner (2026-12-17) */}
+        <At x={420} y={330} w={230} z={3} className="ak-prop ak-sticker-art" data-depth="0.2">
+          <Art name="clip-guest" alt="Daniel Silva ilustrado ao microfone" data-reveal="pop" data-rot={6} data-at="0.5" />
         </At>
         <Decor name="star" x={520} y={90} w={60} delay={0.8} />
         <At x={700} y={80} w={560} className="ak-stack">

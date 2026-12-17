@@ -39,9 +39,11 @@ export default function PodcastContact() {
         tone="paper"
         deco={[
           { s: "bean", c: "cream", x: 700, y: -40, w: 720, drift: 40, spin: 6 },
-          { s: "ring", c: "orange", x: 1230, y: 70, w: 84, drift: 80, spin: 30, lg: true },
+          { s: "star", x: 1235, y: 74, w: 66, r: 10, drift: 80, spin: 14, lg: true },
+          { s: "trophy", x: 40, y: 130, w: 54, b: true, r: -10, drift: 70, spin: 10 },
         ]}
       >
+        <Decor name="key" x={565} y={130} w={70} rot={-25} delay={0.5} />
         <Wrap className="ak-signup">
           <div>
             <Heading
@@ -101,7 +103,7 @@ export default function PodcastContact() {
           </span>
         </At>
         <At x={820} y={150} w={300} className="ak-prop" data-depth="0.15">
-          <Art name="icon-youtube" alt="" data-reveal="drop" data-at="0.15" />
+          <Art name="calendar-play" alt="" data-reveal="drop" data-at="0.15" />
         </At>
         <At x={90} y={560} w={540} data-depth="0.08">
           <Stage art="backstage" flip at={0.45} />

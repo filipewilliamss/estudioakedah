@@ -1,3 +1,5 @@
+import { boardsGoTo } from "./boards";
+
 export const YOUTUBE = "https://www.youtube.com/@EstudioAkedah";
 export const INSTAGRAM = "https://www.instagram.com/estudioakedah";
 
@@ -72,7 +74,11 @@ export const ART_SIZE: Record<string, [number, number, string]> = {
   tv: [711, 448, "svg"],
   /** Vintage TV with rabbit ears (Flow, art-source/podcast-solo/tv-retro_*.jpg, cut by tools/podcast-art/tv_art.py). */
   "tv-retro": [1176, 1254, "webp"],
+  /** Vintage TV whose screen fills the front (Flow, art-source/podcast-solo/tv-classica_*.jpg): the one in use. */
+  "tv-classica": [1176, 1254, "webp"],
   calendar: [417, 390, "svg"],
+  /** The same calendar with a play mark in place of the year (the client rejected "2027"). */
+  "calendar-play": [417, 390, "svg"],
   "clip-guest": [886, 1015, "webp"],
   "icon-chat": [176, 110, "svg"],
   "icon-youtube": [173, 108, "svg"],
@@ -113,6 +119,8 @@ export function scrollToId(id: string) {
   const el = document.getElementById(ALIASES[id] ?? id);
   if (!el) return;
   const lenis = (window as unknown as { lenis?: { scrollTo: (t: Element, o?: object) => void } }).lenis;
+  // With artboards (boards.ts) the pager brings the section in.
+  if (boardsGoTo(el)) return;
   if (lenis) lenis.scrollTo(el, { offset: -84, duration: 1.4 });
   else el.scrollIntoView?.({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "start" });
 }

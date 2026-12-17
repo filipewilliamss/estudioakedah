@@ -547,6 +547,17 @@ html.ak-menu-open {
 .ak-deco--flip svg {
   transform: rotate(var(--r)) scaleX(-1);
 }
+/* The identity's symbols (key, trophy, star) among the background shapes. */
+.ak-deco--symbol img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform: rotate(var(--r));
+  user-select: none;
+}
+.ak-deco--symbol.ak-deco--flip img {
+  transform: rotate(var(--r)) scaleX(-1);
+}
 .ak-deco--lg {
   display: none;
 }
@@ -4228,4 +4239,534 @@ a.ak-tile:hover,
 .ak-tv-close {
   top: 10%;
   right: 8%;
+}
+
+/* ------------------------------------------------------------------ */
+/* Hero carousel (hero.tsx): four boards stacked in one place          */
+/* ------------------------------------------------------------------ */
+.ak-hero.ak-hero--slider {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+}
+.ak-hero-badge {
+  position: relative;
+  z-index: 3;
+  justify-self: start;
+}
+.ak-slides {
+  display: grid;
+}
+.ak-slide {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  visibility: hidden;
+  pointer-events: none;
+}
+.ak-slide.is-active,
+.ak-slide.is-leaving {
+  visibility: visible;
+}
+.ak-slide.is-active {
+  z-index: 1;
+  pointer-events: auto;
+}
+.ak-slide > .ak-hero-art {
+  margin-top: auto;
+}
+.ak-hero-art--tv {
+  width: min(100%, 420px);
+}
+.ak-hero-tv {
+  position: relative;
+}
+.ak-hero-tv .ak-tv-body {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+}
+.ak-hero-tv .ak-tv-screen {
+  z-index: 2;
+}
+.ak-hero-tv .ak-tv-screen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 12%;
+}
+
+/* After the first change, boards slide: out to the left, in from the right. */
+.ak-slides[data-moved] .ak-slide.is-active .ak-hero-copy > * {
+  animation: ak-slide-in 650ms var(--ease-out) both;
+}
+.ak-slides[data-moved] .ak-slide.is-active .ak-hero-copy > :nth-child(2) {
+  animation-delay: 60ms;
+}
+.ak-slides[data-moved] .ak-slide.is-active .ak-hero-copy > :nth-child(3) {
+  animation-delay: 120ms;
+}
+.ak-slides[data-moved] .ak-slide.is-active .ak-hero-copy > :nth-child(4) {
+  animation-delay: 180ms;
+}
+.ak-slides[data-moved] .ak-slide.is-active > .ak-hero-art {
+  animation: ak-slide-art-in 850ms var(--ease-out) 80ms both;
+}
+.ak-slides[data-moved] .ak-slide.is-leaving .ak-hero-copy > * {
+  animation: ak-slide-out 420ms var(--ease-in) both;
+}
+.ak-slides[data-moved] .ak-slide.is-leaving > .ak-hero-art {
+  animation: ak-slide-art-out 480ms var(--ease-in) both;
+}
+@keyframes ak-slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(56px);
+  }
+}
+@keyframes ak-slide-out {
+  to {
+    opacity: 0;
+    transform: translateX(-56px);
+  }
+}
+@keyframes ak-slide-art-in {
+  from {
+    opacity: 0;
+    transform: translateX(120px) scale(0.94);
+  }
+}
+@keyframes ak-slide-art-out {
+  to {
+    opacity: 0;
+    transform: translateX(-80px) scale(0.96);
+  }
+}
+
+/* Dots: the current one is longer and fills up while its board is shown. */
+.ak-slider-nav {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ak-slider-dot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transition: width 300ms var(--ease-out);
+}
+.ak-slider-dot::before {
+  content: "";
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(62, 28, 16, 0.2);
+  transition: background-color 150ms var(--ease-out);
+}
+.ak-slider-dot:hover::before {
+  background: rgba(62, 28, 16, 0.38);
+}
+.ak-slider-dot span {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 0;
+  height: 8px;
+  margin-top: -4px;
+  border-radius: 999px;
+  background: var(--orange);
+  box-shadow: inset 0 0 0 1.5px var(--orange-deep);
+}
+.ak-slider-dot[aria-current] {
+  width: 58px;
+}
+.ak-slider-dot[aria-current] span {
+  width: 100%;
+}
+.ak-slider-nav[data-running] .ak-slider-dot[aria-current] span {
+  animation: ak-dot-fill 4000ms linear both;
+}
+@keyframes ak-dot-fill {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+.ak-slider-pause {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-left: 6px;
+  border: 2px solid var(--brown);
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--brown);
+  cursor: pointer;
+  transition:
+    transform 150ms var(--ease-out),
+    background-color 150ms var(--ease-out);
+}
+.ak-slider-pause:hover {
+  background: var(--orange);
+  transform: translateY(-2px);
+}
+.ak-slider-pause svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Phones and tablets: badge, dots, then the board (text over picture). */
+@media (max-width: 1099px) {
+  .ak-hero-badge {
+    order: 1;
+  }
+  .ak-slider-nav {
+    order: 2;
+  }
+  .ak-slides {
+    order: 3;
+  }
+  .ak-hero--slider .ak-hero-art--scene,
+  .ak-hero--slider .ak-hero-art--tv {
+    align-self: center;
+  }
+}
+
+/* Desktop: text left, picture right; the badge and the dots sit on the
+   text column's top and bottom lines. */
+@media (min-width: 1100px) {
+  .ak-hero.ak-hero--slider {
+    display: block;
+  }
+  .ak-hero-badge {
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+  .ak-slide {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: calc(90 * var(--u));
+    align-items: center;
+  }
+  .ak-slide > .ak-hero-art {
+    align-self: end;
+    margin-top: 0;
+  }
+  .ak-slide .ak-hero-copy {
+    align-self: end;
+    padding: calc(76 * var(--u)) 0 calc(72 * var(--u));
+  }
+  .ak-slider-nav {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+  }
+  .ak-hero-art.ak-hero-art--scene {
+    width: calc(520 * var(--u));
+    margin-right: calc(-40 * var(--u));
+  }
+  .ak-hero-art.ak-hero-art--tv {
+    width: calc(430 * var(--u));
+    margin-right: calc(40 * var(--u));
+    align-self: center;
+  }
+}
+
+/* Sponsor strip under the TV (brown section): a label over bare logos, no
+   frame. */
+.ak-tv-sponsors {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--cream);
+}
+.ak-tv-sponsors-title {
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: calc(var(--fs-body) * 1.05);
+  letter-spacing: -0.01em;
+}
+.ak-marquee--bare.ak-marquee--compact {
+  --mq-gap: 48px;
+}
+.ak-marquee--bare.ak-marquee--compact .ak-marquee-track > li {
+  width: 170px;
+  height: 58px;
+}
+
+/* On the brown sheet the light counter keeps its own dark text. */
+.ak-tone-brown .ak-stats {
+  color: var(--brown);
+}
+
+/* The vintage TV with the big screen (tv-classica, from Flow): the screen
+   fills most of the front, so the set itself can stay small on the page.
+   Position measured by tools/podcast-art/tv_art.py. */
+.ak-tv-screen {
+  left: 9.439%;
+  top: 32.616%;
+  width: 81.122%;
+  height: 39.314%;
+  -webkit-mask: url("/akedah/art/tv-classica-screen.png") center / 100% 100% no-repeat;
+  mask: url("/akedah/art/tv-classica-screen.png") center / 100% 100% no-repeat;
+}
+/* A wide screen shows the whole frame: a closer crop on the left keeps the
+   guest and leaves the studio's old blue screen out. */
+.ak-tv-poster img {
+  object-position: 50% 45%;
+  transform: scale(1.46);
+  transform-origin: 0% 40%;
+}
+.ak-tv-poster:hover img {
+  transform: scale(1.5);
+}
+.ak-tv-play {
+  left: 16%;
+  top: 54%;
+}
+@media (min-width: 1100px) {
+  .ak-hero-art.ak-hero-art--tv {
+    width: calc(470 * var(--u));
+  }
+}
+
+/* Home sponsors (brown): the intro on the left, the host offering a hand on
+   the right, the bare logo strip below. */
+.ak-sponsors-head--scene {
+  align-items: center;
+}
+.ak-sponsors-intro {
+  display: grid;
+  gap: 20px;
+  justify-items: start;
+  max-width: 620px;
+}
+.ak-sponsors-scene {
+  position: relative;
+  width: min(100%, 420px);
+  margin-inline: auto;
+}
+.ak-tone-brown .ak-stage-orbit {
+  stroke: var(--cream);
+  opacity: 0.5;
+}
+@media (min-width: 1100px) {
+  .ak-sponsors-head--scene {
+    flex-wrap: nowrap;
+  }
+  .ak-sponsors-scene {
+    flex: none;
+    width: calc(440 * var(--u));
+    margin: 0 calc(20 * var(--u)) 0 0;
+  }
+}
+
+/* Nossa história: the three symbols of the identity and their meaning. */
+.ak-symbols {
+  display: grid;
+  gap: 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ak-symbol {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 12px;
+  padding: max(24px, calc(30 * var(--u)));
+}
+.ak-symbol-art {
+  display: grid;
+  place-items: center;
+  width: max(88px, calc(104 * var(--u)));
+  aspect-ratio: 1;
+  margin-bottom: 6px;
+  border: 2.5px solid var(--brown);
+  border-radius: 50%;
+  background: var(--cream);
+  transition: transform 400ms var(--ease-out);
+}
+.ak-symbol-art .ak-art {
+  width: 58%;
+}
+.ak-symbol:hover .ak-symbol-art {
+  transform: rotate(-8deg) scale(1.05);
+}
+.ak-symbol h3 {
+  font-weight: 800;
+  font-size: max(22px, calc(28 * var(--u)));
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+}
+.ak-symbol p {
+  font-size: var(--fs-small);
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+@media (min-width: 760px) {
+  .ak-symbols {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Artboards (boards.ts): on desktop every section is one screen, its   */
+/* content scaled to fit; sections are sticky sheets, so the next one   */
+/* rises over the one on screen and going back slides it down again.    */
+/* ------------------------------------------------------------------ */
+.ak-artboard {
+  display: contents;
+}
+@media (min-width: 1100px) {
+  .ak-artboard {
+    display: block;
+    position: relative;
+    width: 100%;
+  }
+  .ak-sec:not(.ak-sec--flow) > .ak-artboard {
+    height: calc(var(--sh) * var(--u));
+  }
+  html.ak-boards #ak-main > .ak-sec {
+    position: sticky;
+    top: 0;
+    height: calc(var(--ak-vh, 100vh) + var(--sheet-r));
+    padding: 0;
+    scroll-margin-top: 0;
+  }
+  /* ScrollTrigger measures the sheets where they sit in the page. */
+  html.ak-boards.ak-measuring #ak-main > .ak-sec {
+    position: relative;
+  }
+  html.ak-boards #ak-main > .ak-sec > .ak-artboard {
+    transform-origin: 50% 0;
+    transform: translateY(var(--board-y, 0px)) scale(var(--board-s, 1));
+    /* covered by the next sheet, the board sinks back a little */
+    translate: 0 calc(var(--cover, 0) * -70 * var(--u));
+  }
+  /* Flow sections keep their top and bottom air outside the scaled board,
+     so a shrunken board never slides under the fixed menu pill. */
+  html.ak-boards #ak-main > .ak-sec--flow {
+    padding: max(104px, calc(var(--sheet-r) + 44 * var(--u))) 0 calc(48 * var(--u));
+  }
+  html.ak-boards #ak-main > .ak-sec--flow:first-child {
+    padding-top: max(112px, calc(124 * var(--u)));
+  }
+  html.ak-boards #ak-main > #comece.ak-sec--flow {
+    padding-top: max(100px, calc(var(--sheet-r) + 30 * var(--u)));
+  }
+  /* the shade the rising sheet throws on the one it covers */
+  html.ak-boards #ak-main > .ak-sec::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    background: #1d0c05;
+    opacity: calc(var(--cover, 0) * 0.5);
+    pointer-events: none;
+  }
+  /* Six sponsor cards in two rows of three, so the board stays readable. */
+  html.ak-boards .ak-sponsor-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Artboards: short bands fill their screen; sponsor cards get compact. */
+@media (min-width: 1100px) {
+  html.ak-boards .ak-sec--band .ak-band-title {
+    margin-bottom: calc(48 * var(--u));
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: calc(62 * var(--u));
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    text-align: center;
+  }
+  html.ak-boards .ak-sec--band .ak-marquee-row {
+    flex-direction: column;
+    align-items: center;
+    gap: calc(48 * var(--u));
+  }
+  html.ak-boards .ak-sec--band .ak-marquee-row .ak-marquee {
+    flex: none;
+    width: 100%;
+    --mq-gap: calc(28 * var(--u));
+  }
+  html.ak-boards .ak-sec--band .ak-plate {
+    width: calc(300 * var(--u));
+    height: calc(130 * var(--u));
+    padding: calc(22 * var(--u)) calc(34 * var(--u));
+    border-radius: calc(22 * var(--u));
+  }
+  html.ak-boards #redes .ak-socials {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: calc(22 * var(--u));
+    max-width: calc(920 * var(--u));
+    margin-inline: auto;
+  }
+  html.ak-boards #redes .ak-social {
+    min-height: calc(128 * var(--u));
+    gap: calc(22 * var(--u));
+    padding: calc(24 * var(--u)) calc(30 * var(--u));
+    border-radius: calc(26 * var(--u));
+  }
+  html.ak-boards #redes .ak-social-icon {
+    width: calc(76 * var(--u));
+    height: calc(76 * var(--u));
+    border-radius: calc(22 * var(--u));
+  }
+  html.ak-boards #redes .ak-social-icon svg {
+    width: calc(38 * var(--u));
+    height: calc(38 * var(--u));
+  }
+  html.ak-boards #redes .ak-social-text strong {
+    font-size: calc(26 * var(--u));
+  }
+  html.ak-boards #redes .ak-social-text small {
+    font-size: calc(17 * var(--u));
+  }
+  html.ak-boards .ak-sponsor-grid {
+    gap: calc(18 * var(--u));
+  }
+  html.ak-boards .ak-sponsor-plate.ak-plate {
+    height: calc(100 * var(--u));
+    padding: calc(16 * var(--u)) calc(30 * var(--u));
+  }
+  html.ak-boards .ak-sponsor-plate img {
+    max-height: calc(58 * var(--u));
+  }
+  html.ak-boards .ak-sponsor-body {
+    gap: calc(8 * var(--u));
+    padding: calc(16 * var(--u)) calc(20 * var(--u)) calc(18 * var(--u));
+  }
+  /* "Marcas e cupons": the lead beside the title, to save a line of height */
+  html.ak-boards #marcas .ak-head {
+    grid-template-columns: auto minmax(0, calc(420 * var(--u)));
+    align-items: end;
+    justify-content: start;
+    max-width: none;
+    gap: calc(56 * var(--u));
+    margin-bottom: calc(28 * var(--u));
+  }
 }

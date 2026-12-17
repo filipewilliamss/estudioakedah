@@ -85,7 +85,7 @@ export function ContactSection({ page = false }: { page?: boolean }) {
       deco={[
         { s: "bean", c: "sand", x: -90, y: 0, w: 780, b: true, drift: 40, spin: 6 },
         { s: "pebble", c: "brown", x: 1210, y: -70, w: 230, b: true, r: -20, drift: 70, spin: 26 },
-        { s: "stripes", c: "orange", x: 560, y: page ? 150 : 110, w: 96, drift: 90, spin: 40, lg: true },
+        { s: "star", x: 570, y: page ? 160 : 120, w: 70, r: -8, drift: 90, spin: 14, lg: true },
       ]}
     >
       <At x={100} y={page ? 160 : 110} w={560} className="ak-stack">

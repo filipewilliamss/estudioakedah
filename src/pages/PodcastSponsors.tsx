@@ -2,7 +2,7 @@ import { ArrowRight, Instagram, Mail, MonitorPlay, Plus, Radio } from "lucide-re
 import SEO from "@/components/SEO";
 import { sponsorsData } from "@/data/podcast-sponsors";
 import { AKEDAH_EMAIL, WHATSAPP_URL } from "@/data/services";
-import { Art, Button, Heading, Line, PodcastShell, Section, Wrap } from "@/components/podcast/kit";
+import { Art, Button, Decor, Heading, Line, PodcastShell, Section, Wrap } from "@/components/podcast/kit";
 import { SponsorCard, SponsorMarquee } from "@/components/podcast/sponsors";
 import { Stage } from "@/components/podcast/stage";
 
@@ -28,9 +28,12 @@ export default function PodcastSponsors() {
         deco={[
           { s: "blob", c: "sand", x: 730, y: 110, w: 620, drift: 50, spin: 10 },
           { s: "pebble", c: "brown", x: -150, y: -150, w: 360, b: true, r: 20, drift: 70, spin: 24 },
+          { s: "key", x: 640, y: 140, w: 84, r: -25, drift: 90, spin: 12, lg: true },
           { s: "dots", c: "flame", x: 1160, y: 130, w: 110, b: true, drift: 60, lg: true },
         ]}
       >
+        <Decor name="trophy" x={940} y={640} w={46} rot={18} delay={0.9} />
+        <Decor name="star" x={1220} y={630} w={78} delay={1} />
         <Wrap className="ak-hero">
           <div className="ak-hero-copy">
             <h1 className="ak-display ak-hero-title" data-reveal="lines" data-at="0.05">
@@ -85,9 +88,12 @@ export default function PodcastSponsors() {
         tone="paper"
         deco={[
           { s: "bean", c: "cream", x: 700, y: -60, w: 700, drift: 40, spin: 6 },
-          { s: "ring", c: "orange", x: 1220, y: 60, w: 84, drift: 80, spin: 30, lg: true },
+          { s: "key", x: 1215, y: 60, w: 84, r: 30, drift: 80, spin: 12, lg: true },
+          { s: "trophy", x: 16, y: 130, w: 54, b: true, r: -10, drift: 70, spin: 10 },
         ]}
       >
+        <Decor name="icon-youtube" x={1060} y={-6} w={150} rot={-8} depth={0.15} delay={0.2} />
+        <Decor name="star" x={1272} y={300} w={54} delay={0.8} />
         <Wrap>
           <Heading
             title="Marcas e cupons"
@@ -116,7 +122,7 @@ export default function PodcastSponsors() {
         tone="sand"
         deco={[
           { s: "blob", c: "cream", x: 600, y: 40, w: 700, drift: 50, spin: 8 },
-          { s: "stripes", c: "orange", x: 520, y: 80, w: 96, drift: 90, spin: 40, lg: true },
+          { s: "star", x: 525, y: 85, w: 70, r: 8, drift: 90, spin: 14, lg: true },
         ]}
       >
         <Wrap>

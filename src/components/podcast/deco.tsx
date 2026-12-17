@@ -1,18 +1,26 @@
-import { useId, type CSSProperties } from "react";
+import type { CSSProperties } from "react";
+import { ART_SIZE, artSrc } from "./util";
 
 /*
  * The shapes of each section's background: soft beige blobs, a few brown
- * accents kept to the corners, striped circles, rings and dots. Every piece
- * is its own SVG, placed in design units, and moves with the scroll
- * (data-drift / data-spin) and, on desktop, a little with the pointer — see
- * motion.ts.
+ * accents kept to the corners, dots, and the podcast's own symbols (the key,
+ * the trophy and the star of the identity manual), which took the place of
+ * the striped circles, rings and orange blobs (2026-12-17). Every piece is
+ * placed in design units and moves with the scroll (data-drift / data-spin)
+ * and, on desktop, a little with the pointer — see motion.ts.
  *
  * x is measured from the left in canvas units (1342 wide) and becomes a
  * percentage on small screens; y is measured from the top, or from the
  * bottom with `b`, so pieces keep to their corner when sections stack.
  */
 
-export type DecoShape = "blob" | "pebble" | "bean" | "stripes" | "ring" | "dots";
+type DrawnShape = "blob" | "pebble" | "bean" | "dots";
+/** The identity's symbols, drawn from their own art files. */
+type SymbolShape = "key" | "trophy" | "star";
+export type DecoShape = DrawnShape | SymbolShape;
+
+const SYMBOLS: readonly string[] = ["key", "trophy", "star"];
+const isSymbol = (s: DecoShape): s is SymbolShape => SYMBOLS.includes(s);
 export type DecoColor = "brown" | "orange" | "flame" | "sand" | "cream" | "paper" | "peach";
 
 export type Piece = {
@@ -35,12 +43,10 @@ export type Piece = {
   lg?: boolean;
 };
 
-const BOX: Record<DecoShape, [number, number]> = {
+const BOX: Record<DrawnShape, [number, number]> = {
   blob: [100, 100],
   pebble: [100, 100],
   bean: [200, 110],
-  stripes: [100, 100],
-  ring: [100, 100],
   dots: [100, 56],
 };
 
@@ -50,29 +56,12 @@ const PATHS = {
   bean: "M10 62C10 32 40 14 80 20C110 24 130 10 160 14C188 18 198 42 190 64C182 88 150 96 118 88C92 82 70 98 42 94C20 90 10 80 10 62Z",
 };
 
-function Shape({ s, uid }: { s: DecoShape; uid: string }) {
+function Shape({ s }: { s: DrawnShape }) {
   switch (s) {
     case "blob":
     case "pebble":
     case "bean":
       return <path d={PATHS[s]} fill="currentColor" />;
-    case "stripes":
-      return (
-        <>
-          <defs>
-            <clipPath id={`${uid}c`}>
-              <circle cx="50" cy="50" r="48" />
-            </clipPath>
-          </defs>
-          <g clipPath={`url(#${uid}c)`} stroke="currentColor" strokeWidth="6.5">
-            {Array.from({ length: 12 }, (_, i) => (
-              <line key={i} x1={-40 + i * 15} y1="-10" x2={20 + i * 15} y2="110" />
-            ))}
-          </g>
-        </>
-      );
-    case "ring":
-      return <circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" strokeWidth="5" />;
     case "dots":
       return (
         <g fill="currentColor">
@@ -85,17 +74,31 @@ function Shape({ s, uid }: { s: DecoShape; uid: string }) {
 }
 
 function DecoPiece({ piece }: { piece: Piece }) {
-  const uid = useId().replace(/:/g, "");
   const { s, c = "sand", x, y, w, b, r = 0, flip, drift = 40, spin = 0, lg } = piece;
-  const [vw, vh] = BOX[s];
   const style = { "--x": x, "--y": y, "--w": w, "--r": `${r}deg` } as CSSProperties;
-  const cls = ["ak-deco", `ak-deco--${c}`, b && "ak-deco--b", lg && "ak-deco--lg", flip && "ak-deco--flip"]
+  const symbol = isSymbol(s);
+  const cls = [
+    "ak-deco",
+    symbol ? "ak-deco--symbol" : `ak-deco--${c}`,
+    b && "ak-deco--b",
+    lg && "ak-deco--lg",
+    flip && "ak-deco--flip",
+  ]
     .filter(Boolean)
     .join(" ");
+  if (symbol) {
+    const [aw, ah] = ART_SIZE[s];
+    return (
+      <div className={cls} style={style} aria-hidden="true" data-drift={drift} data-spin={spin || undefined}>
+        <img src={artSrc(s)} alt="" width={aw} height={ah} loading="lazy" decoding="async" draggable={false} />
+      </div>
+    );
+  }
+  const [vw, vh] = BOX[s];
   return (
     <div className={cls} style={style} aria-hidden="true" data-drift={drift} data-spin={spin || undefined}>
       <svg viewBox={`0 0 ${vw} ${vh}`} focusable="false">
-        <Shape s={s} uid={uid} />
+        <Shape s={s} />
       </svg>
     </div>
   );
