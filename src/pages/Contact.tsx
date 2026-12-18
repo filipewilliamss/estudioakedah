@@ -27,7 +27,7 @@ const contactChannels: ContactChannel[] = [
   {
     name: "WhatsApp",
     category: "Mensageria",
-    handle: "+55 (11) 99107-6096",
+    handle: "+55 (11) 2436-0787",
     url: WHATSAPP_URL,
     description: "Atendimento direto com nossa equipe estratégica para novos projetos e consultorias.",
     actionText: "Iniciar Conversa",

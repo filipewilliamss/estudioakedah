@@ -16,10 +16,18 @@ import EditorialMarquee from "@/components/EditorialMarquee";
 import EditorialQuote from "@/components/EditorialQuote";
 import TestimonialsSection from "@/components/TestimonialsSection";
 import ParticleBackground from "@/components/ParticleBackground";
+import directorPoster from "@/assets/daniel/daniel-hero-empreendedor.png";
+
+let hasShownPreloader = false;
 
 const Index = () => {
-  const [loading, setLoading] = useState(true);
   const location = useLocation();
+  const skipPreloader = Boolean(
+    hasShownPreloader ||
+      (location.state as { skipPreloader?: boolean } | null)?.skipPreloader ||
+      location.hash
+  );
+  const [loading, setLoading] = useState(!skipPreloader);
 
   useEffect(() => {
     if (!loading && location.hash) {
@@ -42,7 +50,7 @@ const Index = () => {
     "@id": "https://akedah.com.br",
     "url": "https://akedah.com.br",
     "email": "contato@akedah.com.br",
-    "telephone": "+5511991076096",
+    "telephone": "+551124360787",
     "address": {
       "@type": "PostalAddress",
       "addressLocality": "São Paulo",
@@ -63,7 +71,14 @@ const Index = () => {
       <SEO schema={studioSchema} />
 
       <AnimatePresence>
-        {loading && <Preloader onComplete={() => setLoading(false)} />}
+        {loading && (
+          <Preloader
+            onComplete={() => {
+              hasShownPreloader = true;
+              setLoading(false);
+            }}
+          />
+        )}
       </AnimatePresence>
 
       <div className={`relative z-10 transition-opacity duration-1000 ${loading ? 'opacity-0' : 'opacity-100'}`}>
@@ -71,19 +86,35 @@ const Index = () => {
           <main className="flex flex-col snap-y snap-proximity">
             <Navbar />
 
-            <section className="snap-start">
+            <section id="inicio" className="snap-start">
               <HeroSection />
             </section>
 
-            <section className="snap-start">
+            <section id="posicionamento" className="snap-start">
               <EditorialQuote
-                eyebrow="Posicionamento Akedah"
+                eyebrow="Nossa Filosofia"
                 quote={<>Marketing é ferramenta, não <span className="italic text-[#C4550A]">ponto de partida</span>.</>}
-                attribution="Daniel Silva · Fundador da Akedah"
+                explanation="Divulgar sem processo comercial organizado gera volume, não escala. Primeiro construímos clareza, método e estrutura; depois usamos o marketing para multiplicar resultados."
+                attribution="Daniel Silva · Diretor do Estúdio Akedah"
+                cta={{
+                  label: "Conheça nosso Diretor",
+                  to: "/sobre#diretor",
+                }}
+                video={{
+                  poster: directorPoster,
+                  posterPosition: "object-[center_22%]",
+                  label: "Mensagem do Diretor",
+                  title: "Boas-vindas ao Estúdio Akedah",
+                  subtitle: "Daniel Silva apresenta nossa visão e estrutura comercial",
+                  duration: "01:45",
+                  // Para ativar o vídeo real, adicione o caminho do .mp4 em public/videos/ ou um youtubeId:
+                  // src: "/videos/apresentacao-diretor.mp4",
+                  // youtubeId: "SEU_ID_DO_YOUTUBE",
+                }}
               />
             </section>
 
-            <section className="snap-start">
+            <section id="diagnostico" className="snap-start">
               <ServicesSection />
             </section>
 
@@ -94,7 +125,7 @@ const Index = () => {
             {/* Cada serviço em tela cheia, com link para a página detalhada */}
             <PortfolioSection />
 
-            <section className="snap-start">
+            <section id="depoimentos" className="snap-start">
               <TestimonialsSection />
             </section>
 

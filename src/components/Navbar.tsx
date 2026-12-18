@@ -1,11 +1,52 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useLocation, Link, useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
+import {
+  ArrowRight,
+  BookOpen,
+  Building2,
+  ChevronDown,
+  Code2,
+  Compass,
+  GraduationCap,
+  Headphones,
+  Palette,
+  Presentation,
+  Share2,
+  Sparkles,
+  TrendingUp,
+  Users,
+  Video,
+  type LucideIcon,
+} from "lucide-react";
 import akedahLogo from "@/assets/akedah-logo.png";
 import { DanielSignature } from "./daniel/DanielBrandSignature";
 import { DanielAnimatedSignature } from "./daniel/DanielAnimatedSignature";
 
 type NavItem = { label: string; hash?: string; to?: string };
+
+interface SolutionDropdownItem {
+  label: string;
+  eyebrow: string;
+  to: string;
+  icon: LucideIcon;
+}
+
+const solutionsDropdownItems: SolutionDropdownItem[] = [
+  { label: "Consultorias", eyebrow: "Diagnóstico & Estratégia", to: "/servicos/consultorias", icon: Compass },
+  { label: "Identidade Visual", eyebrow: "Posicionamento de Marca", to: "/servicos/identidade-visual", icon: Palette },
+  { label: "Personal Branding", eyebrow: "Autoridade Pessoal", to: "/servicos/personal-branding", icon: Sparkles },
+  { label: "Manual de Logo Marca", eyebrow: "Diretrizes de Marca", to: "/servicos/manual-logo-marca", icon: BookOpen },
+  { label: "Apresentações Comerciais", eyebrow: "Conversão B2B", to: "/servicos/apresentacoes-comerciais", icon: Presentation },
+  { label: "Sistemas e Sites", eyebrow: "Desenvolvimento Digital", to: "/servicos/sistemas-e-sites", icon: Code2 },
+  { label: "Gestão de Redes Sociais", eyebrow: "Social Media Comercial", to: "/servicos/social-media", icon: Share2 },
+  { label: "Sessão de Vídeos", eyebrow: "Vídeos em Lote", to: "/servicos/videos-em-lote", icon: Video },
+  { label: "Gestão de Tráfego Pago", eyebrow: "Meta Ads + Google Ads", to: "/servicos/trafego-pago", icon: TrendingUp },
+  { label: "Produção de Cursos", eyebrow: "Infoprodutos & Aulas", to: "/servicos/cursos-e-treinamentos", icon: GraduationCap },
+  { label: "Treinamentos", eyebrow: "Autonomia Comercial", to: "/servicos/treinamentos", icon: Users },
+  { label: "Locação de Infraestrutura", eyebrow: "Estúdio & Estrutura", to: "/servicos/locacao-infraestrutura", icon: Building2 },
+  { label: "Curso de Sonoplastia", eyebrow: "Educação Técnica", to: "/servicos/curso-sonoplastia", icon: Headphones },
+];
 
 const defaultNavLinks: NavItem[] = [
   { label: "Nossa história", to: "/sobre" },
@@ -73,8 +114,28 @@ const Navbar = ({ forceBlack = true, isPodcastPage = false, isDanielSilvaPage = 
   const [visible, setVisible] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
   const [switcherOpen, setSwitcherOpen] = useState(false);
+  const [solutionsOpen, setSolutionsOpen] = useState(false);
+  const [mobileSolutionsOpen, setMobileSolutionsOpen] = useState(false);
+  const solutionsCloseTimer = useRef<number | null>(null);
   const location = useLocation();
   const navigate = useNavigate();
+
+  const openSolutions = () => {
+    if (solutionsCloseTimer.current) {
+      window.clearTimeout(solutionsCloseTimer.current);
+      solutionsCloseTimer.current = null;
+    }
+    setSolutionsOpen(true);
+  };
+
+  const closeSolutionsDelayed = () => {
+    if (solutionsCloseTimer.current) {
+      window.clearTimeout(solutionsCloseTimer.current);
+    }
+    solutionsCloseTimer.current = window.setTimeout(() => {
+      setSolutionsOpen(false);
+    }, 140);
+  };
 
   const isCurrentDanielSilva = isDanielSilvaPage || location.pathname.startsWith("/daniel-silva");
   const isCurrentPodcast = isPodcastPage || location.pathname.startsWith("/podcast");
@@ -94,6 +155,7 @@ const Navbar = ({ forceBlack = true, isPodcastPage = false, isDanielSilvaPage = 
       } else if (currentY > lastY && currentY > 100) {
         setVisible(false);
         setSwitcherOpen(false);
+        setSolutionsOpen(false);
       } else if (currentY < lastY) {
         setVisible(true);
       }
@@ -108,7 +170,10 @@ const Navbar = ({ forceBlack = true, isPodcastPage = false, isDanielSilvaPage = 
   // Fechar switcher ao pressionar ESC
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setSwitcherOpen(false);
+      if (e.key === "Escape") {
+        setSwitcherOpen(false);
+        setSolutionsOpen(false);
+      }
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
@@ -130,8 +195,8 @@ const Navbar = ({ forceBlack = true, isPodcastPage = false, isDanielSilvaPage = 
   }
 
   const textClass = isCurrentPodcast
-    ? "link-magnetic text-white/80 hover:text-[#C4550A] font-corporate font-bold text-[12px] tracking-[0.2em] uppercase transition-colors duration-300"
-    : `link-magnetic ${forceBlack ? 'text-white/70' : 'text-black/70'} hover:text-white font-bold text-[11px] uppercase tracking-[0.28em] font-display transition-colors duration-300`;
+    ? "link-magnetic whitespace-nowrap text-white/80 hover:text-[#C4550A] font-corporate font-bold text-[12px] tracking-[0.2em] uppercase transition-colors duration-300"
+    : `link-magnetic whitespace-nowrap ${forceBlack ? 'text-white/75' : 'text-black/75'} hover:text-white font-bold text-[12px] uppercase tracking-[0.22em] font-display transition-colors duration-300`;
 
   const navLinks = isCurrentDanielSilva 
     ? danielSilvaNavLinks 
@@ -174,10 +239,28 @@ const Navbar = ({ forceBlack = true, isPodcastPage = false, isDanielSilvaPage = 
         transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
         className={`fixed top-0 left-0 right-0 z-[80] transition-colors duration-500 ${bgClass}`}
       >
-        <div className={`${(isCurrentPodcast || isCurrentDanielSilva) ? "w-full px-6 sm:px-10 md:px-14 lg:px-16 xl:px-20 2xl:px-24" : "container-editorial"} flex items-center justify-between h-16 md:h-20`}>
+        <div className={`${(isCurrentPodcast || isCurrentDanielSilva) ? "w-full px-6 sm:px-10 md:px-14 lg:px-16 xl:px-20 2xl:px-24" : "max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-12"} flex items-center justify-between gap-6 h-[72px] md:h-[84px]`}>
           {/* Logo */}
           <Link 
             to={isCurrentDanielSilva ? "/daniel-silva" : (isCurrentPodcast ? "/podcast" : "/")} 
+            state={!isCurrentDanielSilva && !isCurrentPodcast ? { skipPreloader: true } : undefined}
+            onClick={(e) => {
+              setMenuOpen(false);
+              setSwitcherOpen(false);
+              if (
+                (!isCurrentDanielSilva && !isCurrentPodcast && isHome) ||
+                (isCurrentPodcast && isPodcastHome) ||
+                (isCurrentDanielSilva && isDanielSilvaHome)
+              ) {
+                e.preventDefault();
+                const lenis = (window as any).lenis;
+                if (lenis?.scrollTo) {
+                  lenis.scrollTo(0);
+                } else {
+                  window.scrollTo({ top: 0, behavior: "smooth" });
+                }
+              }
+            }}
             className="flex items-center gap-2 group flex-shrink-0" 
             aria-label="Página Inicial"
           >
@@ -192,36 +275,134 @@ const Navbar = ({ forceBlack = true, isPodcastPage = false, isDanielSilvaPage = 
               <img
                 src={isCurrentPodcast ? "https://wqxuprmlsapiucjxleih.supabase.co/storage/v1/object/public/files/9708035d-187a-4a8c-bdf4-3f7fce313c0b-Ativo_7.png" : akedahLogo}
                 alt="Akedah"
-                className={`${isCurrentPodcast ? "h-[52.78px] md:h-[63.34px]" : "h-5 md:h-6"} w-auto transition-transform duration-300 group-hover:scale-105`}
+                className={`${isCurrentPodcast ? "h-[52.78px] md:h-[63.34px]" : "h-6 md:h-[26px]"} w-auto transition-transform duration-300 group-hover:scale-105`}
               />
             )}
           </Link>
 
           {/* Desktop Links & Switcher */}
-          <div className="hidden lg:flex items-center gap-6 xl:gap-8">
-            {navLinks.map((link) => (
-              <Link key={link.label} to={resolveTo(link)} className={textClass} onClick={handleClick(link)}>
-                {link.label}
-              </Link>
-            ))}
+          <div className="hidden lg:flex items-center gap-5 xl:gap-8">
+            {navLinks.map((link) =>
+              link.label === "Soluções" ? (
+                <div
+                  key={link.label}
+                  className="relative flex items-center"
+                  onMouseEnter={openSolutions}
+                  onMouseLeave={closeSolutionsDelayed}
+                >
+                  <Link
+                    to={resolveTo(link)}
+                    className={`${textClass} !inline-flex flex-row flex-nowrap items-center gap-1.5 whitespace-nowrap`}
+                    onClick={(e) => {
+                      setSolutionsOpen(false);
+                      handleClick(link)(e);
+                    }}
+                    aria-expanded={solutionsOpen}
+                  >
+                    <span>{link.label}</span>
+                    <ChevronDown
+                      className={`w-3.5 h-3.5 shrink-0 transition-transform duration-300 ${
+                        solutionsOpen ? "rotate-180 text-[#C4550A]" : ""
+                      }`}
+                    />
+                  </Link>
+
+                  <AnimatePresence>
+                    {solutionsOpen && (
+                      <motion.div
+                        initial={{ opacity: 0, y: 10, scale: 0.98 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        exit={{ opacity: 0, y: 8, scale: 0.98 }}
+                        transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                        className="absolute left-1/2 -translate-x-1/2 top-full pt-4 w-[580px] z-[90]"
+                      >
+                        <div className="relative rounded-2xl bg-[#121212]/95 backdrop-blur-2xl border border-white/10 shadow-[0_24px_60px_rgba(0,0,0,0.8)] overflow-hidden">
+                          <div className="h-[2px] w-full bg-gradient-to-r from-transparent via-[#C4550A] to-transparent" />
+                          <div className="p-4">
+                            <div className="flex items-center justify-between px-2 pb-3 mb-2 border-b border-white/[0.07]">
+                              <span className="text-[10px] font-bold uppercase tracking-[0.28em] text-[#C4550A]">
+                                Soluções Akedah
+                              </span>
+                              <span className="text-[10px] text-white/40 uppercase tracking-[0.18em]">
+                                {solutionsDropdownItems.length} serviços
+                              </span>
+                            </div>
+
+                            <div className="grid grid-cols-2 gap-1.5">
+                              {solutionsDropdownItems.map((item) => {
+                                const Icon = item.icon;
+                                return (
+                                  <Link
+                                    key={item.label}
+                                    to={item.to}
+                                    onClick={() => {
+                                      setSolutionsOpen(false);
+                                      setMenuOpen(false);
+                                    }}
+                                    className="group flex items-center gap-3 p-2.5 rounded-xl hover:bg-white/[0.05] border border-transparent hover:border-[#C4550A]/25 transition-all duration-200"
+                                  >
+                                    <div className="w-8 h-8 rounded-lg bg-[#C4550A]/15 border border-[#C4550A]/25 flex items-center justify-center text-[#FF8A3D] group-hover:bg-[#C4550A] group-hover:text-white transition-colors shrink-0">
+                                      <Icon className="w-4 h-4" />
+                                    </div>
+                                    <div className="min-w-0">
+                                      <div className="text-[12.5px] font-semibold text-white/90 group-hover:text-white truncate">
+                                        {item.label}
+                                      </div>
+                                      <div className="text-[10px] text-white/40 truncate">
+                                        {item.eyebrow}
+                                      </div>
+                                    </div>
+                                  </Link>
+                                );
+                              })}
+                            </div>
+
+                            <div className="mt-3 pt-2.5 border-t border-white/[0.07] flex items-center justify-between px-2">
+                              <span className="text-[11px] text-white/40">
+                                Estratégia comercial &amp; produção audiovisual
+                              </span>
+                              <Link
+                                to={resolveTo(link)}
+                                onClick={(e) => {
+                                  setSolutionsOpen(false);
+                                  handleClick(link)(e);
+                                }}
+                                className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-[#FF8A3D] hover:text-white transition-colors"
+                              >
+                                <span>Ver todas</span>
+                                <ArrowRight className="w-3.5 h-3.5" />
+                              </Link>
+                            </div>
+                          </div>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              ) : (
+                <Link key={link.label} to={resolveTo(link)} className={textClass} onClick={handleClick(link)}>
+                  {link.label}
+                </Link>
+              )
+            )}
 
             {/* Botão de 3 Linhas que abre o Seletor dos 3 Projetos */}
             <button
               onClick={() => setSwitcherOpen(!switcherOpen)}
               title="Alternar entre Estúdio Akedah, Podcast e Daniel Silva"
-              className="inline-flex items-center gap-3 px-4 py-2.5 rounded-[12px] bg-white/[0.08] hover:bg-white/[0.18] border border-white/20 hover:border-white/40 text-white transition-all duration-300 group ml-3 active:scale-95"
+              className="inline-flex items-center gap-3 px-4 py-2.5 rounded-[12px] bg-white/[0.08] hover:bg-white/[0.18] border border-white/20 hover:border-white/40 text-white transition-all duration-300 group ml-2 flex-shrink-0 whitespace-nowrap active:scale-95"
               aria-expanded={switcherOpen}
             >
-              <div className="flex flex-col gap-1 w-4">
+              <div className="flex flex-col gap-1 w-4 flex-shrink-0">
                 <span className="h-[2px] w-full bg-white rounded-full transition-all" />
                 <span className="h-[2px] w-2/3 bg-[#C4550A] group-hover:w-full rounded-full transition-all" />
                 <span className="h-[2px] w-full bg-white rounded-full transition-all" />
               </div>
-              <span className="text-[10px] font-bold uppercase tracking-[0.2em] font-mono">
+              <span className="text-[11px] font-bold uppercase tracking-[0.18em] font-mono whitespace-nowrap">
                 {currentProject.name}
               </span>
               <svg 
-                className={`w-3.5 h-3.5 transition-transform duration-300 ${switcherOpen ? "rotate-180" : ""}`} 
+                className={`w-3.5 h-3.5 flex-shrink-0 transition-transform duration-300 ${switcherOpen ? "rotate-180" : ""}`} 
                 fill="none" 
                 viewBox="0 0 24 24" 
                 stroke="currentColor"
@@ -276,16 +457,65 @@ const Navbar = ({ forceBlack = true, isPodcastPage = false, isDanielSilvaPage = 
             }`}
           >
             <div className="container-editorial py-6 flex flex-col gap-4">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.label}
-                  to={resolveTo(link)}
-                  onClick={handleClick(link)}
-                  className={`text-sm transition-colors uppercase tracking-wide ${textClass}`}
-                >
-                  {link.label}
-                </Link>
-              ))}
+              {navLinks.map((link) =>
+                link.label === "Soluções" ? (
+                  <div key={link.label} className="flex flex-col gap-2">
+                    <div className="flex items-center justify-between">
+                      <Link
+                        to={resolveTo(link)}
+                        onClick={handleClick(link)}
+                        className={`text-sm transition-colors uppercase tracking-wide ${textClass}`}
+                      >
+                        {link.label}
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={() => setMobileSolutionsOpen((prev) => !prev)}
+                        className="p-1.5 text-white/70 hover:text-[#C4550A] transition-colors"
+                        aria-label="Expandir soluções"
+                        aria-expanded={mobileSolutionsOpen}
+                      >
+                        <ChevronDown
+                          className={`w-4 h-4 transition-transform duration-300 ${
+                            mobileSolutionsOpen ? "rotate-180 text-[#C4550A]" : ""
+                          }`}
+                        />
+                      </button>
+                    </div>
+
+                    {mobileSolutionsOpen && (
+                      <div className="pl-3 border-l border-[#C4550A]/30 grid grid-cols-1 gap-2 py-1">
+                        {solutionsDropdownItems.map((item) => {
+                          const Icon = item.icon;
+                          return (
+                            <Link
+                              key={item.label}
+                              to={item.to}
+                              onClick={() => {
+                                setMenuOpen(false);
+                                setMobileSolutionsOpen(false);
+                              }}
+                              className="flex items-center gap-2.5 py-1 text-xs text-white/75 hover:text-[#FF8A3D] transition-colors"
+                            >
+                              <Icon className="w-3.5 h-3.5 text-[#C4550A] shrink-0" />
+                              <span>{item.label}</span>
+                            </Link>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
+                ) : (
+                  <Link
+                    key={link.label}
+                    to={resolveTo(link)}
+                    onClick={handleClick(link)}
+                    className={`text-sm transition-colors uppercase tracking-wide ${textClass}`}
+                  >
+                    {link.label}
+                  </Link>
+                )
+              )}
             </div>
           </motion.div>
         )}

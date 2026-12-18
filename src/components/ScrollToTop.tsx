@@ -2,9 +2,11 @@ import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 
 const ScrollToTop = () => {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
 
   useEffect(() => {
+    if (hash) return;
+
     // We use a small timeout to ensure the DOM has updated and
     // to work correctly with smooth scrolling libraries like Lenis
     const handleScroll = () => {
@@ -27,7 +29,7 @@ const ScrollToTop = () => {
       clearTimeout(timeoutId);
       clearTimeout(timeoutId2);
     };
-  }, [pathname]);
+  }, [pathname, hash]);
 
   return null;
 };

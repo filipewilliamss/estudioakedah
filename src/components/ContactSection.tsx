@@ -1,11 +1,11 @@
 import { motion } from "framer-motion";
-import { AKEDAH_EMAIL, WHATSAPP_URL } from "@/data/services";
+import { WHATSAPP_URL } from "@/data/services";
 
 const ContactSection = () => {
   return (
     <section
       id="contato"
-      className="relative bg-transparent min-h-screen flex items-center justify-center overflow-hidden py-24 md:py-32 lg:py-40"
+      className="relative bg-transparent min-h-[75vh] flex items-center justify-center overflow-hidden pt-24 pb-36 md:pt-32 md:pb-48 lg:pb-56"
     >
       {/* High-Impact Visual Elements */}
 
@@ -22,18 +22,21 @@ const ContactSection = () => {
             transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
             className="w-full max-w-6xl"
           >
-            <div className="flex items-center justify-center gap-4 mb-12">
-              <span className="text-[#C4550A] text-[11px] font-bold uppercase tracking-[0.4em]">
+            <div className="flex items-center justify-center gap-4 mb-8">
+              <span className="w-10 sm:w-14 h-[1px] bg-gradient-to-r from-transparent to-[#C4550A]" />
+              <span className="text-[#C4550A] text-[14px] sm:text-[15px] md:text-[16px] font-bold uppercase tracking-[0.4em]">
                 Próximo passo
               </span>
+              <span className="w-10 sm:w-14 h-[1px] bg-gradient-to-l from-transparent to-[#C4550A]" />
             </div>
 
-            <h2 className="font-display text-[58px] md:text-[110px] lg:text-[148px] font-[900] leading-[0.8] tracking-[-0.055em] text-white mb-20">
-              Marque a sua <br /> reunião com <br /> <span className="text-[#C4550A] italic font-normal">a Akedah.</span>
+            <h2 className="font-display text-[42px] sm:text-[62px] md:text-[84px] lg:text-[98px] font-[900] leading-[0.92] tracking-[-0.045em] text-white mb-9">
+              Marque a sua reunião <br />
+              com <span className="text-[#C4550A] italic font-normal">a Akedah.</span>
             </h2>
 
-            <div className="flex flex-col items-center gap-12">
-              <p className="font-display text-[19px] md:text-[24px] font-normal text-white/55 max-w-2xl leading-[1.5] text-balance">
+            <div className="flex flex-col items-center gap-10">
+              <p className="font-display text-[15px] sm:text-[17px] md:text-[19px] font-normal text-white/55 max-w-[1020px] leading-[1.6] text-balance">
                 Marketing é ferramenta, não ponto de partida. Alinhamos estratégia comercial, posicionamento e
                 comunicação para que cada ação execute um planejamento claro e financeiramente inteligente.
               </p>
@@ -43,15 +46,14 @@ const ContactSection = () => {
                   href={WHATSAPP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-premium px-16"
+                  className="btn-hero-primary py-4 px-11 sm:px-14 text-[11.5px] md:text-[12px]"
                 >
-                  Marcar uma reunião
+                  <span>Marcar uma reunião</span>
+                  <svg className="btn-hero-arrow w-4 h-4 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                  </svg>
                 </a>
               </div>
-
-              <p className="text-white/30 text-[12px] uppercase tracking-[0.2em]">
-                30 min. Sem taxa. Sem compromisso.
-              </p>
             </div>
           </motion.div>
 

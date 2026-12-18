@@ -1,10 +1,11 @@
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
+import { useLocation } from "react-router-dom";
 import { motion, useScroll, useTransform, useSpring } from "framer-motion";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
 import ParticleBackground from "@/components/ParticleBackground";
-import founderPicture from "@/assets/akedah-founder.jpg";
+import founderPicture from "@/assets/daniel/daniel-hero-empreendedor.png";
 import studioBannerImg from "@/assets/akedah-podcast-studio.jpg";
 
 // Marcos da Linha do Tempo Akedah
@@ -97,6 +98,30 @@ const TimelineStep = ({ step, idx }: { step: typeof timelineSteps[0]; idx: numbe
 };
 
 const About = () => {
+  const { hash } = useLocation();
+
+  useEffect(() => {
+    if (!hash) return;
+    const id = hash.replace("#", "");
+    const scrollToTarget = () => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const lenis = (window as any).lenis;
+      if (lenis?.scrollTo) {
+        lenis.scrollTo(el, { offset: -96, immediate: false });
+      } else {
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    };
+
+    const t1 = window.setTimeout(scrollToTarget, 80);
+    const t2 = window.setTimeout(scrollToTarget, 320);
+    return () => {
+      window.clearTimeout(t1);
+      window.clearTimeout(t2);
+    };
+  }, [hash]);
+
   return (
     <div className="min-h-screen bg-[#101010] text-white relative">
       <ParticleBackground />
@@ -108,39 +133,40 @@ const About = () => {
       <div className="relative z-10">
       
       <main className="pb-24">
-        {/* 1. Hero Section (Card em Tela Inteira estilo Seção Serviços com imagem ao fundo e texto à esquerda) */}
-        <section className="relative min-h-[92vh] md:min-h-[calc(100vh-80px)] w-full flex items-center overflow-hidden bg-transparent pt-28 pb-16">
+        {/* 1. Hero Section (Centralizado com 3 Pilares) */}
+        <section className="relative min-h-[92vh] md:min-h-[calc(100vh-80px)] w-full flex items-center justify-center overflow-hidden bg-transparent pt-28 pb-20">
           {/* Background Image com Gradiente */}
           <div className="absolute inset-0 z-0">
-            <img 
-              src={studioBannerImg} 
-              alt="Estúdio Akedah - Nossa História" 
-              className="w-full h-full object-cover opacity-70"
+            <img
+              src={studioBannerImg}
+              alt="Estúdio Akedah - Nossa História"
+              className="w-full h-full object-cover opacity-65"
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#101010] via-[#101010]/85 to-transparent" />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#101010] via-transparent to-[#101010]/50" />
+            <div className="absolute inset-0 bg-[#101010]/60" />
+            <div className="absolute inset-0 bg-gradient-to-b from-[#101010]/85 via-transparent to-[#101010]" />
           </div>
 
-          {/* Conteúdo sobreposto posicionado à esquerda */}
-          <div className="relative z-20 w-full px-6 sm:px-12 md:px-16 lg:px-24 xl:px-32 flex justify-start">
+          {/* Conteúdo Centralizado */}
+          <div className="container-editorial relative z-20 w-full flex flex-col items-center text-center">
             <motion.div
-              initial={{ opacity: 0, y: 40 }}
+              initial={{ opacity: 0, y: 36 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-              className="max-w-3xl text-left flex flex-col items-start"
+              className="w-full max-w-4xl flex flex-col items-center"
             >
-              <div className="flex items-center justify-start gap-4 mb-6">
-                <span className="text-[#C4550A] text-[11px] md:text-[12px] uppercase tracking-[0.5em] font-bold">
+              <div className="flex items-center justify-center gap-4 mb-6">
+                <span className="w-10 sm:w-14 h-[1px] bg-gradient-to-r from-transparent to-[#C4550A]" />
+                <span className="text-[#C4550A] text-[14px] sm:text-[15px] md:text-[16px] uppercase tracking-[0.4em] font-bold">
                   Estúdio Akedah
                 </span>
+                <span className="w-10 sm:w-14 h-[1px] bg-gradient-to-l from-transparent to-[#C4550A]" />
               </div>
 
-              <h1 className="font-display text-[54px] sm:text-[76px] md:text-[96px] font-[900] leading-[0.88] tracking-[-0.05em] mb-8">
-                <span className="block">Nossa</span>
-                <span className="text-[#C4550A] italic font-normal block">história</span>
+              <h1 className="font-display text-[52px] sm:text-[72px] md:text-[88px] lg:text-[96px] font-[900] leading-[0.9] tracking-[-0.045em] mb-6">
+                Nossa <span className="text-[#C4550A] italic font-normal">história</span>
               </h1>
 
-              <p className="text-white/70 text-base sm:text-lg md:text-xl leading-relaxed max-w-xl text-left">
+              <p className="text-white/75 text-base sm:text-lg md:text-xl leading-relaxed max-w-2xl text-balance">
                 A Akedah não nasceu de um plano de negócios de prateleira. Nasceu do campo de batalha comercial, resolvendo problemas reais de empresas que faturavam muito, mas cresciam pouco.
               </p>
             </motion.div>
@@ -154,11 +180,11 @@ const About = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="max-w-4xl space-y-8"
+            className="max-w-4xl mx-auto space-y-8 text-center"
           >
-            <div className="flex items-center gap-3">
-              <span className="text-[#C4550A] text-[11px] font-bold uppercase tracking-[0.4em]">
-                Infraestrutura & Tecnologia
+            <div className="flex items-center justify-center gap-3">
+              <span className="text-[#C4550A] text-[14px] sm:text-[15px] md:text-[16px] font-bold uppercase tracking-[0.4em]">
+                Infraestrutura &amp; Tecnologia
               </span>
             </div>
             
@@ -166,7 +192,7 @@ const About = () => {
               Estrutura do Estúdio
             </h2>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 text-white/70 text-base md:text-lg leading-relaxed">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 text-white/70 text-base md:text-lg leading-relaxed text-center">
               <p>
                 O Estúdio Akedah foi planejado e construído para oferecer uma experiência audiovisual completa, com isolamento acústico profissional, climatização silenciosa e ambientação acolhedora para você e seus convidados.
               </p>
@@ -176,7 +202,7 @@ const About = () => {
             </div>
 
             {/* Destaques da Estrutura */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 text-center">
               <div className="p-4 bg-white/[0.02] border border-white/5 rounded-[10px]">
                 <p className="text-[#C4550A] font-bold text-lg mb-1">4K HDR</p>
                 <p className="text-white/40 text-[11px] uppercase tracking-wider font-semibold">Captação Multicâmera</p>
@@ -211,18 +237,6 @@ const About = () => {
 
         {/* 4. Nossa Linha do Tempo (No formato da seção ProcessSection / Método da Home) */}
         <section id="linha-do-tempo" className="relative py-24 bg-transparent border-t border-white/[0.05] overflow-hidden mb-32">
-          {/* Fundo monumental */}
-          <motion.span
-            aria-hidden="true"
-            initial={{ opacity: 0, x: -60 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: false, amount: 0.1 }}
-            transition={{ duration: 2, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute -left-6 md:-left-10 top-[5%] md:top-[8%] font-display font-[900] text-white/[0.015] leading-none tracking-extratight pointer-events-none select-none"
-            style={{ fontSize: "clamp(80px, 15vw, 250px)" }}
-          >
-            linha do tempo
-          </motion.span>
 
           <div className="container-editorial relative z-10">
             <div className="flex flex-col items-center text-center mb-32">
@@ -258,7 +272,7 @@ const About = () => {
         </section>
 
         {/* 5. A Trajetória do Daniel Silva */}
-        <section className="container-editorial grid grid-cols-1 lg:grid-cols-12 gap-16 items-start mb-24">
+        <section id="diretor" className="container-editorial grid grid-cols-1 lg:grid-cols-12 gap-16 items-start mb-24 scroll-mt-28">
           <div className="lg:col-span-5">
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
@@ -270,7 +284,7 @@ const About = () => {
               <img 
                 src={founderPicture} 
                 alt="Daniel Silva - Fundador da Akedah" 
-                className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700"
+                className="w-full h-full object-cover object-[center_20%] transition-transform duration-700 hover:scale-[1.02]"
               />
             </motion.div>
           </div>

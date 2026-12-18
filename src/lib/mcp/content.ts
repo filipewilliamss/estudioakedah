@@ -5,7 +5,7 @@
 
 export const SITE_URL = "https://akedah.com.br";
 export const AKEDAH_EMAIL = "contato@akedah.com.br";
-export const WHATSAPP_URL = "https://wa.me/5511991076096";
+export const WHATSAPP_URL = "https://wa.me/551124360787";
 
 export interface McpService {
   slug: string;

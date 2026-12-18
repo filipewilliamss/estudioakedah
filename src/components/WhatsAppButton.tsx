@@ -6,7 +6,7 @@ interface WhatsAppButtonProps {
 }
 
 const WhatsAppButton: React.FC<WhatsAppButtonProps> = ({
-  href = "https://wa.me/5511991076096",
+  href = "https://wa.me/551124360787",
   tooltip = "Falar no WhatsApp",
 }) => {
   return (

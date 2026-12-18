@@ -183,7 +183,7 @@ const MethodologyDocument = ({ methodology }: Props) => {
             <div className="flex items-center gap-4 text-[10px] text-black/30">
               <span>akedah.com.br</span>
               <span>contato@akedah.com.br</span>
-              <span>(11) 99107-6096</span>
+              <span>(11) 2436-0787</span>
             </div>
           </div>
         </div>

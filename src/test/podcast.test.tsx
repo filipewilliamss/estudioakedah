@@ -273,7 +273,7 @@ describe("Inner pages", () => {
     // The founder's photo appears where the sponsor sent one.
     const akedah = within(screen.getByRole("article", { name: "Estúdio Akedah" }));
     expect(akedah.getByRole("img", { name: "Foto de Daniel Silva" })).toBeInTheDocument();
-    expect(akedah.getByRole("link", { name: "Estúdio Akedah no WhatsApp" })).toHaveAttribute("href", "https://wa.me/5511991076096");
+    expect(akedah.getByRole("link", { name: "Estúdio Akedah no WhatsApp" })).toHaveAttribute("href", "https://wa.me/551124360787");
   });
 
   it("provides labeled contact fields, field-level errors and an honest e-mail handoff", () => {
@@ -285,7 +285,7 @@ describe("Inner pages", () => {
     expect(form.getByLabelText("Assunto")).toBeRequired();
     expect(form.getByLabelText("Mensagem")).toBeRequired();
     expect(form.getByText("Abre seu aplicativo de e-mail para concluir o envio.")).toBeInTheDocument();
-    expect(form.getByRole("link", { name: "Prefere conversar pelo WhatsApp?" })).toHaveAttribute("href", "https://wa.me/5511991076096");
+    expect(form.getByRole("link", { name: "Prefere conversar pelo WhatsApp?" })).toHaveAttribute("href", "https://wa.me/551124360787");
     fireEvent.click(form.getByRole("button", { name: /Enviar mensagem/ }));
     expect(form.getByLabelText("Nome")).toHaveAttribute("aria-invalid", "true");
     expect(form.getByText("Escreva seu nome.")).toBeInTheDocument();
@@ -313,7 +313,7 @@ describe("Inner pages", () => {
     fireEvent.change(form.getByLabelText("O que você faz"), { target: { value: "Confeitaria" } });
     fireEvent.change(form.getByLabelText("Que história você quer contar?"), { target: { value: "Como abri minha loja." } });
     fireEvent.click(form.getByRole("button", { name: /Enviar inscrição/ }));
-    expect(open).toHaveBeenCalledWith(expect.stringContaining("https://wa.me/5511991076096?text="), "_blank", "noopener");
+    expect(open).toHaveBeenCalledWith(expect.stringContaining("https://wa.me/551124360787?text="), "_blank", "noopener");
     expect(decodeURIComponent(String(open.mock.calls[0][0]))).toContain("Nome: Ana Souza");
   });
 

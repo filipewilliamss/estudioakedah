@@ -1,140 +1,204 @@
+import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { useState, useEffect } from "react";
+import logoTabernaculo from "@/assets/patrocinadores/logo-tabernaculo.png";
+import logoKiiro from "@/assets/patrocinadores/logo-horizontal-simbolo.png";
+import logoConstrumar from "@/assets/construmar-logo.webp";
+import logoTeamLuisa from "@/assets/teamluisa-logo.webp";
+import logoFecar from "@/assets/patrocinadores/logo-fecar.png";
+import logoDunamis from "@/assets/patrocinadores/dunamis.svg";
+import logoTemplo from "@/assets/templo-logo.webp";
 
-const testimonialGroups = [
+interface ClientLogo {
+  id: string;
+  name: string;
+  logo: string;
+  scaleClass: string;
+}
+
+const clientLogos: ClientLogo[] = [
+  { id: "tabernaculo", name: "Tabernáculo da Trindade", logo: logoTabernaculo, scaleClass: "scale-100" },
+  { id: "kiiro", name: "Kiiro Studio", logo: logoKiiro, scaleClass: "scale-[0.92]" },
+  { id: "construmar", name: "Construmar", logo: logoConstrumar, scaleClass: "scale-[2.8]" },
+  { id: "teamluisa", name: "Team Luisa", logo: logoTeamLuisa, scaleClass: "scale-[2.8]" },
+  { id: "fecar", name: "FECAR", logo: logoFecar, scaleClass: "scale-100" },
+  { id: "dunamis", name: "Dunamis", logo: logoDunamis, scaleClass: "scale-[1.75]" },
+  { id: "templo", name: "Templo", logo: logoTemplo, scaleClass: "scale-[3.2]" },
+];
+
+const testimonialPairs = [
   [
     {
       name: "Marques Academy",
       role: "Direção · Educação",
-      text: "Antes da Akedah eu tinha faturamento mas não sabia para onde ia o dinheiro. Após a consultoria, a margem aumentou de forma consistente.",
+      quote:
+        "Antes da Akedah eu tinha faturamento mas não sabia para onde ia o dinheiro. Após a consultoria, a margem aumentou de forma consistente.",
     },
     {
       name: "MAP Accounting & Tax",
       role: "Diretoria · Contabilidade",
-      text: "O social media deles gera leads reais. Nosso comercial recebe contatos quentes todo mês, não curtidas.",
+      quote:
+        "O social media deles gera leads reais. Nosso comercial recebe contatos quentes todo mês, não curtidas.",
     },
+  ],
+  [
     {
       name: "Heli Barbosa",
       role: "Proprietária · Joalheria",
-      text: "Em um dia de gravação resolvo três meses de presença digital. Isso não tem preço pra quem tem a agenda cheia de atendimentos.",
+      quote:
+        "Em um dia de gravação resolvo três meses de presença digital. Isso não tem preço pra quem tem a agenda cheia de atendimentos.",
     },
-  ],
-  [
-    {
-      name: "Studio X",
-      role: "CEO · Arquitetura",
-      text: "A clareza que o processo da Akedah trouxe para o nosso posicionamento foi o divisor de águas que precisávamos para atrair clientes de alto padrão.",
-    },
-    {
-      name: "Dr. Roberto Silva",
-      role: "Fundador · Saúde",
-      text: "Nossa operação de vídeos agora é profissional. O que antes levava dias agora resolvemos em poucas horas com uma qualidade absurda.",
-    },
-    {
-      name: "E-commerce Pro",
-      role: "Marketing · Vendas",
-      text: "A gestão de tráfego focada em conversão real mudou nosso jogo. Finalmente paramos de queimar dinheiro e começamos a escalar.",
-    },
-  ],
-  [
     {
       name: "Tech Solutions",
       role: "Sócio · Tecnologia",
-      text: "Implementar o método Akedah foi como dar um reset na nossa comunicação. Hoje somos vistos como autoridade no mercado.",
+      quote:
+        "Implementar o método Akedah foi como dar um reset na nossa comunicação. Hoje somos vistos como autoridade no mercado.",
     },
+  ],
+  [
     {
       name: "Ana Costa",
       role: "Diretora · Moda",
-      text: "Os treinamentos in-company transformaram minha equipe. Todos agora falam a mesma língua e o resultado aparece nas métricas.",
+      quote:
+        "Os treinamentos in-company transformaram minha equipe. Todos agora falam a mesma língua e o resultado aparece nas métricas.",
     },
     {
       name: "Podcast Lab",
       role: "Produtor · Mídia",
-      text: "A consultoria de sonoplastia elevou o nível do nosso podcast. A audiência notou a diferença na primeira semana.",
+      quote:
+        "A consultoria de sonoplastia elevou o nível do nosso podcast. A audiência notou a diferença na primeira semana.",
     },
   ],
 ];
 
 const TestimonialsSection = () => {
-  const [currentIndex, setCurrentIndex] = useState(0);
+  const [pairIndex, setPairIndex] = useState(0);
+  const [isMarqueePaused, setIsMarqueePaused] = useState(false);
+  const [isTestimonialsPaused, setIsTestimonialsPaused] = useState(false);
 
   useEffect(() => {
-    const timer = setInterval(() => {
-      setCurrentIndex((prev) => (prev + 1) % testimonialGroups.length);
-    }, 6000); // 6 segundos (5s de visualização + 1s de transição)
-    return () => clearInterval(timer);
-  }, []);
+    if (isTestimonialsPaused) return;
+    const timer = window.setInterval(() => {
+      setPairIndex((prev) => (prev + 1) % testimonialPairs.length);
+    }, 6000);
+    return () => window.clearInterval(timer);
+  }, [isTestimonialsPaused]);
+
+  const currentPair = testimonialPairs[pairIndex];
+  const marqueeLogos = [...clientLogos, ...clientLogos];
 
   return (
-    <section className="section-padding overflow-hidden relative">
-      <div className="container-editorial">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.7 }}
-          className="mb-24"
-        >
-          <p className="text-sm uppercase tracking-[0.3em] text-primary mb-4">Depoimentos</p>
-          <h2 className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-[900]">
-            Clientes que viraram resultados reais.
-          </h2>
-        </motion.div>
+    <section
+      id="depoimentos"
+      className="relative bg-transparent py-24 md:py-32 border-t border-white/[0.05] overflow-hidden"
+    >
+      {/* Cabeçalho centralizado */}
+      <div className="container-editorial relative z-10 text-center mb-12 md:mb-14">
+        <div className="flex items-center justify-center gap-4 mb-5">
+          <span className="w-8 sm:w-12 h-[1px] bg-gradient-to-r from-transparent to-[#C4550A]" />
+          <span className="text-[#C4550A] text-[14px] sm:text-[15px] md:text-[16px] font-bold uppercase tracking-[0.4em]">
+            Clientes &amp; Depoimentos
+          </span>
+          <span className="w-8 sm:w-12 h-[1px] bg-gradient-to-l from-transparent to-[#C4550A]" />
+        </div>
 
-        <div className="relative min-h-[550px] md:min-h-[450px]">
+        <h2 className="font-display text-[38px] sm:text-[52px] md:text-[68px] font-[900] text-white leading-[0.95] tracking-[-0.04em]">
+          Quem confia e{" "}
+          <span className="text-[#C4550A] italic font-normal">cresce com a Akedah.</span>
+        </h2>
+      </div>
+
+      {/* Logos em rolagem infinita contínua (sem barra/fundo, todos visualmente no mesmo tamanho, pausa no hover) */}
+      <div
+        className="relative w-full py-8 mb-14 md:mb-16 overflow-hidden"
+        onMouseEnter={() => setIsMarqueePaused(true)}
+        onMouseLeave={() => setIsMarqueePaused(false)}
+        style={{
+          maskImage: "linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent)",
+          WebkitMaskImage: "linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent)",
+        }}
+      >
+        <div
+          className="marquee-track flex items-center gap-14 sm:gap-20"
+          style={{
+            animationPlayState: isMarqueePaused ? "paused" : "running",
+          }}
+        >
+          {marqueeLogos.map((client, idx) => (
+            <div
+              key={`${client.id}-${idx}`}
+              className="w-[150px] sm:w-[170px] h-[64px] flex items-center justify-center shrink-0 opacity-80 hover:opacity-100 transition-opacity duration-300"
+            >
+              <img
+                src={client.logo}
+                alt={client.name}
+                className={`w-[130px] sm:w-[150px] h-[44px] sm:h-[48px] object-contain brightness-110 ${client.scaleClass}`}
+              />
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* 2 Depoimentos por vez, independentes da rolagem dos logos */}
+      <div
+        className="container-editorial relative z-10"
+        onMouseEnter={() => setIsTestimonialsPaused(true)}
+        onMouseLeave={() => setIsTestimonialsPaused(false)}
+      >
+        <div className="max-w-5xl mx-auto">
           <AnimatePresence mode="wait">
             <motion.div
-              key={currentIndex}
-              initial="initial"
-              animate="animate"
-              exit="exit"
-              className="grid md:grid-cols-3 gap-8"
+              key={pairIndex}
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -14 }}
+              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+              className="grid grid-cols-1 md:grid-cols-2 gap-6"
             >
-              {testimonialGroups[currentIndex].map((t, i) => (
-                <motion.div
-                  key={`${currentIndex}-${t.name}`}
-                  variants={{
-                    initial: { opacity: 0, x: 100 },
-                    animate: { 
-                      opacity: 1, 
-                      x: 0,
-                      transition: { 
-                        delay: i * 0.5,
-                        duration: 0.8,
-                        ease: [0.16, 1, 0.3, 1] 
-                      } 
-                    },
-                    exit: { 
-                      opacity: 0, 
-                      x: -100,
-                      transition: { 
-                        delay: i * 0.1, 
-                        duration: 0.5 
-                      } 
-                    }
-                  }}
-                  className={`p-8 rounded-2xl border border-white/10 bg-white/5 backdrop-blur-sm flex flex-col justify-between ${
-                    currentIndex === 0 ? (i === 1 ? "md:translate-y-6" : i === 2 ? "md:-translate-y-4" : "") :
-                    currentIndex === 1 ? (i === 0 ? "md:translate-y-4" : i === 2 ? "md:translate-y-8" : "") :
-                    (i === 1 ? "md:-translate-y-6" : i === 0 ? "md:translate-y-2" : "")
-                  }`}
+              {currentPair.map((item) => (
+                <div
+                  key={item.name}
+                  className="relative rounded-2xl bg-gradient-to-b from-[#171717]/95 to-[#111111]/95 border border-white/10 hover:border-[#C4550A]/40 p-7 sm:p-9 flex flex-col justify-between text-left shadow-[0_20px_50px_rgba(0,0,0,0.45)] transition-colors duration-300 min-h-[220px] overflow-hidden"
                 >
+                  <div className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-[#C4550A]/60 to-transparent" />
+
                   <div>
-                    <svg className="w-8 h-8 text-primary/40 mb-6" fill="currentColor" viewBox="0 0 24 24">
-                      <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
-                    </svg>
-                    <p className="text-foreground leading-relaxed text-base mb-8 italic">
-                      "{t.text}"
+                    <span className="font-display text-3xl text-[#C4550A] leading-none block mb-3">
+                      “
+                    </span>
+                    <p className="font-display text-[16px] sm:text-[18px] text-white/85 italic leading-relaxed">
+                      {item.quote}
                     </p>
                   </div>
-                  <div>
-                    <p className="font-display font-bold text-foreground text-lg">{t.name}</p>
-                    <p className="text-sm text-muted-foreground">{t.role}</p>
+
+                  <div className="mt-6 pt-4 border-t border-white/[0.07]">
+                    <p className="text-[#FF8A3D] text-[12px] font-bold uppercase tracking-[0.2em]">
+                      {item.name}
+                    </p>
+                    <p className="text-white/40 text-[11px] uppercase tracking-[0.15em] mt-1">
+                      {item.role}
+                    </p>
                   </div>
-                </motion.div>
+                </div>
               ))}
             </motion.div>
           </AnimatePresence>
+
+          {/* Indicadores dos pares de depoimentos */}
+          <div className="flex items-center justify-center gap-2 mt-8">
+            {testimonialPairs.map((_, idx) => (
+              <button
+                key={idx}
+                type="button"
+                onClick={() => setPairIndex(idx)}
+                aria-label={`Ver grupo de depoimentos ${idx + 1}`}
+                className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                  idx === pairIndex
+                    ? "w-7 bg-[#C4550A]"
+                    : "w-2 bg-white/20 hover:bg-white/45"
+                }`}
+              />
+            ))}
+          </div>
         </div>
       </div>
     </section>

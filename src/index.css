@@ -713,6 +713,139 @@ p {
   transform: translateY(0);
 }
 
+/* Hero CTA — Combined Shimmer + Breathing Pulse + Curtain Hover + Arrow */
+@keyframes heroBtnShimmer {
+  0%, 62% {
+    transform: translateX(-140%) skewX(-24deg);
+    opacity: 0;
+  }
+  72% {
+    opacity: 1;
+  }
+  94% {
+    transform: translateX(260%) skewX(-24deg);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateX(260%) skewX(-24deg);
+    opacity: 0;
+  }
+}
+
+@keyframes heroBtnPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(196, 85, 10, 0.42), 0 8px 22px rgba(196, 85, 10, 0.25);
+  }
+  50% {
+    box-shadow: 0 0 0 7px rgba(196, 85, 10, 0), 0 12px 30px rgba(196, 85, 10, 0.46);
+  }
+}
+
+.btn-hero-primary,
+.btn-hero-secondary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border-radius: 13px;
+  font-weight: 700;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 280ms ease,
+    border-color 280ms ease,
+    color 280ms ease;
+}
+
+.btn-hero-primary {
+  background-color: #C4550A;
+  border: 1px solid #C4550A;
+  color: #ffffff;
+  animation: heroBtnPulse 2.8s ease-in-out infinite;
+}
+
+.btn-hero-primary::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: #0b0b0b;
+  transform: translateY(100%);
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 0;
+}
+
+.btn-hero-primary::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 42%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.32), transparent);
+  animation: heroBtnShimmer 3.8s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.btn-hero-primary:hover {
+  transform: translateY(-2px);
+  color: #ff8533;
+  box-shadow: 0 12px 30px rgba(196, 85, 10, 0.46);
+}
+
+.btn-hero-primary:hover::before {
+  transform: translateY(0);
+}
+
+.btn-hero-secondary {
+  background-color: rgba(196, 85, 10, 0.08);
+  border: 1px solid rgba(196, 85, 10, 0.7);
+  color: #ffffff;
+}
+
+.btn-hero-secondary::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: #C4550A;
+  transform: translateY(100%);
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 0;
+}
+
+.btn-hero-secondary:hover {
+  transform: translateY(-2px);
+  border-color: #C4550A;
+  box-shadow: 0 10px 26px rgba(196, 85, 10, 0.35);
+}
+
+.btn-hero-secondary:hover::before {
+  transform: translateY(0);
+}
+
+.btn-hero-primary:active,
+.btn-hero-secondary:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.btn-hero-primary > *,
+.btn-hero-secondary > * {
+  position: relative;
+  z-index: 2;
+}
+
+.btn-hero-arrow {
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-hero-primary:hover .btn-hero-arrow,
+.btn-hero-secondary:hover .btn-hero-arrow {
+  transform: translateX(4px);
+}
+
 /* Magnetic underline link — for nav and inline links */
 .link-magnetic {
   position: relative;
