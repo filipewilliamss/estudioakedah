@@ -4,7 +4,7 @@ import SEO from "@/components/SEO";
 import { Art, At, Button, Decor, Heading, Line, PodcastShell, Section, Tag, Wrap } from "@/components/podcast/kit";
 import { ContactSection } from "@/components/podcast/ContactSection";
 import { YoutubeCounter } from "@/components/podcast/media";
-import { Television } from "@/components/podcast/live";
+import { PhotoPlayer } from "@/components/podcast/live";
 import { HeroSlider } from "@/components/podcast/hero";
 import { dayLabel, interviews, liveNow, nextInterview, timeLabel, useNow, weekLabel, when } from "@/components/podcast/schedule";
 import { SponsorMarquee } from "@/components/podcast/sponsors";
@@ -154,27 +154,26 @@ export default function Podcast() {
           { s: "pebble", c: "brown", x: -190, y: -230, w: 360, b: true, r: 20, drift: 70, spin: 24 },
           { s: "star", x: 645, y: 122, w: 70, r: -8, drift: 90, spin: 14, lg: true },
           { s: "dots", c: "flame", x: 1180, y: 120, w: 110, b: true, drift: 60 },
-          { s: "trophy", x: 1265, y: 470, w: 56, r: 12, drift: 110, spin: 10 },
+          { s: "trophy", x: 1265, y: 205, w: 56, r: 12, drift: 60, spin: 10 },
         ]}
       >
         <HeroSlider now={now} live={live} next={next} onWatch={watch} />
         <Decor name="key" x={540} y={650} w={62} rot={-35} delay={0.7} />
       </Section>
 
-      {/* TV Akedah Podcast */}
+      {/* TV Akedah Podcast: the live player */}
       <Section
         id="ao-vivo"
-        h={905}
+        h={700}
         tone="brown"
         deco={[
           { s: "bean", c: "brown", x: 760, y: 10, w: 660, drift: 40, spin: 6 },
-          { s: "key", x: 24, y: 44, w: 84, r: -30, drift: 80, spin: 12, lg: true },
-          { s: "trophy", x: 30, y: 430, w: 52, r: -10, drift: 70, spin: 10 },
-          { s: "star", x: 1262, y: 520, w: 70, r: 10, drift: 90, spin: 14, lg: true },
+          { s: "trophy", side: "left", x: 20, y: 430, w: 50, r: -10, drift: 70, spin: 10, lg: true },
+          { s: "star", side: "right", x: 1262, y: 330, w: 56, r: 10, drift: 90, spin: 14, lg: true },
         ]}
       >
-        {/* Right column: the title on the TV's top line, the episode's guest on its bottom line. */}
-        <At x={760} y={110} w={500} h={460} className="ak-tv-col">
+        {/* Right column: the title on the player's top line, the episode's guest on its bottom line. */}
+        <At x={868} y={92} w={404} h={478} className="ak-live-col">
           <div className="ak-stack">
             <h2 className="ak-display ak-display--sm" data-reveal="lines" data-at="0">
               <Line>TV Akedah Podcast:</Line> <Line>assista ao vivo</Line>
@@ -217,95 +216,20 @@ export default function Podcast() {
             </aside>
           )}
         </At>
-        {/* The TV: 690 wide (736 tall), so its legs run from y≈671 to y≈748. */}
-        <At x={-80} y={12} w={690} className="ak-tv-wrap ak-at--bleed-left" data-reveal="tv" data-at="0.15">
-          <Television now={now} playing={playing} onPlay={watch} onStop={() => setPlaying(false)} />
+        {/* The player: the front print of a pile of studio photos */}
+        <At x={70} y={92} w={740} className="ak-live-player" data-reveal="fan" data-at="0.15">
+          <PhotoPlayer now={now} playing={playing} onPlay={watch} onStop={() => setPlaying(false)} />
         </At>
-        {/* "Patrocinadores:" centred between the TV's legs */}
-        <At x={-80} y={709} w={690} className="ak-tv-legs-label ak-at--bleed-left" data-reveal="rise" data-at="0.5">
-          <p className="ak-tv-sponsors-title">Patrocinadores:</p>
+        {/* the sponsors and the subscriber counter share the bottom row */}
+        <At x={70} y={594} w={740} h={64} className="ak-wide ak-live-row ak-live-sponsors" data-reveal="rise" data-at="0.55">
+          <p>Patrocinadores:</p>
+          <SponsorMarquee label="Patrocinadores da transmissão" compact />
         </At>
-        {/* the logo strip and the subscriber counter share one row */}
-        <At x={-29} y={752} w={660} h={84} className="ak-wide ak-tv-row ak-at--bleed-left" data-reveal="rise" data-at="0.55">
-          <div className="ak-tv-sponsors">
-            <SponsorMarquee label="Patrocinadores da transmissão" compact />
-          </div>
-        </At>
-        <At x={760} y={752} w={500} h={84} className="ak-wide ak-tv-counter ak-tv-row" data-reveal="rise" data-at="0.6" role="group" aria-label="Números do canal no YouTube">
+        <At x={868} y={594} w={404} h={64} className="ak-wide ak-live-row ak-live-counter" data-reveal="rise" data-at="0.6" role="group" aria-label="Números do canal no YouTube">
           <YoutubeCounter />
         </At>
       </Section>
 
-      {/* As quatro portas de entrada */}
-      <Section
-        id="comece"
-        h={960}
-        tone="paper"
-        deco={[
-          { s: "bean", c: "cream", x: 600, y: 20, w: 760, drift: 40, spin: 6 },
-          { s: "pebble", c: "brown", x: -140, y: -160, w: 320, b: true, r: 18, drift: 70, spin: 24 },
-          { s: "dots", c: "flame", side: "left", x: 20, y: 120, w: 80, drift: 60, lg: true },
-          { s: "trophy", side: "left", x: 20, y: 380, w: 56, r: -10, drift: 80, spin: 10, lg: true },
-          { s: "star", side: "right", x: 1262, y: 400, w: 66, r: 10, drift: 80, spin: 14, lg: true },
-        ]}
-      >
-        <At x={85} y={120} w={500} className="ak-stack">
-          <span data-reveal="rise" data-at="0">
-            <Tag>Comece por aqui</Tag>
-          </span>
-          <h2 className="ak-display" data-reveal="lines" data-at="0.05">
-            <Line>Por onde</Line> <Line>começar?</Line>
-          </h2>
-          <p className="ak-copy" data-reveal="rise" data-at="0.3">
-            Assista, conheça a história, conte a sua ou divulgue sua marca. Escolha o seu caminho.
-          </p>
-        </At>
-
-        <At x={640} y={80} w={620} as="article" className="ak-card ak-poster" data-reveal="rise" data-at="0.2" aria-labelledby="ak-next-name">
-          <div className="ak-poster-photo">
-            <img src={next.photo} alt={`Foto de ${next.guest}`} width={640} height={800} loading="lazy" decoding="async" />
-          </div>
-          <div className="ak-poster-body">
-            <Tag dot className="ak-poster-tag">
-              {live ? "Ao vivo agora" : "Próxima entrevista"}
-            </Tag>
-            <h3 id="ak-next-name">{next.guest}</h3>
-            <p className="ak-poster-topic">{next.topic}</p>
-            <p className="ak-poster-when">
-              <span>
-                <CalendarDays aria-hidden="true" /> {dayLabel(next)}
-              </span>
-              <span>
-                <Clock aria-hidden="true" /> {timeLabel(next)}, de Brasília
-              </span>
-            </p>
-            <div className="ak-actions">
-              <Button href="#ao-vivo" size="sm" onClick={live ? watch : undefined}>
-                <Play fill="currentColor" aria-hidden="true" /> {live ? "Assistir agora" : "Assistir aqui no site"}
-              </Button>
-              <Button href="#agenda" size="sm" tone="ghost">
-                Ver agenda
-              </Button>
-            </div>
-          </div>
-        </At>
-        <Decor name="key" x={480} y={440} w={62} rot={-30} delay={0.9} />
-
-        <At x={85} y={552} w={1175} className="ak-wide ak-doors-row" data-reveal="seq" data-at="0.35">
-          {DOORS.map((door) => (
-            <article className={`ak-card ak-door2${door.accent ? " ak-door2--accent" : ""}`} key={door.title} data-seq="">
-              <span className="ak-door2-art" aria-hidden="true">
-                <Art name={door.art} />
-              </span>
-              <h3>{door.title}</h3>
-              <p>{door.text}</p>
-              <Button href={door.href} tone="brown" size="sm">
-                {door.cta} <ArrowRight aria-hidden="true" />
-              </Button>
-            </article>
-          ))}
-        </At>
-      </Section>
       {/* Agenda */}
       <Section
         id="agenda"
@@ -320,8 +244,12 @@ export default function Podcast() {
           <Heading title="Agenda de entrevistas" lead="As próximas conversas ao vivo, transmitidas aqui no site." center />
           <Agenda now={now} />
         </Wrap>
-        {/* above the guest cards (they start ~195u down the board), never behind them */}
-        <Decor name="calendar-play" x={1068} y={-78} w={262} rot={8} depth={0.15} delay={0.3} />
+        {/* above the guest cards (they start ~195u down the board), never behind
+            them; its right edge lines up with the menu's */}
+        <Decor name="calendar-play" x={1002} y={-75} w={262} rot={8} depth={0.15} delay={0.3} />
+        {/* the star beside the title, the key in the margin beside the cards */}
+        <Decor name="star" x={222} y={38} w={80} rot={-30} depth={0.2} delay={0.5} />
+        <Decor name="key" x={1206} y={270} w={82} rot={30} depth={0.25} delay={0.65} />
       </Section>
 
       {/* The two special segments on one board: the sheet is cut in two halves
@@ -380,9 +308,9 @@ export default function Podcast() {
       <Section
         id="bastidores"
         h={820}
-        tone="paper"
+        tone="cream"
         deco={[
-          { s: "bean", c: "cream", x: 600, y: 300, w: 780, drift: 40, spin: 6 },
+          { s: "bean", c: "sand", x: 600, y: 300, w: 780, drift: 40, spin: 6 },
           { s: "blob", c: "brown", x: 1230, y: -50, w: 200, r: 10, drift: 70, spin: 26 },
           { s: "dots", c: "flame", x: 520, y: 90, w: 100, drift: 60, lg: true },
         ]}
@@ -476,6 +404,77 @@ export default function Podcast() {
             </Button>
           </div>
         </Wrap>
+      </Section>
+
+      {/* As quatro portas de entrada, logo antes do contato (pedido de 2026-12-18) */}
+      <Section
+        id="comece"
+        h={976}
+        tone="paper"
+        deco={[
+          { s: "bean", c: "cream", x: 600, y: 20, w: 760, drift: 40, spin: 6 },
+          { s: "pebble", c: "brown", x: -140, y: -160, w: 320, b: true, r: 18, drift: 70, spin: 24 },
+          { s: "dots", c: "flame", side: "left", x: 20, y: 120, w: 80, drift: 60, lg: true },
+          { s: "trophy", side: "left", x: 20, y: 380, w: 56, r: -10, drift: 80, spin: 10, lg: true },
+          { s: "star", side: "right", x: 1262, y: 400, w: 66, r: 10, drift: 80, spin: 14, lg: true },
+        ]}
+      >
+        <At x={85} y={136} w={500} className="ak-stack">
+          <span data-reveal="rise" data-at="0">
+            <Tag>Comece por aqui</Tag>
+          </span>
+          <h2 className="ak-display" data-reveal="lines" data-at="0.05">
+            <Line>Por onde</Line> <Line>começar?</Line>
+          </h2>
+          <p className="ak-copy" data-reveal="rise" data-at="0.3">
+            Assista, conheça a história, conte a sua ou divulgue sua marca. Escolha o seu caminho.
+          </p>
+        </At>
+
+        <At x={640} y={98} w={620} as="article" className="ak-card ak-poster" data-reveal="rise" data-at="0.2" aria-labelledby="ak-next-name">
+          <div className="ak-poster-photo">
+            <img src={next.photo} alt={`Foto de ${next.guest}`} width={640} height={800} loading="lazy" decoding="async" />
+          </div>
+          <div className="ak-poster-body">
+            <Tag dot className="ak-poster-tag">
+              {live ? "Ao vivo agora" : "Próxima entrevista"}
+            </Tag>
+            <h3 id="ak-next-name">{next.guest}</h3>
+            <p className="ak-poster-topic">{next.topic}</p>
+            <p className="ak-poster-when">
+              <span>
+                <CalendarDays aria-hidden="true" /> {dayLabel(next)}
+              </span>
+              <span>
+                <Clock aria-hidden="true" /> {timeLabel(next)}, de Brasília
+              </span>
+            </p>
+            <div className="ak-actions">
+              <Button href="#ao-vivo" size="sm" onClick={live ? watch : undefined}>
+                <Play fill="currentColor" aria-hidden="true" /> {live ? "Assistir agora" : "Assistir aqui no site"}
+              </Button>
+              <Button href="#agenda" size="sm" tone="ghost">
+                Ver agenda
+              </Button>
+            </div>
+          </div>
+        </At>
+        <Decor name="key" x={480} y={456} w={62} rot={-30} delay={0.9} />
+
+        <At x={85} y={568} w={1175} className="ak-wide ak-doors-row" data-reveal="seq" data-at="0.35">
+          {DOORS.map((door) => (
+            <article className={`ak-card ak-door2${door.accent ? " ak-door2--accent" : ""}`} key={door.title} data-seq="">
+              <span className="ak-door2-art" aria-hidden="true">
+                <Art name={door.art} />
+              </span>
+              <h3>{door.title}</h3>
+              <p>{door.text}</p>
+              <Button href={door.href} tone="brown" size="sm">
+                {door.cta} <ArrowRight aria-hidden="true" />
+              </Button>
+            </article>
+          ))}
+        </At>
       </Section>
 
       <ContactSection />

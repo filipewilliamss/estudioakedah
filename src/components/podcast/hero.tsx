@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { ArrowRight, CalendarDays, Pause, Play } from "lucide-react";
+import { ArrowRight, CalendarDays, ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { Art, Button, Line, Wrap } from "./kit";
 import { LiveBadge } from "./live";
 import { when, type Interview } from "./schedule";
@@ -12,13 +12,19 @@ import { GUEST_FORM } from "./util";
  * "Ao vivo aqui no site" badge stays on top of all of them.
  *
  * The first board enters with the page's own entrance (motion.ts); after
- * that, boards slide out to the left and in from the right (podcast.css,
- * .ak-slides[data-moved]). The turn pauses under the pointer or keyboard
- * focus, with the pause button, and with reduced motion.
+ * that, boards slide out to the left and in from the right, or the other way
+ * round when going back (podcast.css, .ak-slides[data-moved]). The turn goes
+ * on under the pointer (client request, 2026-12-18); it stops with the pause
+ * button, while someone tabs through a board, and with reduced motion.
+ *
+ * The side arrows show up when the mouse moves over the hero and fade once it
+ * rests.
  */
 
 const SLIDE_MS = 4000;
 const LEAVE_MS = 520;
+/** How long the arrows stay after the mouse stops. */
+const ARROWS_MS = 1600;
 
 type Slide = {
   key: string;
@@ -33,6 +39,15 @@ type Slide = {
 
 function reducedMotion() {
   return typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+/** Reached with the keyboard: a click also focuses, but must not stop the turn. */
+function byKeyboard(el: Element) {
+  try {
+    return el.matches(":focus-visible");
+  } catch {
+    return true;
+  }
 }
 
 /** The next guest on the screen of the vintage TV. */
@@ -181,39 +196,83 @@ export function HeroSlider({
   const [moved, setMoved] = useState(false);
   const [paused, setPaused] = useState(false);
   const [held, setHeld] = useState(false);
+  const [back, setBack] = useState(false);
+  const [arrows, setArrows] = useState(false);
   const timer = useRef<number>();
+  const rootRef = useRef<HTMLDivElement>(null);
 
-  const go = (target: number) => {
+  const go = (target: number, backwards = target < index) => {
     if (target === index) return;
     window.clearTimeout(timer.current);
     setMoved(true);
+    setBack(backwards);
     setLeaving(index);
     setIndex(target);
     timer.current = window.setTimeout(() => setLeaving(null), LEAVE_MS);
   };
 
+  const step = (by: 1 | -1) => go((index + by + slides.length) % slides.length, by < 0);
+
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
+  // The whole opening section listens, side margins included: that is where
+  // the arrows are.
+  useEffect(() => {
+    const area = rootRef.current?.closest("section");
+    if (!area) return;
+    let rest = 0;
+    const hide = () => {
+      window.clearTimeout(rest);
+      setArrows(false);
+    };
+    const show = (event: PointerEvent) => {
+      if (event.pointerType !== "mouse") return;
+      window.clearTimeout(rest);
+      rest = window.setTimeout(hide, ARROWS_MS);
+      setArrows(true);
+    };
+    area.addEventListener("pointermove", show);
+    area.addEventListener("pointerdown", show);
+    area.addEventListener("pointerleave", hide);
+    return () => {
+      window.clearTimeout(rest);
+      area.removeEventListener("pointermove", show);
+      area.removeEventListener("pointerdown", show);
+      area.removeEventListener("pointerleave", hide);
+    };
+  }, []);
+
   const running = !paused && !held && !reducedMotion();
+  const nextBoard = useRef(() => {});
+  nextBoard.current = () => step(1);
   useEffect(() => {
     if (!running) return;
-    const id = window.setTimeout(() => go((index + 1) % slides.length), SLIDE_MS);
+    // Only a change of board restarts the count: the arrows showing and
+    // fading, or the clock ticking, must not push the next turn away.
+    const id = window.setTimeout(() => nextBoard.current(), SLIDE_MS);
     return () => window.clearTimeout(id);
-  });
+  }, [running, index]);
 
   return (
     <Wrap className="ak-hero ak-hero--slider">
+      <div className="ak-slider-arrows" ref={rootRef} data-shown={arrows || undefined}>
+        <button type="button" onClick={() => step(-1)} aria-label="Destaque anterior">
+          <ChevronLeft aria-hidden="true" />
+        </button>
+        <button type="button" onClick={() => step(1)} aria-label="Próximo destaque">
+          <ChevronRight aria-hidden="true" />
+        </button>
+      </div>
       <div className="ak-hero-badge" data-reveal="rise" data-at="0">
         <LiveBadge now={now} />
       </div>
       <div
         className="ak-slides"
         data-moved={moved || undefined}
+        data-back={back || undefined}
         aria-roledescription="carrossel"
         aria-label="Destaques do Akedah Podcast"
-        onPointerEnter={() => setHeld(true)}
-        onPointerLeave={() => setHeld(false)}
-        onFocus={() => setHeld(true)}
+        onFocus={(e) => setHeld(byKeyboard(e.target))}
         onBlur={(e) => !e.currentTarget.contains(e.relatedTarget as Node) && setHeld(false)}
       >
         {slides.map((slide, i) => {

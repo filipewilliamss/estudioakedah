@@ -885,10 +885,6 @@ h1.ak-display {
 /* ------------------------------------------------------------------ */
 /* Television                                                          */
 /* ------------------------------------------------------------------ */
-
-.ak-tv {
-  position: relative;
-}
 .ak-tv-body {
   position: relative;
   z-index: 1;
@@ -906,77 +902,6 @@ h1.ak-display {
   background: #2a1209;
   transform-origin: 50% 50%;
 }
-.ak-tv-poster {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-  padding: 0;
-  border: 0;
-  background: none;
-  cursor: pointer;
-}
-.ak-tv-poster img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 400ms var(--ease-out);
-}
-.ak-tv-poster:hover img {
-  transform: scale(1.03);
-}
-.ak-tv-play {
-  position: absolute;
-  left: 50%;
-  top: 46%;
-  display: grid;
-  place-items: center;
-  width: 16%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: var(--orange);
-  color: var(--brown);
-  border: 3px solid var(--brown);
-  box-shadow: 0 6px 0 var(--brown);
-  transform: translate(-50%, -50%);
-  transition:
-    transform 200ms var(--ease-out),
-    box-shadow 200ms var(--ease-out);
-}
-.ak-tv-play svg {
-  width: 42%;
-  height: 42%;
-  margin-left: 8%;
-}
-.ak-tv-poster:hover .ak-tv-play {
-  transform: translate(-50%, calc(-50% - 3px)) scale(1.06);
-  box-shadow: 0 9px 0 var(--brown);
-}
-.ak-tv-poster:active .ak-tv-play {
-  transform: translate(-50%, calc(-50% + 3px)) scale(0.98);
-  box-shadow: 0 2px 0 var(--brown);
-}
-.ak-tv-bar {
-  position: absolute;
-  left: 3.5%;
-  right: 3.5%;
-  bottom: 5%;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-height: 40px;
-  padding: 6px 8px 6px 16px;
-  border-radius: 999px;
-  background: rgba(36, 16, 6, 0.82);
-  color: var(--cream);
-  font-size: var(--fs-small);
-  font-weight: 700;
-  pointer-events: none;
-}
-.ak-tv-bar > * {
-  pointer-events: auto;
-}
 .ak-live {
   display: inline-flex;
   align-items: center;
@@ -989,67 +914,6 @@ h1.ak-display {
   border-radius: 50%;
   background: #ff5a1f;
   box-shadow: 0 0 0 3px rgba(255, 90, 31, 0.25);
-}
-.ak-tv-bar .ak-tv-title {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  color: var(--cream-soft);
-  font-weight: 500;
-}
-.ak-tv-bar a {
-  margin-left: auto;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 32px;
-  padding: 0 12px;
-  border-radius: 999px;
-  background: var(--cream);
-  color: var(--brown);
-  white-space: nowrap;
-  transition:
-    background-color 150ms var(--ease-out),
-    transform 150ms var(--ease-out);
-}
-.ak-tv-bar a:hover {
-  background: var(--orange);
-  transform: translateY(-1px);
-}
-.ak-tv-bar a svg {
-  width: 15px;
-  height: 15px;
-}
-.ak-tv-screen iframe {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  border: 0;
-}
-.ak-tv-close {
-  position: absolute;
-  top: 4%;
-  right: 3%;
-  z-index: 3;
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border: 0;
-  border-radius: 50%;
-  background: var(--cream);
-  color: var(--brown);
-  cursor: pointer;
-  box-shadow: 0 3px 0 var(--orange-deep);
-  transition: transform 150ms var(--ease-out);
-}
-.ak-tv-close:hover {
-  transform: translateY(-2px) rotate(90deg);
-}
-.ak-tv-close svg {
-  width: 20px;
-  height: 20px;
 }
 
 /* Guest card */
@@ -1877,9 +1741,6 @@ a.ak-tile:hover,
   .ak-guest-body {
     grid-template-columns: 30% 1fr;
   }
-  .ak-tv-bar .ak-tv-title {
-    display: none;
-  }
   .ak-detail {
     grid-template-columns: 1fr;
   }
@@ -1977,13 +1838,10 @@ a.ak-tile:hover,
    is as wide as all its logos). */
 .ak-hero,
 .ak-doors,
-.ak-tv-grid,
 .ak-agenda,
 .ak-contact,
 .ak-offer,
 .ak-signup,
-.ak-tv-main,
-.ak-tv-side,
 .ak-hero-copy,
 .ak-contact-intro {
   min-width: 0;
@@ -2323,251 +2181,6 @@ a.ak-tile:hover,
   }
 }
 
-/* TV Akedah Podcast ------------------------------------------------ */
-.ak-tv-grid {
-  display: grid;
-  gap: 18px;
-  align-items: start;
-}
-.ak-player {
-  padding: 10px;
-  border-radius: 26px;
-  background: #140804;
-  box-shadow:
-    inset 0 0 0 1.5px rgba(251, 230, 195, 0.1),
-    0 40px 70px -40px #000;
-}
-.ak-player-screen {
-  position: relative;
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-  border-radius: 18px;
-  background: #000;
-  transform-origin: 50% 50%;
-}
-.ak-player-screen iframe {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  border: 0;
-}
-.ak-player-poster {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--cream);
-  cursor: pointer;
-}
-.ak-player-poster img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  /* A closer crop on the guest keeps the studio's old blue screen out. */
-  transform: scale(1.42);
-  transform-origin: 14% 52%;
-  transition: transform 600ms var(--ease-out);
-}
-.ak-player-poster::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(20, 8, 4, 0.35) 0%, rgba(20, 8, 4, 0) 30%, rgba(20, 8, 4, 0) 60%, rgba(20, 8, 4, 0.55) 100%);
-}
-.ak-player-poster:hover img {
-  transform: scale(1.46);
-}
-.ak-player-play {
-  position: absolute;
-  z-index: 1;
-  /* Beside the guest, not over the face. */
-  left: 20%;
-  top: 56%;
-  display: grid;
-  place-items: center;
-  width: clamp(64px, 9vw, 96px);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: var(--orange);
-  color: var(--brown);
-  box-shadow: 0 6px 0 var(--orange-deep), 0 20px 40px -10px rgba(0, 0, 0, 0.6);
-  transform: translate(-50%, -50%);
-  transition:
-    transform 200ms var(--ease-out),
-    box-shadow 200ms var(--ease-out);
-}
-.ak-player-play svg {
-  width: 40%;
-  height: 40%;
-  margin-left: 8%;
-}
-.ak-player-poster:hover .ak-player-play {
-  transform: translate(-50%, calc(-50% - 3px)) scale(1.05);
-  box-shadow: 0 9px 0 var(--orange-deep), 0 24px 44px -10px rgba(0, 0, 0, 0.6);
-}
-.ak-player-poster:active .ak-player-play {
-  transform: translate(-50%, calc(-50% + 3px)) scale(0.98);
-  box-shadow: 0 2px 0 var(--orange-deep);
-}
-.ak-player-state {
-  position: absolute;
-  z-index: 1;
-  left: 16px;
-  top: 14px;
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  padding: 7px 14px;
-  border-radius: 999px;
-  background: rgba(20, 8, 4, 0.75);
-  font-weight: 700;
-  font-size: var(--fs-small);
-}
-.ak-player-close {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  z-index: 3;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border: 0;
-  border-radius: 50%;
-  background: var(--cream);
-  color: var(--brown);
-  cursor: pointer;
-  transition: transform 150ms var(--ease-out);
-}
-.ak-player-close:hover {
-  transform: rotate(90deg);
-}
-.ak-player-close svg {
-  width: 20px;
-  height: 20px;
-}
-.ak-player-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 14px;
-  padding: 12px 8px 4px;
-  font-size: var(--fs-small);
-}
-.ak-player-channel {
-  font-family: var(--font-display);
-  font-weight: 800;
-  letter-spacing: -0.01em;
-}
-.ak-player-next {
-  color: var(--cream-soft);
-}
-.ak-player-bar a {
-  margin-left: auto;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 44px;
-  padding: 0 14px;
-  border-radius: 999px;
-  border: 1.5px solid rgba(251, 230, 195, 0.25);
-  font-weight: 700;
-  transition:
-    background-color 150ms var(--ease-out),
-    color 150ms var(--ease-out),
-    transform 150ms var(--ease-out);
-}
-.ak-player-bar a:hover {
-  background: var(--cream);
-  color: var(--brown);
-  transform: translateY(-1px);
-}
-.ak-player-bar a svg {
-  width: 15px;
-  height: 15px;
-}
-.ak-tv-sponsors {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin-top: 14px;
-  padding: 10px 10px 10px 18px;
-  border-radius: 20px;
-  background: rgba(251, 230, 195, 0.06);
-  border: 1px solid rgba(251, 230, 195, 0.12);
-}
-.ak-tv-sponsors-title {
-  flex: none;
-  font-weight: 700;
-  font-size: var(--fs-small);
-  color: var(--cream-soft);
-}
-.ak-tv-side {
-  display: grid;
-  gap: 14px;
-}
-.ak-tv-card {
-  padding: 18px 20px;
-  border-radius: 20px;
-  background: var(--studio-2);
-  border: 1px solid rgba(251, 230, 195, 0.1);
-}
-.ak-tv-card-title {
-  font-weight: 700;
-  font-size: var(--fs-small);
-  color: var(--orange);
-}
-.ak-tv-card-when {
-  margin-top: 4px;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(20px, 1.9vw, 26px);
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-}
-.ak-tv-card-guest {
-  margin-top: 4px;
-  color: var(--cream-soft);
-}
-.ak-tv-guest {
-  display: grid;
-  grid-template-columns: 60px minmax(0, 1fr);
-  gap: 14px;
-  align-items: center;
-  margin: 12px 0 8px;
-}
-.ak-tv-guest img {
-  width: 60px;
-  height: 60px;
-  border-radius: 50%;
-  object-fit: cover;
-  object-position: 50% 20%;
-}
-.ak-tv-guest h3 {
-  font-weight: 700;
-  font-size: 19px;
-}
-.ak-tv-guest p {
-  margin-top: 2px;
-  font-size: calc(var(--fs-small) * 0.93);
-  line-height: 1.4;
-  color: var(--cream-soft);
-}
-.ak-tv-episode .ak-text-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  min-height: 32px;
-}
-.ak-tv-episode .ak-text-link svg {
-  width: 15px;
-  height: 15px;
-}
 .ak-tone-studio .ak-stats {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2605,12 +2218,6 @@ a.ak-tile:hover,
   grid-column: 1 / -1;
   margin: 0;
   width: 100%;
-}
-@media (min-width: 1000px) {
-  .ak-tv-grid {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 340px);
-    gap: 22px;
-  }
 }
 
 /* The moving strip of sponsor logos -------------------------------- */
@@ -3025,9 +2632,6 @@ a.ak-tile:hover,
   .ak-hero-visual {
     width: calc(440 * var(--u));
   }
-  .ak-tv-grid {
-    grid-template-columns: minmax(0, 1fr) calc(350 * var(--u));
-  }
   .ak-contact {
     grid-template-columns: minmax(0, 1fr) calc(560 * var(--u));
   }
@@ -3133,77 +2737,52 @@ a.ak-tile:hover,
   }
 }
 
-/* TV section: the title on the TV's top line, the next live on its
-   bottom line. */
+/* Live section: the title on the player's top line, the episode's guest on
+   its bottom line. */
 .ak-display--sm {
   font-size: clamp(34px, 8.6vw, 52px);
 }
-.ak-tv-col {
+.ak-live-col {
   display: flex;
   flex-direction: column;
   gap: 24px;
 }
-.ak-tv-col.has-h {
+.ak-live-col.has-h {
   justify-content: space-between;
 }
-.ak-tv-col .ak-guest {
+.ak-live-col .ak-guest {
   padding: max(18px, calc(22 * var(--u)));
 }
-.ak-tv-col .ak-guest-body {
+.ak-live-col .ak-guest-body {
   grid-template-columns: 24% 1fr;
   margin: max(10px, calc(14 * var(--u))) 0;
 }
-.ak-tv-col .ak-guest h3 {
+.ak-live-col .ak-guest h3 {
   font-size: max(22px, calc(27 * var(--u)));
 }
 /* Beside the sponsor strip the counter keeps one line: subscribers and the
    subscribe button (the episode's likes are left to the YouTube page). */
-.ak-tv-counter .ak-stats {
+.ak-live-counter .ak-stats {
   flex-wrap: nowrap;
 }
-.ak-tv-counter .ak-stat + .ak-stat {
+.ak-live-counter .ak-stat + .ak-stat {
   display: none;
 }
-.ak-tv-counter .ak-stat-icon {
+.ak-live-counter .ak-stat-icon {
   background: #ff0000;
   color: #fff;
   border-color: #ff0000;
 }
-.ak-tv-col .ak-avatar img {
+.ak-live-col .ak-avatar img {
   object-position: 50% 0%;
 }
 @media (min-width: 1100px) {
   .ak-display--sm {
     font-size: max(32px, calc(46 * var(--u)));
   }
-  .ak-tv-col .ak-stack > .ak-display + * {
+  .ak-live-col .ak-stack > .ak-display + * {
     margin-top: calc(16 * var(--u));
   }
-}
-/* The TV's poster: a closer crop on the guest keeps the studio's old blue
-   screen out, and the play button sits beside the face. */
-.ak-tv-poster img {
-  transform: scale(1.42);
-  transform-origin: 14% 52%;
-}
-.ak-tv-poster:hover img {
-  transform: scale(1.46);
-}
-.ak-tv-play {
-  left: 24%;
-  top: 50%;
-}
-/* The sponsor strip under the TV, as a sticker like the counter. */
-.ak-tv-sponsors {
-  background: #fffaf1;
-  border: 2.5px solid var(--brown);
-  border-radius: 22px;
-  box-shadow: 0 5px 0 var(--flame);
-  color: var(--brown);
-  padding: 8px 8px 8px 18px;
-}
-.ak-tv-sponsors-title {
-  color: var(--brown);
 }
 
 /* Agenda: two cards at a time, the pair slides out and the next one in. */
@@ -3328,8 +2907,8 @@ a.ak-tile:hover,
   display: block;
 }
 
-/* Phones and tablets: in the TV section the TV comes right after the title,
-   with the sponsor strip under it; the next live and the counter follow. */
+/* Phones and tablets: in the live section the player comes right after the
+   title, with the sponsor strip under it; the guest and the counter follow. */
 @media (max-width: 1099px) {
   #ao-vivo {
     display: flex;
@@ -3339,53 +2918,41 @@ a.ak-tile:hover,
   #ao-vivo > .ak-artboard > .ak-at {
     margin: 0 auto;
   }
-  #ao-vivo .ak-tv-col {
+  #ao-vivo .ak-live-col {
     display: contents;
   }
-  #ao-vivo .ak-tv-col > .ak-stack {
+  #ao-vivo .ak-live-col > .ak-stack {
     order: 1;
   }
-  #ao-vivo .ak-tv-wrap {
+  #ao-vivo .ak-live-player {
     order: 2;
   }
-  #ao-vivo .ak-at:has(.ak-tv-sponsors) {
+  #ao-vivo .ak-live-sponsors {
     order: 3;
   }
-  #ao-vivo .ak-tv-col > .ak-guest {
+  #ao-vivo .ak-live-col > .ak-guest {
     order: 4;
   }
-  #ao-vivo .ak-tv-counter {
+  #ao-vivo .ak-live-counter {
     order: 5;
   }
-  #ao-vivo .ak-tv-col > * {
+  #ao-vivo .ak-live-col > * {
     width: 100%;
     max-width: 660px;
     margin-inline: auto;
   }
 }
-@media (max-width: 699px) {
-  .ak-tv-bar {
-    gap: 8px;
-    min-height: 34px;
-    padding: 4px 4px 4px 12px;
-    font-size: 12px;
-  }
-  .ak-tv-bar a {
-    min-height: 28px;
-    padding: 0 10px;
-  }
-}
-.ak-tv-counter .ak-stats {
+.ak-live-counter .ak-stats {
   display: flex;
   flex-wrap: nowrap;
   border-radius: 999px;
   padding: 10px 10px 10px 16px;
 }
-.ak-tv-counter .ak-stats .ak-stat {
+.ak-live-counter .ak-stats .ak-stat {
   flex-direction: row;
   align-items: center;
 }
-.ak-tv-counter .ak-stats .ak-btn {
+.ak-live-counter .ak-stats .ak-btn {
   grid-column: auto;
   margin-left: auto;
 }
@@ -3685,24 +3252,6 @@ a.ak-tile:hover,
   -webkit-mask: url("/akedah/art/tv-retro-screen.png") center / 100% 100% no-repeat;
   mask: url("/akedah/art/tv-retro-screen.png") center / 100% 100% no-repeat;
 }
-.ak-tv-poster img {
-  transform: none;
-  /* a 4:3 screen shows the left three quarters of the frame: the guest,
-     not the studio's old blue screen */
-  object-position: 0% 45%;
-  transform-origin: 30% 50%;
-}
-.ak-tv-poster:hover img {
-  transform: scale(1.04);
-}
-.ak-tv-play {
-  left: 22%;
-  top: 52%;
-}
-.ak-tv-close {
-  top: 10%;
-  right: 8%;
-}
 
 /* ------------------------------------------------------------------ */
 /* Hero carousel (hero.tsx): four boards stacked in one place          */
@@ -3761,7 +3310,11 @@ a.ak-tile:hover,
   object-position: 50% 12%;
 }
 
-/* After the first change, boards slide: out to the left, in from the right. */
+/* After the first change, boards slide: out to the left, in from the right
+   (the other way round when going back). */
+.ak-slides[data-back] {
+  --way: -1;
+}
 .ak-slides[data-moved] .ak-slide.is-active .ak-hero-copy > * {
   animation: ak-slide-in 650ms var(--ease-out) both;
 }
@@ -3786,25 +3339,25 @@ a.ak-tile:hover,
 @keyframes ak-slide-in {
   from {
     opacity: 0;
-    transform: translateX(56px);
+    transform: translateX(calc(56px * var(--way, 1)));
   }
 }
 @keyframes ak-slide-out {
   to {
     opacity: 0;
-    transform: translateX(-56px);
+    transform: translateX(calc(-56px * var(--way, 1)));
   }
 }
 @keyframes ak-slide-art-in {
   from {
     opacity: 0;
-    transform: translateX(120px) scale(0.94);
+    transform: translateX(calc(120px * var(--way, 1))) scale(0.94);
   }
 }
 @keyframes ak-slide-art-out {
   to {
     opacity: 0;
-    transform: translateX(-80px) scale(0.96);
+    transform: translateX(calc(-80px * var(--way, 1))) scale(0.96);
   }
 }
 
@@ -3949,27 +3502,6 @@ a.ak-tile:hover,
   }
 }
 
-/* Sponsor strip under the TV (brown section): a label over bare logos, no
-   frame. */
-.ak-tv-sponsors {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 8px;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: none;
-  box-shadow: none;
-  color: var(--cream);
-}
-.ak-tv-sponsors-title {
-  color: var(--cream);
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: calc(var(--fs-body) * 1.05);
-  letter-spacing: -0.01em;
-}
 .ak-marquee--compact {
   --mq-gap: 48px;
 }
@@ -3993,21 +3525,6 @@ a.ak-tile:hover,
   height: 39.314%;
   -webkit-mask: url("/akedah/art/tv-classica-screen.png") center / 100% 100% no-repeat;
   mask: url("/akedah/art/tv-classica-screen.png") center / 100% 100% no-repeat;
-}
-/* A wide screen shows the whole frame: a closer crop on the left keeps the
-   guest and leaves the studio's old blue screen out. */
-.ak-tv-poster img {
-  object-position: 50% 45%;
-  transform: scale(1.46);
-  transform-origin: 0% 40%;
-}
-.ak-tv-poster:hover img {
-  transform: scale(1.5);
-}
-/* the play button sits in the middle of the screen */
-.ak-tv-play {
-  left: 50%;
-  top: 50%;
 }
 @media (min-width: 1100px) {
   .ak-hero-art.ak-hero-art--tv {
@@ -4195,49 +3712,6 @@ a.ak-tile:hover,
     flex: none;
     width: 100%;
     --mq-gap: calc(28 * var(--u));
-  }
-}
-
-/* Ao vivo: "Patrocinadores:" sits between the TV's legs; the logo strip and
-   the subscriber counter share one row, centred on the same line. */
-.ak-tv-legs-label .ak-tv-sponsors-title {
-  margin: 0;
-  text-align: center;
-}
-@media (min-width: 1100px) {
-  #ao-vivo .ak-tv-row {
-    display: flex;
-    align-items: center;
-  }
-  #ao-vivo .ak-tv-row > * {
-    flex: 1;
-    min-width: 0;
-    margin: 0;
-  }
-  #ao-vivo .ak-tv-legs-label {
-    pointer-events: none;
-  }
-}
-@media (max-width: 1099px) {
-  #ao-vivo .ak-tv-legs-label {
-    order: 3;
-  }
-  #ao-vivo .ak-tv-legs-label .ak-tv-sponsors-title {
-    text-align: left;
-  }
-  #ao-vivo .ak-at:has(.ak-tv-sponsors) {
-    margin-top: -20px;
-  }
-}
-
-/* Ao vivo: the TV block may sit left of the board's edge (into the side
-   margin a scaled board leaves), but never past the screen's own edge. */
-@media (min-width: 1100px) {
-  html.ak-boards .ak-at--bleed-left {
-    left: max(
-      calc(var(--x) * var(--u)),
-      calc(8px - 100cqw * (1 - var(--board-s, 1)) / (2 * var(--board-s, 1)))
-    );
   }
 }
 
@@ -4873,5 +4347,273 @@ a.ak-tile:hover,
     stroke-width: 3;
     stroke-linecap: round;
     stroke-dasharray: 7 9;
+  }
+}
+
+/* ================================================================== */
+/* 2026-12-18 (2nd round): the live player as a print, hero arrows      */
+/* ================================================================== */
+
+/* A pile of studio prints; the one in front is the player. */
+.ak-pile {
+  position: relative;
+}
+.ak-print {
+  --pad: max(8px, calc(12 * var(--u)));
+  padding: var(--pad) var(--pad) 0;
+  background: var(--paper);
+  color: var(--brown);
+  border: 2.5px solid var(--brown-deep);
+  border-radius: 20px;
+  box-shadow: 0 6px 0 var(--flame);
+}
+.ak-print-media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 11px;
+  background: #120804;
+}
+.ak-print-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* a closer crop from the left edge leaves the studio's old blue screen out
+     and sets the guest beside the play button, not under it */
+  transform: scale(1.5);
+  transform-origin: 0% 40%;
+  transition: transform 500ms var(--ease-out);
+}
+.ak-print--player {
+  position: relative;
+  z-index: 3;
+  rotate: -1.2deg;
+  transition: rotate 450ms var(--ease-out);
+}
+/* straight to play: a tilted video blurs */
+.ak-pile[data-playing] .ak-print--player {
+  rotate: 0deg;
+}
+.ak-print--back {
+  position: absolute;
+  z-index: 1;
+  width: 58%;
+  padding-bottom: 15%;
+}
+.ak-print--left {
+  left: -3.5%;
+  top: -5.5%;
+  rotate: -6deg;
+}
+.ak-print--right {
+  right: -4%;
+  top: -5%;
+  rotate: 5.5deg;
+}
+.ak-print-poster {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.ak-print-poster:hover img {
+  transform: scale(1.54);
+}
+.ak-print-play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: clamp(60px, 13%, 112px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--orange);
+  color: var(--brown);
+  border: 3px solid var(--brown);
+  box-shadow: 0 6px 0 var(--brown);
+  transform: translate(-50%, -50%);
+  transition:
+    transform 200ms var(--ease-out),
+    box-shadow 200ms var(--ease-out);
+}
+.ak-print-play svg {
+  width: 42%;
+  height: 42%;
+  margin-left: 8%;
+}
+.ak-print-poster:hover .ak-print-play {
+  transform: translate(-50%, calc(-50% - 3px)) scale(1.06);
+  box-shadow: 0 9px 0 var(--brown);
+}
+.ak-print-poster:active .ak-print-play {
+  transform: translate(-50%, calc(-50% + 3px)) scale(0.98);
+  box-shadow: 0 2px 0 var(--brown);
+}
+.ak-print-media iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.ak-print-close {
+  position: absolute;
+  top: -18px;
+  right: -14px;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 2.5px solid var(--brown);
+  border-radius: 50%;
+  background: var(--cream);
+  color: var(--brown);
+  cursor: pointer;
+  box-shadow: 0 3px 0 var(--orange-deep);
+  transition: transform 150ms var(--ease-out);
+}
+.ak-print-close:hover {
+  transform: translateY(-2px) rotate(90deg);
+}
+.ak-print-close svg {
+  width: 20px;
+  height: 20px;
+}
+/* the white foot of the print, where one writes by hand */
+.ak-print-cap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 24px;
+  padding: max(9px, calc(9 * var(--u))) 8px max(11px, calc(11 * var(--u)));
+  line-height: 1.15;
+}
+.ak-print-cap small,
+.ak-print-cap strong {
+  display: block;
+}
+.ak-print-cap small {
+  font-weight: 700;
+  font-size: calc(var(--fs-small) * 0.9);
+  color: var(--orange-deep);
+}
+.ak-print-cap strong {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: max(17px, calc(22 * var(--u)));
+  letter-spacing: -0.02em;
+}
+.ak-live-sponsors {
+  display: flex;
+  align-items: center;
+  gap: 6px 22px;
+}
+.ak-live-sponsors > p {
+  flex: none;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: calc(var(--fs-body) * 1.05);
+  letter-spacing: -0.01em;
+}
+@media (max-width: 699px) {
+  .ak-live-sponsors {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+@media (max-width: 1099px) {
+  /* room for the prints that stick out above the player */
+  #ao-vivo .ak-live-player {
+    padding-top: clamp(14px, 4.6vw, 44px);
+  }
+}
+@media (min-width: 1100px) {
+  #ao-vivo .ak-live-col .ak-display--sm {
+    font-size: calc(41 * var(--u));
+  }
+  #ao-vivo .ak-live-row {
+    display: flex;
+    align-items: center;
+  }
+  #ao-vivo .ak-live-counter > * {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+/* Hero: quiet arrows in the side margins, only while the mouse moves. */
+.ak-slider-arrows {
+  display: none;
+}
+@media (min-width: 900px) and (hover: hover) and (pointer: fine) {
+  .ak-slider-arrows {
+    --arrow: 38px;
+    display: block;
+  }
+  .ak-slider-arrows button {
+    position: absolute;
+    z-index: 4;
+    top: 50%;
+    display: grid;
+    place-items: center;
+    width: var(--arrow);
+    height: var(--arrow);
+    margin-top: calc(var(--arrow) / -2);
+    padding: 0;
+    border: 2px solid rgba(62, 28, 16, 0.55);
+    border-radius: 50%;
+    background: rgba(255, 244, 224, 0.72);
+    color: var(--brown);
+    cursor: pointer;
+    opacity: 0;
+    transition:
+      opacity 350ms var(--ease-out),
+      transform 350ms var(--ease-out),
+      background-color 150ms var(--ease-out),
+      border-color 150ms var(--ease-out);
+  }
+  .ak-slider-arrows button:first-child {
+    left: calc(6px - var(--gutter));
+    transform: translateX(8px);
+  }
+  .ak-slider-arrows button:last-child {
+    right: calc(6px - var(--gutter));
+    transform: translateX(-8px);
+  }
+  .ak-slider-arrows[data-shown] button,
+  .ak-slider-arrows button:focus-visible {
+    opacity: 1;
+    transform: none;
+  }
+  .ak-slider-arrows button:hover {
+    background: var(--orange);
+    border-color: var(--brown);
+  }
+  .ak-slider-arrows svg {
+    width: 22px;
+    height: 22px;
+  }
+}
+@media (min-width: 1100px) and (hover: hover) and (pointer: fine) {
+  /* 24 units from the screen's own edge, however much the board is scaled:
+     the content is 1180 of the 1342 units */
+  .ak-slider-arrows {
+    --arrow: clamp(36px, calc(34 * var(--u)), 46px);
+    --edge-gap: calc(24 * var(--u) - (1342 * var(--u) / var(--board-s, 1) - 1180 * var(--u)) / 2);
+  }
+  .ak-slider-arrows button:first-child {
+    left: var(--edge-gap);
+  }
+  .ak-slider-arrows button:last-child {
+    right: var(--edge-gap);
   }
 }

@@ -111,11 +111,11 @@ describe("Akedah Podcast home", () => {
     expect(Array.from(container.querySelectorAll("main > section")).map((s) => s.id)).toEqual([
       "inicio",
       "ao-vivo",
-      "comece",
       "agenda",
       "cortes",
       "bastidores",
       "patrocinadores",
+      "comece",
       "contato",
     ]);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(/Seja bem.vindo ao Akedah Podcast/);
@@ -165,21 +165,55 @@ describe("Akedah Podcast home", () => {
     });
     expect(current()).toBe("4 de 4: Seja um patrocinador");
   });
-  it("plays the latest episode inside the TV and closes it", () => {
+
+  it("keeps turning under the mouse, and the side arrows go both ways", () => {
+    vi.useFakeTimers({ toFake: ["Date", "setTimeout", "clearTimeout"] });
+    vi.setSystemTime(MONDAY);
+    const { container } = mount(<Podcast />);
+    const hero = container.querySelector("#inicio") as HTMLElement;
+    const current = () => hero.querySelector(".ak-slide:not([aria-hidden])")?.getAttribute("aria-label")?.charAt(0);
+    const arrows = hero.querySelector(".ak-slider-arrows") as HTMLElement;
+    const moveMouse = () => {
+      const event = new Event("pointermove", { bubbles: true });
+      Object.assign(event, { pointerType: "mouse" });
+      fireEvent(hero, event);
+    };
+    expect(arrows).not.toHaveAttribute("data-shown");
+    moveMouse();
+    expect(arrows).toHaveAttribute("data-shown");
+    act(() => {
+      vi.advanceTimersByTime(3900);
+    });
+    // The mouse rested: the arrows are gone, and the turn kept its own time.
+    expect(arrows).not.toHaveAttribute("data-shown");
+    expect(current()).toBe("1");
+    act(() => {
+      vi.advanceTimersByTime(100);
+    });
+    expect(current()).toBe("2");
+    fireEvent.click(within(hero).getByRole("button", { name: "Próximo destaque" }));
+    expect(current()).toBe("3");
+    fireEvent.click(within(hero).getByRole("button", { name: "Destaque anterior" }));
+    fireEvent.click(within(hero).getByRole("button", { name: "Destaque anterior" }));
+    fireEvent.click(within(hero).getByRole("button", { name: "Destaque anterior" }));
+    expect(current()).toBe("4");
+  });
+
+  it("plays the latest episode inside the print and closes it", () => {
     vi.useFakeTimers({ toFake: ["Date"] });
     vi.setSystemTime(MONDAY);
     const { container } = mount(<Podcast />);
     expect(container.querySelector("iframe")).toBeNull();
     // The screen shows a frame of the recording, not the old designed thumbnail.
-    expect(container.querySelector(".ak-tv-poster img")).toHaveAttribute("src", "https://i.ytimg.com/vi/nAcTWvqdc-E/maxres3.jpg");
+    expect(container.querySelector(".ak-print-poster img")).toHaveAttribute("src", "https://i.ytimg.com/vi/nAcTWvqdc-E/maxres3.jpg");
     fireEvent.click(screen.getByRole("button", { name: "Assistir ao último episódio, com Letícia Silva" }));
     expect(screen.getByTitle("Podcast Akedah #161 · Ao vivo")).toHaveAttribute("src", expect.stringContaining("/embed/nAcTWvqdc-E"));
-    expect(container.querySelector(".ak-tv-screen iframe")).not.toBeNull();
+    expect(container.querySelector(".ak-print--player iframe")).not.toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "Fechar vídeo" }));
     expect(container.querySelector("iframe")).toBeNull();
   });
 
-  it("switches the TV to the channel's live stream during an interview", () => {
+  it("switches the player to the channel's live stream during an interview", () => {
     vi.useFakeTimers({ toFake: ["Date"] });
     vi.setSystemTime(new Date(new Date(interviews[0].start).getTime() + 10 * 60_000));
     mount(<Podcast />);
@@ -191,7 +225,7 @@ describe("Akedah Podcast home", () => {
     );
   });
 
-  it("shows the channel numbers and the sponsor strip next to the TV", () => {
+  it("shows the channel numbers and the sponsor strip next to the player", () => {
     const fetchSpy = vi.spyOn(globalThis, "fetch");
     const { container } = mount(<Podcast />);
     const stats = within(screen.getByRole("group", { name: "Números do canal no YouTube" }));
@@ -203,7 +237,7 @@ describe("Akedah Podcast home", () => {
     );
     expect(fetchSpy).not.toHaveBeenCalled();
     const tv = within(container.querySelector("#ao-vivo") as HTMLElement);
-    // Beside the TV: the episode's guest with her description.
+    // Beside the player: the episode's guest with her description.
     expect(tv.getByText("Neste episódio")).toBeInTheDocument();
     expect(tv.getByRole("img", { name: "Foto de Letícia Silva" })).toHaveAttribute("src", "/akedah/photos/leticia-silva.webp");
     expect(tv.getByRole("link", { name: /Conhecer a convidada/ })).toHaveAttribute("href", "https://www.youtube.com/@umageeknaweb");

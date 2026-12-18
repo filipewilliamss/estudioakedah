@@ -60,18 +60,24 @@ const builders: Record<string, Build> = {
       ease: "back.out(1.4)",
       transformOrigin: "50% 0%",
     }),
-  // The television slides in, then its screen switches on like a CRT.
-  tv: (el) => {
+  // Prints that start stacked in the middle and fan out to their places.
+  fan: (el) => {
     const tl = gsap.timeline();
-    tl.from(el, { y: 60, autoAlpha: 0, duration: 1.1, ease: "expo.out" });
-    const screen = el.querySelector(".ak-tv-screen");
-    if (screen) {
-      tl.from(screen, { scaleY: 0.012, scaleX: 0.55, duration: 0.55, ease: "expo.out" }, 0.5).from(
-        screen,
-        { filter: "brightness(2.4) saturate(0.2)", duration: 0.7, ease: "power2.out" },
-        0.55,
+    el.querySelectorAll<HTMLElement>("[data-fx]").forEach((card, i) => {
+      tl.from(
+        card,
+        {
+          x: num(card.dataset.fx, 0),
+          y: num(card.dataset.fy, 0),
+          rotation: num(card.dataset.fr, 0),
+          scale: 0.86,
+          autoAlpha: 0,
+          duration: 1.15,
+          ease: "expo.out",
+        },
+        i * 0.12,
       );
-    }
+    });
     return tl;
   },
   // Draws a line from left to right (dashed connectors).
@@ -152,13 +158,13 @@ export function usePodcastMotion(rootRef: RefObject<HTMLElement>, key: string) {
         if (!items.length) return;
         const tl = gsap.timeline({ paused: true });
         // Everything an entrance moves: the element itself and the children
-        // some builders animate one by one (sequences, staggers).
+        // some builders animate one by one (sequences, fans, staggers).
         const moved: HTMLElement[] = [];
         items.forEach((el, i) => {
           const kind = el.dataset.reveal ?? "rise";
           const parts = [
             el,
-            ...Array.from(el.querySelectorAll<HTMLElement>("[data-seq]")),
+            ...Array.from(el.querySelectorAll<HTMLElement>("[data-seq], [data-fx]")),
             ...(kind === "stagger" ? Array.from(el.children as HTMLCollectionOf<HTMLElement>) : []),
           ];
           moved.push(...parts);

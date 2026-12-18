@@ -13,10 +13,11 @@ export const PODCAST_CHANNEL = {
   url: "https://www.youtube.com/@PodcastAkedah",
 };
 
-/** The episode on the TV and in "Neste episódio". */
+/** The episode on the player and in "Neste episódio". */
 export const FEATURED = {
   videoId: "nAcTWvqdc-E",
   title: "Podcast Akedah #161 · Ao vivo",
+  number: 161,
   /** Studio photo from the same recording (thumbnail of its cut). */
   poster: "https://i.ytimg.com/vi/cJRXyevHmIA/maxresdefault.jpg",
   guest: {
