@@ -39,11 +39,11 @@ export default function PodcastContact() {
         tone="paper"
         deco={[
           { s: "bean", c: "cream", x: 700, y: -40, w: 720, drift: 40, spin: 6 },
-          { s: "star", x: 1235, y: 74, w: 66, r: 10, drift: 80, spin: 14, lg: true },
+          { s: "star", side: "right", x: 1262, y: 150, w: 62, r: 10, drift: 80, spin: 14, lg: true },
           { s: "trophy", x: 40, y: 130, w: 54, b: true, r: -10, drift: 70, spin: 10 },
+          { s: "key", x: 400, y: 160, w: 76, b: true, r: -25, drift: 70, spin: 12, lg: true },
         ]}
       >
-        <Decor name="key" x={565} y={130} w={70} rot={-25} delay={0.5} />
         <Wrap className="ak-signup">
           <div>
             <Heading

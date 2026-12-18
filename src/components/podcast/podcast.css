@@ -4541,9 +4541,10 @@ a.ak-tile:hover,
 .ak-tv-poster:hover img {
   transform: scale(1.5);
 }
+/* the play button sits in the middle of the screen */
 .ak-tv-play {
-  left: 16%;
-  top: 54%;
+  left: 50%;
+  top: 50%;
 }
 @media (min-width: 1100px) {
   .ak-hero-art.ak-hero-art--tv {
@@ -4800,5 +4801,42 @@ a.ak-tile:hover,
   }
   #ao-vivo .ak-at:has(.ak-tv-sponsors) {
     margin-top: -20px;
+  }
+}
+
+/* Ao vivo: the TV block may sit left of the board's edge (into the side
+   margin a scaled board leaves), but never past the screen's own edge. */
+@media (min-width: 1100px) {
+  html.ak-boards .ak-at--bleed-left {
+    left: max(
+      calc(var(--x) * var(--u)),
+      calc(8px - 100cqw * (1 - var(--board-s, 1)) / (2 * var(--board-s, 1)))
+    );
+  }
+}
+
+/* Nossa história, timeline: the title keeps its two lines at every width
+   (its longest line is 9.7em, so phones size it to the column). */
+.ak-display--two-lines {
+  white-space: nowrap;
+}
+@media (max-width: 699px) {
+  .ak-sec .ak-display--two-lines {
+    font-size: min(62px, calc((100cqw - 2 * var(--gutter)) / 9.9));
+  }
+}
+
+/* Background pieces that belong in the empty margin beside the artboard:
+   --free is that margin, from the screen's edge to the content (the board's
+   own 82 units plus what a scaled board leaves). */
+@media (min-width: 1100px) {
+  html.ak-boards .ak-deco--side-left,
+  html.ak-boards .ak-deco--side-right {
+    --free: calc(100cqw * (1 - var(--board-s, 1)) / 2 + 82 * var(--u) * var(--board-s, 1));
+    left: calc((var(--free) - var(--w) * var(--du)) / 2);
+  }
+  html.ak-boards .ak-deco--side-right {
+    right: calc((var(--free) - var(--w) * var(--du)) / 2);
+    left: auto;
   }
 }

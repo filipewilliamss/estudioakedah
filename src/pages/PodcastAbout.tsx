@@ -164,7 +164,7 @@ export default function PodcastAbout() {
         tone="brown"
         deco={[
           { s: "blob", c: "brown", x: 980, y: -80, w: 460, drift: 50, spin: 8 },
-          { s: "dots", c: "flame", x: 60, y: 70, w: 100, b: true, drift: 60, lg: true },
+          { s: "dots", c: "flame", x: 60, y: 130, w: 100, drift: 60, lg: true },
         ]}
       >
         <Wrap>
@@ -199,8 +199,9 @@ export default function PodcastAbout() {
         <At x={120} y={50} w={330} className="ak-prop" data-depth="0.15">
           <Art name="calendar-play" alt="" data-reveal="drop" data-at="0.15" />
         </At>
-        <At x={700} y={150} w={560} className="ak-stack">
-          <h2 className="ak-display" data-reveal="lines" data-at="0">
+        {/* two lines at every width: the title needs 718 units at full size */}
+        <At x={530} y={128} w={732} className="ak-stack">
+          <h2 className="ak-display ak-display--two-lines" data-reveal="lines" data-at="0">
             <Line>Da primeira bancada</Line> <Line>à grande audiência.</Line>
           </h2>
         </At>
@@ -226,7 +227,7 @@ export default function PodcastAbout() {
         deco={[
           { s: "blob", c: "sand", x: 110, y: 40, w: 460, drift: 50, spin: 8 },
           { s: "pebble", c: "brown", x: -110, y: -60, w: 260, b: true, r: 20, drift: 70, spin: 24 },
-          { s: "trophy", x: 1245, y: 80, w: 54, r: -10, drift: 80, spin: 10 },
+          { s: "trophy", side: "right", x: 1245, y: 130, w: 54, r: -10, drift: 80, spin: 10 },
         ]}
       >
         <At x={170} y={70} w={360} className="ak-prop" data-depth="0.1">
@@ -238,7 +239,7 @@ export default function PodcastAbout() {
         <At x={420} y={330} w={230} z={3} className="ak-prop ak-sticker-art" data-depth="0.2">
           <Art name="clip-guest" alt="Daniel Silva ilustrado ao microfone" data-reveal="pop" data-rot={6} data-at="0.5" />
         </At>
-        <Decor name="star" x={520} y={90} w={60} delay={0.8} />
+        <Decor name="star" x={586} y={90} w={60} delay={0.8} />
         <At x={700} y={80} w={560} className="ak-stack">
           <span data-reveal="rise" data-at="0">
             <Tag>Apresentação</Tag>

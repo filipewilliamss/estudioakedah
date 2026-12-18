@@ -41,6 +41,12 @@ export type Piece = {
   spin?: number;
   /** desktop only */
   lg?: boolean;
+  /**
+   * Desktop: centre the piece in the empty margin beside the artboard,
+   * whatever the screen's shape, so it never ends up behind the content
+   * (x is then only the small-screen fallback).
+   */
+  side?: "left" | "right";
 };
 
 const BOX: Record<DrawnShape, [number, number]> = {
@@ -74,7 +80,7 @@ function Shape({ s }: { s: DrawnShape }) {
 }
 
 function DecoPiece({ piece }: { piece: Piece }) {
-  const { s, c = "sand", x, y, w, b, r = 0, flip, drift = 40, spin = 0, lg } = piece;
+  const { s, c = "sand", x, y, w, b, r = 0, flip, drift = 40, spin = 0, lg, side } = piece;
   const style = { "--x": x, "--y": y, "--w": w, "--r": `${r}deg` } as CSSProperties;
   const symbol = isSymbol(s);
   const cls = [
@@ -82,6 +88,7 @@ function DecoPiece({ piece }: { piece: Piece }) {
     symbol ? "ak-deco--symbol" : `ak-deco--${c}`,
     b && "ak-deco--b",
     lg && "ak-deco--lg",
+    side && `ak-deco--side-${side}`,
     flip && "ak-deco--flip",
   ]
     .filter(Boolean)

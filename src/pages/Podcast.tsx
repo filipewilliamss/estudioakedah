@@ -185,7 +185,7 @@ export default function Podcast() {
         deco={[
           { s: "bean", c: "brown", x: 760, y: 10, w: 660, drift: 40, spin: 6 },
           { s: "key", x: 24, y: 44, w: 84, r: -30, drift: 80, spin: 12, lg: true },
-          { s: "trophy", x: 24, y: 120, w: 52, b: true, r: -10, drift: 70, spin: 10 },
+          { s: "trophy", x: 30, y: 430, w: 52, r: -10, drift: 70, spin: 10 },
           { s: "star", x: 1262, y: 520, w: 70, r: 10, drift: 90, spin: 14, lg: true },
         ]}
       >
@@ -234,15 +234,15 @@ export default function Podcast() {
           )}
         </At>
         {/* The TV: 690 wide (736 tall), so its legs run from y≈671 to y≈748. */}
-        <At x={23} y={12} w={690} className="ak-tv-wrap" data-reveal="tv" data-at="0.15">
+        <At x={-80} y={12} w={690} className="ak-tv-wrap ak-at--bleed-left" data-reveal="tv" data-at="0.15">
           <Television now={now} playing={playing} onPlay={watch} onStop={() => setPlaying(false)} />
         </At>
         {/* "Patrocinadores:" centred between the TV's legs */}
-        <At x={23} y={709} w={690} className="ak-tv-legs-label" data-reveal="rise" data-at="0.5">
+        <At x={-80} y={709} w={690} className="ak-tv-legs-label ak-at--bleed-left" data-reveal="rise" data-at="0.5">
           <p className="ak-tv-sponsors-title">Patrocinadores:</p>
         </At>
         {/* the logo strip and the subscriber counter share one row */}
-        <At x={74} y={752} w={660} h={84} className="ak-wide ak-tv-row" data-reveal="rise" data-at="0.55">
+        <At x={-29} y={752} w={660} h={84} className="ak-wide ak-tv-row ak-at--bleed-left" data-reveal="rise" data-at="0.55">
           <div className="ak-tv-sponsors">
             <SponsorMarquee label="Patrocinadores da transmissão" compact bare />
           </div>
@@ -260,8 +260,9 @@ export default function Podcast() {
         deco={[
           { s: "bean", c: "cream", x: 600, y: 20, w: 760, drift: 40, spin: 6 },
           { s: "pebble", c: "brown", x: -140, y: -160, w: 320, b: true, r: 18, drift: 70, spin: 24 },
-          { s: "dots", c: "flame", x: 470, y: 90, w: 100, drift: 60, lg: true },
-          { s: "trophy", x: 330, y: 60, w: 52, r: -10, drift: 80, spin: 10, lg: true },
+          { s: "dots", c: "flame", side: "left", x: 20, y: 120, w: 80, drift: 60, lg: true },
+          { s: "trophy", side: "left", x: 20, y: 380, w: 56, r: -10, drift: 80, spin: 10, lg: true },
+          { s: "star", side: "right", x: 1262, y: 400, w: 66, r: 10, drift: 80, spin: 14, lg: true },
         ]}
       >
         <At x={85} y={120} w={500} className="ak-stack">
@@ -304,7 +305,6 @@ export default function Podcast() {
             </div>
           </div>
         </At>
-        <Decor name="star" x={1222} y={40} w={64} delay={0.8} />
         <Decor name="key" x={480} y={440} w={62} rot={-30} delay={0.9} />
 
         <At x={85} y={552} w={1175} className="ak-wide ak-doors-row" data-reveal="seq" data-at="0.35">
@@ -348,7 +348,7 @@ export default function Podcast() {
         deco={[
           { s: "blob", c: "peach", x: 40, y: 40, w: 680, drift: 50, spin: 10 },
           { s: "pebble", c: "brown", x: 1200, y: -170, w: 330, b: true, r: 40, drift: 70, spin: 24 },
-          { s: "star", x: 725, y: 95, w: 70, r: -8, drift: 90, spin: 14, lg: true },
+          { s: "star", side: "left", x: 10, y: 530, w: 60, r: -8, drift: 90, spin: 14, lg: true },
           { s: "key", x: 1205, y: 120, w: 84, r: 30, drift: 80, spin: 12 },
         ]}
       >
