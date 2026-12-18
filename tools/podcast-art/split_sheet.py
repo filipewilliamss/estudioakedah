@@ -4,6 +4,8 @@ chapado, geradas no Flow) em arquivos WebP recortados, um por peça.
 
 Uso (na raiz do projeto):
     python tools/podcast-art/split_sheet.py <folha.jpg> nome-1 nome-2 nome-3
+    --escuro: peças para as seções marrons, sem o fio claro no contorno
+    --grande: até 960 px, para artes que ocupam meia tela
 
 As peças são lidas da esquerda para a direita: a primeira faixa vertical de
 desenho vira nome-1, e assim por diante. Saída em public/akedah/art/.
@@ -17,9 +19,9 @@ import numpy as np
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from process_art import OUT, despill, drop_specks, matte_from_flat_background  # noqa: E402
+from process_art import OUT, despill, drop_specks, matte_from_flat_background, solid_edge  # noqa: E402
 
-MAX_SIDE = 640
+MAX_SIDE = 640  # spot art; --grande keeps up to 960 px, for art that fills half a screen
 
 
 def column_groups(alpha: np.ndarray, count: int) -> list[tuple[int, int]]:
@@ -44,10 +46,12 @@ def column_groups(alpha: np.ndarray, count: int) -> list[tuple[int, int]]:
     return [tuple(r) for r in runs]
 
 
-def main(sheet: str, names: list[str]) -> None:
+def main(sheet: str, names: list[str], dark_ground: bool = False, max_side: int = MAX_SIDE) -> None:
     rgb = np.array(Image.open(sheet).convert("RGB"))
     alpha, bg = matte_from_flat_background(rgb)
     rgb = despill(rgb, alpha, bg)
+    if dark_ground:
+        rgb = solid_edge(rgb, alpha)
     alpha = drop_specks(alpha)
     for name, (x0, x1) in zip(names, column_groups(alpha, len(names))):
         part = alpha[:, x0:x1]
@@ -60,8 +64,8 @@ def main(sheet: str, names: list[str]) -> None:
         cut[:, x0:x1] = alpha[:, x0:x1]
         out = np.dstack([rgb, (cut * 255).round().astype(np.uint8)])[y0:y1, a0:a1]
         im = Image.fromarray(out, "RGBA")
-        if max(im.size) > MAX_SIDE:
-            s = MAX_SIDE / max(im.size)
+        if max(im.size) > max_side:
+            s = max_side / max(im.size)
             im = im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
         dest = OUT / f"{name}.webp"
         im.save(dest, "WEBP", quality=90, method=6)
@@ -73,4 +77,5 @@ if __name__ == "__main__":
     if len(sys.argv) < 3:
         print(__doc__)
         sys.exit(1)
-    main(sys.argv[1], sys.argv[2:])
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    main(args[0], args[1:], dark_ground="--escuro" in sys.argv, max_side=960 if "--grande" in sys.argv else MAX_SIDE)

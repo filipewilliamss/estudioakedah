@@ -18,15 +18,10 @@ function validate(data: FormData): Partial<Record<Field, string>> {
   return errors;
 }
 
-/**
- * "Vamos conversar?" — the closing scene of the home page and the opening
- * scene of the contact page (page), where it starts lower to clear the logo
- * and the navigation.
- */
-export function ContactSection({ page = false }: { page?: boolean }) {
+/** "Vamos conversar?": the closing scene of the home page. */
+export function ContactSection() {
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
   const [prepared, setPrepared] = useState(false);
-  const Heading = page ? "h1" : "h2";
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -79,28 +74,28 @@ export function ContactSection({ page = false }: { page?: boolean }) {
   return (
     <Section
       id="contato"
-      h={page ? 880 : 840}
+      h={840}
       tone="cream"
       label="Vamos conversar?"
       deco={[
         { s: "bean", c: "sand", x: -90, y: 0, w: 780, b: true, drift: 40, spin: 6 },
         { s: "pebble", c: "brown", x: 1210, y: -70, w: 230, b: true, r: -20, drift: 70, spin: 26 },
-        { s: "star", x: 570, y: page ? 160 : 120, w: 70, r: -8, drift: 90, spin: 14, lg: true },
+        { s: "star", x: 570, y: 120, w: 70, r: -8, drift: 90, spin: 14, lg: true },
       ]}
     >
-      <At x={100} y={page ? 160 : 110} w={560} className="ak-stack">
+      <At x={100} y={110} w={560} className="ak-stack">
         <span data-reveal="rise" data-at="0">
           <Tag>Contato</Tag>
         </span>
-        <Heading className="ak-display" data-reveal="lines" data-at="0.05">
+        <h2 className="ak-display" data-reveal="lines" data-at="0.05">
           <Line>Vamos</Line> <Line>conversar?</Line>
-        </Heading>
+        </h2>
         <p className="ak-copy" data-reveal="rise" data-at="0.35">
           Ideias, parcerias ou uma boa história. O próximo papo pode começar com você.
         </p>
       </At>
       {/* A little narrower than before, so the form reads lighter. */}
-      <At x={800} y={page ? 130 : 90} w={460} as="div" data-reveal="rise" data-at="0.25">
+      <At x={800} y={90} w={460} as="div" data-reveal="rise" data-at="0.25">
         <form className="ak-card ak-form ak-form--compact" onSubmit={submit} noValidate aria-label="Contato por e-mail">
           {field("name")}
           {field("email", "email")}
@@ -122,7 +117,7 @@ export function ContactSection({ page = false }: { page?: boolean }) {
           </a>
         </form>
       </At>
-      <At x={90} y={page ? 470 : 396} w={page ? 430 : 460} data-depth="0.08">
+      <At x={90} y={396} w={460} data-depth="0.08">
         <Stage art="hosts-contact" flip at={0.45} />
         <Art name="hosts-contact" alt="O apresentador do Akedah Podcast acenando ao microfone, cercado de mensagens" data-reveal="art" data-at="0.3" />
       </At>

@@ -38,9 +38,16 @@ ASSETS = {
     "backstage": (1600, False),
     "hosts-sponsors": (1800, False),
     "hosts-contact": (1800, False),
+    "hosts-tchau": (1500, False),
+    "dois-quadros": (1700, False),
+    "estudio-set": (1900, False),
     "guest-avatar": (640, False),
     "tv-poster": (1400, True),
 }
+
+
+# Drawings shown on the brown sheets: their rim gets the outline's colour.
+DARK_GROUND = {"dois-quadros"}
 
 
 def find_source(name: str) -> Path | None:
@@ -106,6 +113,27 @@ def despill(rgb: np.ndarray, alpha: np.ndarray, bg: np.ndarray) -> np.ndarray:
     return out.clip(0, 255).astype(np.uint8)
 
 
+OUTLINE = (62, 28, 16)  # the drawings' outline, and the brown of the pages
+
+
+def solid_edge(rgb: np.ndarray, alpha: np.ndarray, width: float = 3.0) -> np.ndarray:
+    """Paint the outermost pixels in the outline's own brown.
+
+    On a brown page the outline blends in, and what the green screen left on
+    its rim shows as a thin olive line. Every drawing is outlined, so the rim
+    (the half-transparent pixels and the first `width` px) is outline anyway.
+    """
+    inside = (alpha >= 0.5).astype(np.uint8)
+    depth = cv2.distanceTransform(inside, cv2.DIST_L2, 5)
+    rim = (alpha > 0) & (depth <= width)
+    out = rgb.copy()
+    out[rim] = OUTLINE
+    # slivers of green screen caught inside small gaps (a scissor's handle)
+    r, g, b = (rgb[..., i].astype(int) for i in range(3))
+    out[(alpha > 0) & (g > np.maximum(r, b) + 6)] = OUTLINE
+    return out
+
+
 def clean_alpha(alpha: np.ndarray) -> np.ndarray:
     """Tidy an alpha that came with the file (AI background removal).
 
@@ -148,6 +176,8 @@ def process(name: str) -> None:
         else:
             alpha, bg = matte_from_flat_background(rgb)
             rgb = despill(rgb, alpha, bg)
+            if name in DARK_GROUND:
+                rgb = solid_edge(rgb, alpha)
         alpha = drop_specks(alpha)
         ys, xs = np.where(alpha > 0.02)
         pad = 4

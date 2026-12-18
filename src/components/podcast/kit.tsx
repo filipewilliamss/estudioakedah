@@ -227,6 +227,7 @@ export function Section({
   h,
   tone,
   deco = [],
+  backdrop,
   label,
   className = "",
   children,
@@ -235,6 +236,8 @@ export function Section({
   h?: number;
   tone: Tone;
   deco?: Piece[];
+  /** Painted behind the shapes, over the whole sheet (it does not scale with the artboard). */
+  backdrop?: ReactNode;
   label?: string;
   className?: string;
   children: ReactNode;
@@ -248,6 +251,7 @@ export function Section({
       data-scene
       aria-label={label}
     >
+      {backdrop}
       {deco.length > 0 && <Deco pieces={deco} />}
       {/* The artboard: on desktop it is scaled to fit the screen (boards.ts);
           on smaller screens it has no box of its own (display: contents). */}

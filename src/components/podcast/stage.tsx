@@ -61,6 +61,22 @@ const STAGES: Record<string, StageSpec> = {
       [110, 360, 18],
     ],
   },
+  /** Daniel waving, without the messages around him (contact page). */
+  "hosts-tchau": {
+    sparks: [
+      [930, 120, 22],
+      [120, 200, 18],
+      [880, 520, 16],
+    ],
+  },
+  /** The two special segments: sparks only, the props already fill the scene. */
+  "dois-quadros": {
+    sparks: [
+      [60, 420, 18],
+      [300, 20, 16],
+      [960, 420, 20],
+    ],
+  },
   backstage: {
     waves: [512, 232, 74],
     orbit: [210, 60, 700, 40, 160],

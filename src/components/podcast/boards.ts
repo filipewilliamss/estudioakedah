@@ -13,6 +13,10 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
  * - Sections are sticky: the one on screen stays put while the next sheet
  *   rises over it, and going back the front sheet slides down to reveal it.
  *   The sheet underneath dims and sinks a little as it is covered (--cover).
+ * - Only the sheet on screen and the next one are drawn; the one before joins
+ *   them while the page goes up. The rest are transparent ([data-undrawn]): a
+ *   pile of eight painted screens runs the graphics memory out, and the last
+ *   sections blink.
  * - The wheel, the trackpad, the keyboard, a swipe, the scrollbar and the
  *   menu links all land on a section's top edge: no stopping half way. The
  *   footer is the last stop.
@@ -29,9 +33,17 @@ const GESTURE_GAP = 170;
 type LenisLike = {
   scrollTo: (target: number, options?: Record<string, unknown>) => void;
   options: { virtualScroll?: (data: { event: Event }) => boolean };
+  /** Returns the function that stops listening. */
+  on: (event: "scroll", callback: () => void) => () => void;
 };
 
-const lenisOf = () => (window as unknown as { lenis?: LenisLike | null }).lenis ?? null;
+// Lenis leaves a bare { version } on window.lenis until App.tsx stores the
+// instance there, so the object alone does not mean it is ready.
+const lenisOf = () => {
+  const lenis = (window as unknown as { lenis?: LenisLike | null }).lenis;
+  return lenis?.options ? lenis : null;
+};
+const refuseScroll = () => false;
 
 /** Set while boards are on: glides to the section that holds `el`. */
 let goToSection: ((el: Element) => boolean) | null = null;
@@ -127,6 +139,21 @@ export function useBoards(rootRef: RefObject<HTMLElement>, key: string) {
               },
             ),
           );
+      /* ---- draw only what can be seen ---------------------------------- */
+      // A sheet stuck at the top lies under every later one, so the front is the
+      // last one that reached the top.
+      let goingUp = false;
+      const drawVisible = () => {
+        let front = 0;
+        sections.forEach((s, i) => {
+          if (s.getBoundingClientRect().top <= 1) front = i;
+        });
+        const first = goingUp ? front - 1 : front;
+        sections.forEach((s, i) => s.toggleAttribute("data-undrawn", i < first || i > front + 1));
+      };
+      // What the rounded corners let through now that the pile is not drawn.
+      if (main && sections[0]) main.style.setProperty("--ak-under", getComputedStyle(sections[0]).backgroundColor);
+
       const nearest = (list: number[], y = window.scrollY) =>
         list.reduce((best, v, i) => (Math.abs(v - y) < Math.abs(list[best] - y) ? i : best), 0);
 
@@ -140,11 +167,16 @@ export function useBoards(rootRef: RefObject<HTMLElement>, key: string) {
         current = i;
         const target = list[i];
         if (Math.abs(target - window.scrollY) < 0.5) return;
-        const lenis = lenisOf();
+        const lenis = holdLenis();
         animating = true;
         window.clearTimeout(animTimer);
+        // Going up uncovers the sheet before: it is drawn before the move starts.
+        goingUp = target < window.scrollY;
+        drawVisible();
         const done = () => {
           animating = false;
+          goingUp = false;
+          drawVisible();
           lastStepEnd = performance.now();
         };
         if (lenis && !instant && !reduced) {
@@ -167,12 +199,38 @@ export function useBoards(rootRef: RefObject<HTMLElement>, key: string) {
         return true;
       };
 
+      /* ---- one scroll controller at a time ---------------------------- */
+      // While boards are on, Lenis only runs the moves the pager asks for: the
+      // wheel belongs to the pager. App.tsx creates Lenis after this effect
+      // when /podcast is opened directly, so it is held on first use too.
+      let held: { lenis: LenisLike; release: () => void } | null = null;
+      const holdLenis = () => {
+        const lenis = lenisOf();
+        if (lenis && held?.lenis !== lenis) {
+          held?.release();
+          const previous = lenis.options.virtualScroll;
+          lenis.options.virtualScroll = refuseScroll;
+          // Lenis speaks in the same frame it moves the page; the browser's own
+          // scroll event comes one frame later, too late for a long fast jump.
+          const unlisten = lenis.on("scroll", drawVisible);
+          held = {
+            lenis,
+            release: () => {
+              lenis.options.virtualScroll = previous;
+              unlisten();
+            },
+          };
+        }
+        return lenis;
+      };
+
       /* ---- wheel and trackpad ---------------------------------------- */
       let lastWheel = 0;
       let lastAbs = 0;
       let lastStepEnd = 0;
       let gestureUsed = false;
       const onWheel = (event: WheelEvent) => {
+        holdLenis();
         if (event.ctrlKey) return; // pinch zoom
         if (isTyping(event.target as Element) && (event.target as HTMLElement).scrollHeight > (event.target as HTMLElement).clientHeight) return;
         if (event.cancelable) event.preventDefault();
@@ -236,6 +294,7 @@ export function useBoards(rootRef: RefObject<HTMLElement>, key: string) {
       /* ---- anything else that scrolls (scrollbar, find in page) -------- */
       let settleTimer = 0;
       const onScroll = () => {
+        drawVisible();
         window.clearTimeout(settleTimer);
         settleTimer = window.setTimeout(() => {
           if (animating || touchY !== null) return;
@@ -259,6 +318,7 @@ export function useBoards(rootRef: RefObject<HTMLElement>, key: string) {
           const keep = current;
           fit();
           goTo(keep, true);
+          drawVisible();
         });
       };
       let observeFrame = 0;
@@ -274,13 +334,9 @@ export function useBoards(rootRef: RefObject<HTMLElement>, key: string) {
         if (board) observer?.observe(board);
       });
 
-      // Lenis keeps its smooth scroll for programmatic moves only: the wheel
-      // and touch belong to the pager while boards are on.
-      const lenis = lenisOf();
-      const previousVirtual = lenis?.options.virtualScroll;
-      if (lenis) lenis.options.virtualScroll = () => false;
-
+      holdLenis();
       fit();
+      drawVisible();
       const fonts = document.fonts?.ready.then(() => fit());
       void fonts;
       window.addEventListener("wheel", onWheel, { passive: false });
@@ -314,13 +370,15 @@ export function useBoards(rootRef: RefObject<HTMLElement>, key: string) {
         window.clearTimeout(refreshTimer);
         cancelAnimationFrame(resizeFrame);
         cancelAnimationFrame(observeFrame);
-        if (lenis) lenis.options.virtualScroll = previousVirtual;
+        held?.release();
         goToSection = null;
         sections.forEach((s) => {
           s.style.removeProperty("--board-s");
           s.style.removeProperty("--board-y");
           s.style.removeProperty("--cover");
+          s.removeAttribute("data-undrawn");
         });
+        main?.style.removeProperty("--ak-under");
         html.classList.remove("ak-boards");
       };
     };

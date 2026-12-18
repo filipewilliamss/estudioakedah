@@ -113,7 +113,6 @@ describe("Akedah Podcast home", () => {
       "ao-vivo",
       "comece",
       "agenda",
-      "em-poucas-palavras",
       "cortes",
       "bastidores",
       "patrocinadores",
@@ -233,16 +232,18 @@ describe("Akedah Podcast home", () => {
     expect(agenda.getByRole("button", { name: "Pausar a troca automática da agenda" })).toBeInTheDocument();
   });
 
-  it("keeps the 'Em poucas palavras' and the cuts channel apart", () => {
+  it("puts the two special segments on one board, each with its own way in", () => {
     const { container } = mount(<Podcast />);
-    const words = within(container.querySelector("#em-poucas-palavras") as HTMLElement);
-    expect(words.getByText("Perguntas rápidas, respostas sem filtro e bom humor.")).toBeInTheDocument();
-    const card = words.getByRole("link", { name: "Assistir no YouTube: Em poucas palavras com Paulo Dias" });
-    expect(card).toHaveAttribute("href", "https://www.youtube.com/watch?v=QOE1teMp1yk");
-    const cuts = within(container.querySelector("#cortes") as HTMLElement);
-    expect(cuts.getByRole("heading", { name: "Cortes do canal" })).toBeInTheDocument();
-    expect(cuts.getAllByRole("link", { name: /^Assistir no canal de cortes com/ })).toHaveLength(3);
-    expect(cuts.getByRole("link", { name: /Ir para o canal de cortes/ })).toHaveAttribute("href", "https://www.youtube.com/@PodcastAkedah");
+    const duo = within(container.querySelector("#cortes") as HTMLElement);
+    expect(duo.getByRole("heading", { level: 3, name: "Em poucas palavras" })).toBeInTheDocument();
+    expect(duo.getByText("Perguntas rápidas, respostas sem filtro e bom humor.")).toBeInTheDocument();
+    expect(duo.getByRole("link", { name: /Assistir ao quadro/ })).toHaveAttribute(
+      "href",
+      "https://www.youtube.com/@PodcastAkedah/search?query=em%20poucas%20palavras",
+    );
+    expect(duo.getByRole("heading", { level: 3, name: "Cortes do canal" })).toBeInTheDocument();
+    expect(duo.getByRole("link", { name: /Ver os cortes/ })).toHaveAttribute("href", "https://www.youtube.com/@PodcastAkedah");
+    expect(duo.getByRole("img", { name: /cronômetro.*tesoura/ })).toBeInTheDocument();
   });
 
   it("opens the menu and closes it with Escape", () => {
@@ -256,29 +257,45 @@ describe("Akedah Podcast home", () => {
 });
 
 describe("Inner pages", () => {
-  it("shows every sponsor in its own card with the logo, coupon and direct links", async () => {
-    mount(<PodcastSponsors />, "/podcast/patrocinadores");
-    const card = within(screen.getByRole("article", { name: "FE-CAR Multimarcas" }));
-    expect(card.getByRole("img", { name: "FE-CAR Multimarcas" })).toBeInTheDocument();
-    expect(card.getByText("AKEDAHCAR")).toBeInTheDocument();
-    expect(card.getByRole("link", { name: "FE-CAR Multimarcas no Instagram" })).toHaveAttribute(
-      "href",
-      "https://www.instagram.com/fecarmultimarcas",
-    );
-    const writeText = vi.fn().mockResolvedValue(undefined);
-    Object.assign(navigator, { clipboard: { writeText } });
-    fireEvent.click(card.getByRole("button", { name: /Copiar cupom/ }));
-    expect(writeText).toHaveBeenCalledWith("AKEDAHCAR");
-    expect(await card.findByText("Cupom AKEDAHCAR copiado")).toBeInTheDocument();
+  it("gives every sponsor its own brown board, with a way to its site or profile", () => {
+    const { container } = mount(<PodcastSponsors />, "/podcast/patrocinadores");
+    const sections = Array.from(container.querySelectorAll("main > section"));
+    for (const section of sections) expect(section).toHaveClass("ak-tone-brown");
+    expect(sections.map((s) => s.id)).toEqual([
+      "vitrine",
+      "apoio",
+      ...sponsorsData.map((s) => `marca-${s.id}`),
+      "cupons",
+      "seja-patrocinador",
+    ]);
+    for (const sponsor of sponsorsData) {
+      const board = within(screen.getByRole("article", { name: sponsor.name }));
+      expect(board.getByText(sponsor.about)).toBeInTheDocument();
+      const ways = [sponsor.site, sponsor.social].filter((link) => link !== undefined);
+      expect(ways.length).toBeGreaterThan(0);
+      for (const way of ways) expect(board.getByRole("link", { name: new RegExp(way.label) })).toHaveAttribute("href", way.url);
+    }
     // The founder's photo appears where the sponsor sent one.
     const akedah = within(screen.getByRole("article", { name: "Estúdio Akedah" }));
     expect(akedah.getByRole("img", { name: "Foto de Daniel Silva" })).toBeInTheDocument();
-    expect(akedah.getByRole("link", { name: "Estúdio Akedah no WhatsApp" })).toHaveAttribute("href", "https://wa.me/551124360787");
+  });
+
+  it("lists the coupons one per line and copies the code when pressed", async () => {
+    mount(<PodcastSponsors />, "/podcast/patrocinadores");
+    const list = within(screen.getByRole("list", { name: "Cupons dos patrocinadores" }));
+    expect(list.getAllByRole("listitem")).toHaveLength(sponsorsData.filter((s) => s.coupon).length);
+    // The links to each brand live on its own board, not here.
+    expect(list.queryByRole("link")).toBeNull();
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.assign(navigator, { clipboard: { writeText } });
+    fireEvent.click(list.getByRole("button", { name: "Copiar o cupom AKEDAHCAR, FE-CAR Motors" }));
+    expect(writeText).toHaveBeenCalledWith("AKEDAHCAR");
+    expect(await list.findByText("Cupom AKEDAHCAR copiado")).toBeInTheDocument();
   });
 
   it("provides labeled contact fields, field-level errors and an honest e-mail handoff", () => {
-    mount(<PodcastContact />, "/podcast/contato");
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Vamos conversar?");
+    mount(<Podcast />);
+    expect(screen.getByRole("heading", { name: "Vamos conversar?" })).toBeInTheDocument();
     const form = within(screen.getByRole("form", { name: "Contato por e-mail" }));
     expect(form.getByLabelText("Nome")).toBeRequired();
     expect(form.getByLabelText("E-mail")).toHaveAttribute("type", "email");
@@ -292,6 +309,14 @@ describe("Inner pages", () => {
     fireEvent.change(form.getByLabelText("E-mail"), { target: { value: "sem-arroba" } });
     fireEvent.click(form.getByRole("button", { name: /Enviar mensagem/ }));
     expect(form.getByText(/Confira o e-mail/)).toBeInTheDocument();
+  });
+
+  it("opens the contact page on the channels, then the guest form and the studio", () => {
+    const { container } = mount(<PodcastContact />, "/podcast/contato");
+    expect(Array.from(container.querySelectorAll("main > section")).map((s) => s.id)).toEqual(["redes", "seja-convidado", "estudio"]);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Siga o Akedah Podcast");
+    const gear = within(screen.getByRole("list", { name: "Equipamentos do estúdio" }));
+    expect(gear.getAllByRole("listitem")).toHaveLength(3);
     const channels = within(screen.getByRole("list", { name: "Redes do Akedah Podcast" }));
     expect(channels.getAllByRole("link").map((a) => a.textContent)).toEqual([
       expect.stringContaining("YouTube"),

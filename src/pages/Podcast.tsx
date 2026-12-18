@@ -3,31 +3,15 @@ import { ArrowRight, ArrowUpRight, CalendarDays, Clock, Pause, Play, Youtube } f
 import SEO from "@/components/SEO";
 import { Art, At, Button, Decor, Heading, Line, PodcastShell, Section, Tag, Wrap } from "@/components/podcast/kit";
 import { ContactSection } from "@/components/podcast/ContactSection";
-import { ClipFan, YoutubeCounter, type FanCard } from "@/components/podcast/media";
+import { YoutubeCounter } from "@/components/podcast/media";
 import { Television } from "@/components/podcast/live";
 import { HeroSlider } from "@/components/podcast/hero";
 import { dayLabel, interviews, liveNow, nextInterview, timeLabel, useNow, weekLabel, when } from "@/components/podcast/schedule";
 import { SponsorMarquee } from "@/components/podcast/sponsors";
-import { CUTS, CUTS_CHANNEL, FEATURED, GUEST_FORM, PODCAST_CHANNEL, YOUTUBE, ytWatch } from "@/components/podcast/util";
+import { CUTS_CHANNEL, FEATURED, GUEST_FORM, PODCAST_CHANNEL, YOUTUBE } from "@/components/podcast/util";
 import { Stage } from "@/components/podcast/stage";
 
 const WORDS_PLAYLIST = `${PODCAST_CHANNEL.url}/search?query=${encodeURIComponent("em poucas palavras")}`;
-
-/** "Em poucas palavras": stills of the guests laughing at the quick questions. */
-const WORDS_CARDS: FanCard[] = CUTS.slice(0, 3).map((cut, i) => ({
-  id: cut.videoId,
-  n: 3,
-  pos: [56, 47, 45][i],
-  guest: cut.guest,
-  href: ytWatch(cut.videoId),
-}));
-
-/** Canal de cortes: other moments, so no still repeats the one above. */
-const CUT_CARDS: FanCard[] = [
-  { id: FEATURED.videoId, n: 3, pos: 38, guest: FEATURED.guest.name, href: CUTS_CHANNEL },
-  { id: CUTS[1].videoId, n: 1, pos: 58, guest: CUTS[1].guest, href: CUTS_CHANNEL },
-  { id: CUTS[2].videoId, n: 2, pos: 45, guest: CUTS[2].guest, href: CUTS_CHANNEL },
-];
 
 /** The three doors under the next interview, each with its own illustration. */
 const DOORS = [
@@ -244,7 +228,7 @@ export default function Podcast() {
         {/* the logo strip and the subscriber counter share one row */}
         <At x={-29} y={752} w={660} h={84} className="ak-wide ak-tv-row ak-at--bleed-left" data-reveal="rise" data-at="0.55">
           <div className="ak-tv-sponsors">
-            <SponsorMarquee label="Patrocinadores da transmissão" compact bare />
+            <SponsorMarquee label="Patrocinadores da transmissão" compact />
           </div>
         </At>
         <At x={760} y={752} w={500} h={84} className="ak-wide ak-tv-counter ak-tv-row" data-reveal="rise" data-at="0.6" role="group" aria-label="Números do canal no YouTube">
@@ -340,71 +324,56 @@ export default function Podcast() {
         <Decor name="calendar-play" x={1068} y={-78} w={262} rot={8} depth={0.15} delay={0.3} />
       </Section>
 
-      {/* Em poucas palavras: the fan on the left, the words on the right */}
-      <Section
-        id="em-poucas-palavras"
-        h={790}
-        tone="peach"
-        deco={[
-          { s: "blob", c: "peach", x: 40, y: 40, w: 680, drift: 50, spin: 10 },
-          { s: "pebble", c: "brown", x: 1200, y: -170, w: 330, b: true, r: 40, drift: 70, spin: 24 },
-          { s: "star", side: "left", x: 10, y: 530, w: 60, r: -8, drift: 90, spin: 14, lg: true },
-          { s: "key", x: 1205, y: 120, w: 84, r: 30, drift: 80, spin: 12 },
-        ]}
-      >
-        <At x={800} y={150} w={470} className="ak-stack">
-          <span data-reveal="rise" data-at="0">
-            <Tag>Quadro especial</Tag>
-          </span>
-          <h2 className="ak-display" data-reveal="lines" data-at="0.05">
-            <Line>Em poucas</Line> <Line>palavras</Line>
-          </h2>
-          <p className="ak-lead" data-reveal="rise" data-at="0.25">
-            Perguntas rápidas, respostas sem filtro e bom humor.
-          </p>
-          <p className="ak-copy" data-reveal="rise" data-at="0.35">
-            O convidado responde na hora, em uma palavra ou uma frase. Tem resposta séria, tem polêmica e tem muita risada.
-          </p>
-          <span data-reveal="rise" data-at="0.45">
-            <Button href={WORDS_PLAYLIST} tone="brown">
-              <Play fill="currentColor" aria-hidden="true" /> Assistir ao quadro <ArrowUpRight aria-hidden="true" />
-            </Button>
-          </span>
-        </At>
-        <ClipFan x={70} y={96} cards={WORDS_CARDS} label="Em poucas palavras" linkLabel="Assistir no YouTube: Em poucas palavras" />
-      </Section>
-
-      {/* Canal de cortes: the words on the left, the fan on the right */}
+      {/* The two special segments on one board: the sheet is cut in two halves
+          and the host holds one prop for each */}
       <Section
         id="cortes"
-        h={790}
-        tone="cream"
+        h={640}
+        tone="peach"
+        className="ak-duo"
+        backdrop={<div className="ak-duo-half" data-reveal="wipe-rtl" data-at="0.1" />}
         deco={[
-          { s: "blob", c: "sand", x: 600, y: 40, w: 700, drift: 50, spin: 8 },
-          { s: "star", x: 525, y: 85, w: 70, r: 8, drift: 90, spin: 14, lg: true },
-          { s: "dots", c: "flame", x: 40, y: 90, w: 100, b: true, drift: 60, lg: true },
+          { s: "blob", c: "peach", x: 40, y: 60, w: 560, drift: 50, spin: 10 },
+          { s: "star", side: "left", x: 10, y: 470, w: 58, r: -8, drift: 90, spin: 14, lg: true },
+          { s: "key", side: "right", x: 1262, y: 470, w: 60, r: 30, drift: 80, spin: 12, lg: true },
         ]}
       >
-        <At x={85} y={150} w={500} className="ak-stack">
-          <span data-reveal="rise" data-at="0">
-            <Tag>Canal de cortes</Tag>
-          </span>
-          <h2 className="ak-display" data-reveal="lines" data-at="0.05">
-            <Line>Cortes do</Line> <Line>canal</Line>
-          </h2>
-          <p className="ak-lead" data-reveal="rise" data-at="0.25">
-            Os melhores momentos, em vídeos curtos.
+        <h2 className="ak-sr">Quadros especiais do podcast</h2>
+        <At x={72} y={184} w={304} className="ak-stack ak-duo-side">
+          <h3 className="ak-display" data-reveal="lines" data-at="0.15">
+            <Line>Em poucas</Line> <Line>palavras</Line>
+          </h3>
+          <p className="ak-lead" data-reveal="rise" data-at="0.35">
+            Perguntas rápidas, respostas sem filtro e bom humor.
           </p>
-          <p className="ak-copy" data-reveal="rise" data-at="0.35">
-            Trechos rápidos das entrevistas. Os episódios completos ficam na TV Akedah, aqui no site.
-          </p>
-          <span data-reveal="rise" data-at="0.45">
-            <Button href={CUTS_CHANNEL} tone="brown">
-              Ir para o canal de cortes <ArrowUpRight aria-hidden="true" />
+          <span data-reveal="rise" data-at="0.5">
+            <Button href={WORDS_PLAYLIST} tone="brown">
+              Assistir ao quadro <ArrowUpRight aria-hidden="true" />
             </Button>
           </span>
         </At>
-        <ClipFan x={610} y={96} cards={CUT_CARDS} label="Canal de cortes" linkLabel="Assistir no canal de cortes" />
+        <At x={376} y={112} w={590} className="ak-duo-art" data-depth="0.08">
+          <Stage art="dois-quadros" at={0.6} />
+          <Art
+            name="dois-quadros"
+            alt="O apresentador do Akedah Podcast com um cronômetro em uma mão e uma tesoura cortando um rolo de filme na outra"
+            data-reveal="art"
+            data-at="0.2"
+          />
+        </At>
+        <At x={990} y={184} w={290} className="ak-stack ak-duo-side ak-duo-side--cuts">
+          <h3 className="ak-display" data-reveal="lines" data-at="0.25">
+            <Line>Cortes</Line> <Line>do canal</Line>
+          </h3>
+          <p className="ak-lead" data-reveal="rise" data-at="0.45">
+            Os melhores momentos das entrevistas, em vídeos curtos.
+          </p>
+          <span data-reveal="rise" data-at="0.6">
+            <Button href={CUTS_CHANNEL}>
+              Ver os cortes <ArrowUpRight aria-hidden="true" />
+            </Button>
+          </span>
+        </At>
       </Section>
 
       {/* Bastidores: brought back on 2026-12-17, as it was before the 14/12 review */}
@@ -501,7 +470,7 @@ export default function Podcast() {
             </div>
           </div>
           <div className="ak-marquee-row" data-reveal="rise" data-at="0.35">
-            <SponsorMarquee bare />
+            <SponsorMarquee />
             <Button href="/podcast/patrocinadores#seja-patrocinador">
               Seja um patrocinador <ArrowRight aria-hidden="true" />
             </Button>

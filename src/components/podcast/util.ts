@@ -29,13 +29,6 @@ export const FEATURED = {
   /** Snapshot shown until VITE_YOUTUBE_API_KEY is set (06/12/2026). */
   fallbackStats: { subscribers: 446, likes: 20, views: 284 },
 };
-/** "Em Poucas Palavras" cuts shown as cards. */
-export const CUTS = [
-  { videoId: "QOE1teMp1yk", guest: "Paulo Dias" },
-  { videoId: "g8PxbswrxFw", guest: "Gisele e Johnny Ramos" },
-  { videoId: "LhZzP474kWg", guest: "Saulo Moura" },
-];
-
 export const ytThumb = (id: string, size: "maxresdefault" | "hqdefault" = "maxresdefault") =>
   `https://i.ytimg.com/vi/${id}/${size}.jpg`;
 /**
@@ -44,7 +37,6 @@ export const ytThumb = (id: string, size: "maxresdefault" | "hqdefault" = "maxre
  * without the channel's old blue artwork.
  */
 export const ytFrame = (id: string, n: 1 | 2 | 3 = 2) => `https://i.ytimg.com/vi/${id}/maxres${n}.jpg`;
-export const ytWatch = (id: string) => `https://www.youtube.com/watch?v=${id}`;
 
 /** The channel's live stream, played inside the site's player. */
 export const LIVE_EMBED = `https://www.youtube.com/embed/live_stream?channel=${PODCAST_CHANNEL.id}&autoplay=1`;
@@ -97,6 +89,18 @@ export const ART_SIZE: Record<string, [number, number, string]> = {
   "hosts-words": [1800, 1127, "webp"],
   "hosts-sponsors": [1800, 1291, "webp"],
   "hosts-contact": [1713, 1356, "webp"],
+  "hosts-tchau": [1500, 1095, "webp"],
+  /** Daniel with a stopwatch and a pair of scissors: the two special segments (Flow, 2026-12-18). */
+  "dois-quadros": [1700, 1272, "webp"],
+  /** The empty set, waiting for its guests (Flow, 2026-12-18). */
+  "estudio-set": [1900, 1126, "webp"],
+  /* Sponsor boards and coupons (Flow sheets art-source/podcast-solo/patrocinadores-folha-*.jpg, split by tools/podcast-art/split_sheet.py) */
+  "sponsor-akedah": [640, 700, "webp"],
+  "sponsor-dunamis": [663, 695, "webp"],
+  "sponsor-fecar": [735, 564, "webp"],
+  "sponsor-tabernaculo": [684, 691, "webp"],
+  "sponsor-kiiro": [750, 570, "webp"],
+  cupons: [652, 572, "webp"],
   backstage: [1600, 900, "webp"],
   "logo-cream": [520, 184, "webp"],
   "logo-brown": [520, 184, "webp"],
@@ -113,7 +117,12 @@ function prefersReducedMotion() {
 
 /** Glides to a section with the page's smooth scroll (Lenis) when present. */
 /** Old section addresses still lead to their sections. */
-const ALIASES: Record<string, string> = { destaque: "ao-vivo", calendario: "agenda" };
+const ALIASES: Record<string, string> = {
+  destaque: "ao-vivo",
+  calendario: "agenda",
+  "em-poucas-palavras": "cortes",
+  marcas: "cupons",
+};
 
 export function scrollToId(id: string) {
   const el = document.getElementById(ALIASES[id] ?? id);
