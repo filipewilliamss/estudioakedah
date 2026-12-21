@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -17,6 +17,7 @@ import EditorialQuote from "@/components/EditorialQuote";
 import TestimonialsSection from "@/components/TestimonialsSection";
 import ParticleBackground from "@/components/ParticleBackground";
 import directorPoster from "@/assets/daniel/daniel-hero-empreendedor.png";
+import { usePager, pagerGoTo } from "@/lib/pager";
 
 let hasShownPreloader = false;
 
@@ -28,13 +29,16 @@ const Index = () => {
       location.hash
   );
   const [loading, setLoading] = useState(!skipPreloader);
+  // Trava de rolagem: cada giro do mouse leva à seção seguinte ou à anterior (desktop)
+  const mainRef = useRef<HTMLElement>(null);
+  usePager(mainRef, { sections: ":scope > section", htmlClass: "ak-pages", key: loading });
 
   useEffect(() => {
     if (!loading && location.hash) {
       const id = location.hash.replace('#', '');
       setTimeout(() => {
         const element = document.getElementById(id);
-        if (element) {
+        if (element && !pagerGoTo(element)) {
           element.scrollIntoView({ behavior: "smooth" });
         }
       }, 100);
@@ -83,7 +87,7 @@ const Index = () => {
 
       <div className={`relative z-10 transition-opacity duration-1000 ${loading ? 'opacity-0' : 'opacity-100'}`}>
         {!loading && (
-          <main className="flex flex-col snap-y snap-proximity">
+          <main ref={mainRef} data-pages className="flex flex-col">
             <Navbar />
 
             <section id="inicio" className="snap-start">

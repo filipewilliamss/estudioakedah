@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { 
   Mail, 
@@ -11,6 +11,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ParticleBackground from "@/components/ParticleBackground";
 import { WHATSAPP_URL, AKEDAH_EMAIL } from "@/data/services";
+import { usePager } from "@/lib/pager";
 
 interface ContactChannel {
   name: string;
@@ -102,6 +103,10 @@ const contactChannels: ContactChannel[] = [
 ];
 
 const Contact = () => {
+  // Trava de rolagem: a página é uma tela de contato e o rodapé (desktop)
+  const mainRef = useRef<HTMLElement>(null);
+  usePager(mainRef, { sections: ":scope > section", htmlClass: "ak-pages" });
+
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
@@ -118,139 +123,123 @@ const Contact = () => {
       <div className="relative z-10 flex-1 flex flex-col">
         <Navbar />
         
-        <main className="flex-1 pt-36 md:pt-48 pb-28 px-6">
-          <div className="container-editorial max-w-7xl mx-auto">
-            
-            {/* Header / Hero */}
-            <div className="text-center max-w-4xl mx-auto mb-20 md:mb-28">
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7 }}
-                className="inline-flex items-center gap-3 px-4 py-2 rounded-full border border-white/10 bg-white/[0.03] backdrop-blur-md mb-8"
-              >
-                <span className="w-2 h-2 rounded-full bg-[#C4550A] animate-pulse" />
-                <span className="text-[#C4550A] font-mono text-[11px] md:text-[12px] uppercase tracking-[0.3em] font-bold">
-                  Canais Oficiais
-                </span>
-              </motion.div>
-
-              <motion.h1
-                initial={{ opacity: 0, y: 25 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.1 }}
-                className="font-display text-[42px] sm:text-[60px] md:text-[84px] lg:text-[100px] font-[900] leading-[0.92] tracking-[-0.04em] text-white mb-8"
-              >
-                Fale com a <br className="hidden sm:inline" />
-                <span className="text-[#C4550A] italic font-normal">Akedah.</span>
-              </motion.h1>
-
-              <motion.p
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.2 }}
-                className="text-white/60 text-[16px] sm:text-[19px] md:text-[22px] leading-relaxed max-w-2xl mx-auto font-light"
-              >
-                Conecte-se conosco através de nossas redes sociais ou envie uma mensagem direta pelo canal de sua preferência.
-              </motion.p>
-            </div>
-
-            {/* Channels Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-20">
-              {contactChannels.map((channel, idx) => (
-                <motion.a
-                  key={channel.name}
-                  href={channel.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  initial={{ opacity: 0, y: 30 }}
+        <main ref={mainRef} data-pages className="flex-1">
+          {/* Uma tela: à esquerda a chamada e o atendimento; à direita os 6 canais */}
+          <section className="pt-32 pb-20 lg:py-24 px-6">
+            <div className="container-editorial max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr] gap-14 lg:gap-16 items-center">
+              {/* Chamada */}
+              <div className="text-center lg:text-left">
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: 0.1 + idx * 0.08 }}
-                  className={`group relative flex flex-col justify-between p-8 md:p-10 rounded-[24px] border transition-all duration-500 overflow-hidden ${
-                    channel.highlight 
-                      ? "bg-gradient-to-b from-[#C4550A]/20 via-[#181818] to-[#141414] border-[#C4550A]/40 hover:border-[#C4550A] shadow-[0_10px_30px_rgba(196,85,10,0.15)]"
-                      : "bg-[#141414]/90 hover:bg-[#181818] border-white/10 hover:border-[#C4550A]/60"
-                  }`}
+                  transition={{ duration: 0.7 }}
+                  className="inline-flex items-center gap-3 px-4 py-2 rounded-full border border-white/10 bg-white/[0.03] backdrop-blur-md mb-7"
                 >
-                  {/* Subtle hover gradient glow */}
-                  <div className="absolute inset-0 bg-gradient-to-br from-[#C4550A]/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+                  <span className="w-2 h-2 rounded-full bg-[#C4550A] animate-pulse" />
+                  <span className="text-[#C4550A] font-mono text-[11px] md:text-[12px] uppercase tracking-[0.3em] font-bold">
+                    Canais Oficiais
+                  </span>
+                </motion.div>
 
+                <motion.h1
+                  initial={{ opacity: 0, y: 25 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.8, delay: 0.1 }}
+                  className="font-display text-[42px] sm:text-[60px] lg:text-[76px] xl:text-[88px] font-[900] leading-[0.92] tracking-[-0.04em] text-white mb-6"
+                >
+                  Fale com a <br className="hidden sm:inline" />
+                  <span className="text-[#C4550A] italic font-normal">Akedah.</span>
+                </motion.h1>
+
+                <motion.p
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.8, delay: 0.2 }}
+                  className="text-white/60 text-[16px] sm:text-[18px] leading-relaxed max-w-md mx-auto lg:mx-0 font-light"
+                >
+                  Conecte-se conosco através de nossas redes sociais ou envie uma mensagem direta pelo canal de sua preferência.
+                </motion.p>
+
+                {/* Atendimento e sede */}
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.8, delay: 0.3 }}
+                  className="mt-9 pt-7 border-t border-white/10 flex flex-col sm:flex-row lg:flex-col xl:flex-row items-center lg:items-start gap-5 max-w-md mx-auto lg:mx-0"
+                >
+                  <div className="w-12 h-12 rounded-full bg-white/[0.05] border border-white/10 flex items-center justify-center text-[#C4550A] flex-shrink-0">
+                    <MapPin className="w-5 h-5" />
+                  </div>
                   <div>
-                    {/* Card Top */}
-                    <div className="flex items-center justify-between gap-4 mb-8">
-                      <div className="flex items-center gap-4">
-                        <div className={`w-14 h-14 rounded-2xl flex items-center justify-center transition-transform duration-500 group-hover:scale-110 ${
-                          channel.highlight 
-                            ? "bg-[#C4550A] text-white shadow-lg shadow-[#C4550A]/30" 
-                            : "bg-white/[0.06] text-white/90 group-hover:bg-[#C4550A] group-hover:text-white"
-                        }`}>
-                          <channel.icon className="w-6 h-6" />
+                    <h2 className="font-display text-[18px] font-bold text-white mb-1.5">Atendimento e Sede</h2>
+                    <p className="text-white/50 text-[14px] leading-relaxed">
+                      São Paulo, SP — Atendimento presencial com agendamento prévio ou remoto para empresas de todo o Brasil.
+                    </p>
+                    <p className="mt-3 inline-flex items-center gap-2.5 text-white/45 font-mono text-[11.5px] uppercase tracking-[0.2em]">
+                      <Clock className="w-4 h-4 text-[#C4550A]" />
+                      Seg a Sex · 09h às 18h
+                    </p>
+                  </div>
+                </motion.div>
+              </div>
+
+              {/* Canais */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                {contactChannels.map((channel, idx) => (
+                  <motion.a
+                    key={channel.name}
+                    href={channel.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    initial={{ opacity: 0, y: 30 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.6, delay: 0.1 + idx * 0.07 }}
+                    className={`group relative flex flex-col justify-between p-5 xl:p-6 rounded-[20px] border transition-all duration-500 overflow-hidden hover:-translate-y-0.5 ${
+                      channel.highlight
+                        ? "bg-gradient-to-b from-[#C4550A]/20 via-[#181818] to-[#141414] border-[#C4550A]/40 hover:border-[#C4550A] shadow-[0_10px_30px_rgba(196,85,10,0.15)]"
+                        : "bg-[#141414]/90 hover:bg-[#181818] border-white/10 hover:border-[#C4550A]/60"
+                    }`}
+                  >
+                    <div className="absolute inset-0 bg-gradient-to-br from-[#C4550A]/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+
+                    <div className="relative flex items-center justify-between gap-3">
+                      <div className="flex items-center gap-3.5 min-w-0">
+                        <div
+                          className={`w-11 h-11 shrink-0 rounded-xl flex items-center justify-center transition-transform duration-500 group-hover:scale-105 ${
+                            channel.highlight
+                              ? "bg-[#C4550A] text-white shadow-lg shadow-[#C4550A]/30"
+                              : "bg-white/[0.06] text-white/90 group-hover:bg-[#C4550A] group-hover:text-white"
+                          }`}
+                        >
+                          <channel.icon className="w-5 h-5" />
                         </div>
-                        <div>
-                          <span className="text-[10px] uppercase font-mono tracking-[0.25em] text-white/40 block mb-1">
+                        <div className="min-w-0">
+                          <span className="text-[9.5px] uppercase font-mono tracking-[0.22em] text-white/40 block mb-0.5">
                             {channel.category}
                           </span>
-                          <h2 className="font-display text-[22px] font-bold text-white tracking-tight">
+                          <h2 className="font-display text-[18px] font-bold text-white tracking-tight leading-tight">
                             {channel.name}
                           </h2>
                         </div>
                       </div>
-
-                      <div className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-white/40 group-hover:text-white group-hover:border-[#C4550A] group-hover:bg-[#C4550A]/20 transition-all duration-300">
-                        <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                      </div>
+                      <ArrowUpRight className="w-4 h-4 shrink-0 text-white/40 transition-all duration-300 group-hover:text-[#FF8A3D] group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                     </div>
 
-                    {/* Handle & Description */}
-                    <div className="mb-8">
-                      <p className="font-mono text-[15px] font-semibold text-[#C4550A] mb-3 group-hover:text-[#F07A28] transition-colors">
+                    <div className="relative mt-4">
+                      <p className="font-mono text-[13.5px] font-semibold text-[#C4550A] group-hover:text-[#F07A28] transition-colors truncate">
                         {channel.handle}
                       </p>
-                      <p className="text-white/55 text-[14px] leading-relaxed font-light">
+                      <p className="mt-1.5 text-white/55 text-[13px] leading-snug font-light">
                         {channel.description}
                       </p>
                     </div>
-                  </div>
-
-                  {/* Action Link */}
-                  <div className="pt-4 border-t border-white/[0.08] flex items-center justify-between text-[11px] font-bold uppercase tracking-[0.25em] text-white/70 group-hover:text-white transition-colors">
-                    <span>{channel.actionText}</span>
-                    <span className="text-[#C4550A] opacity-0 group-hover:opacity-100 transition-opacity">→</span>
-                  </div>
-                </motion.a>
-              ))}
+                  </motion.a>
+                ))}
+              </div>
             </div>
-
-            {/* Quick Information Banner */}
-            <motion.div
-              initial={{ opacity: 0, y: 25 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.6 }}
-              className="rounded-[30px] border border-white/10 bg-white/[0.02] p-8 md:p-12 flex flex-col md:flex-row items-center justify-between gap-8 text-center md:text-left"
-            >
-              <div className="flex flex-col md:flex-row items-center gap-6">
-                <div className="w-16 h-16 rounded-full bg-white/[0.05] border border-white/10 flex items-center justify-center text-[#C4550A] flex-shrink-0">
-                  <MapPin className="w-7 h-7" />
-                </div>
-                <div>
-                  <h3 className="font-display text-[20px] font-bold text-white mb-2">
-                    Atendimento e Sede
-                  </h3>
-                  <p className="text-white/50 text-[14px] leading-relaxed max-w-md">
-                    São Paulo, SP — Atendimento presencial com agendamento prévio ou remoto para empresas de todo o Brasil.
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-4 text-white/40 font-mono text-[12px] uppercase tracking-[0.2em]">
-                <Clock className="w-4 h-4 text-[#C4550A]" />
-                <span>Seg a Sex · 09h às 18h</span>
-              </div>
-            </motion.div>
-
-          </div>
+          </section>
         </main>
-        
+
         <Footer />
       </div>
     </div>

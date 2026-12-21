@@ -29,7 +29,7 @@ const diagnosticItems = [
 
 const ServicesSection = () => {
   return (
-    <div className="relative bg-transparent py-20 md:py-28 lg:py-32 overflow-hidden">
+    <div className="relative bg-transparent py-20 md:py-24 lg:py-16 overflow-hidden">
       {/* Texto de fundo sutil */}
       <span
         aria-hidden="true"
@@ -46,7 +46,7 @@ const ServicesSection = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-          className="flex flex-col items-center text-center mb-12 md:mb-16"
+          className="flex flex-col items-center text-center mb-12 md:mb-12"
         >
           <div className="flex items-center justify-center gap-4 mb-5">
             <span className="w-8 h-[1px] bg-[#C4550A]/60" />

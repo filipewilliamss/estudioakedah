@@ -22,6 +22,7 @@ import {
 import akedahLogo from "@/assets/akedah-logo.png";
 import { DanielSignature } from "./daniel/DanielBrandSignature";
 import { DanielAnimatedSignature } from "./daniel/DanielAnimatedSignature";
+import { pagerGoTo } from "@/lib/pager";
 
 type NavItem = { label: string; hash?: string; to?: string };
 
@@ -70,7 +71,7 @@ const danielSilvaNavLinks: NavItem[] = [
   { label: "Música", hash: "musica", to: "/daniel-silva#musica" },
   { label: "Empreendedorismo", hash: "empreendedorismo", to: "/daniel-silva#empreendedorismo" },
   { label: "Patrocinadores", hash: "patrocinadores", to: "/daniel-silva#patrocinadores" },
-  { label: "Contato", to: "/contato" },
+  { label: "Contato", hash: "contato", to: "/daniel-silva#contato" },
 ];
 
 const ecosystemProjects = [
@@ -214,13 +215,15 @@ const Navbar = ({ forceBlack = true, isPodcastPage = false, isDanielSilvaPage = 
     if (link.hash) {
       if (isCurrentDanielSilva && isDanielSilvaHome) {
         e.preventDefault();
-        document.getElementById(link.hash)?.scrollIntoView({ behavior: "smooth" });
+        const target = document.getElementById(link.hash);
+        if (target && !pagerGoTo(target)) target.scrollIntoView({ behavior: "smooth" });
       } else if (isCurrentPodcast && isPodcastHome) {
         e.preventDefault();
         document.getElementById(link.hash)?.scrollIntoView({ behavior: "smooth" });
       } else if (!isCurrentDanielSilva && !isCurrentPodcast && isHome) {
         e.preventDefault();
-        document.getElementById(link.hash)?.scrollIntoView({ behavior: "smooth" });
+        const target = document.getElementById(link.hash);
+        if (target && !pagerGoTo(target)) target.scrollIntoView({ behavior: "smooth" });
       }
     }
   };

@@ -53,7 +53,7 @@ const Footer = ({ isPodcastPage, isDanielSilvaPage }: FooterProps) => {
                 <Instagram className="w-4 h-4" />
               </a>
               <a
-                href="https://linkedin.com/"
+                href="https://linkedin.com/company/estudioakedah"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
@@ -198,9 +198,9 @@ const Footer = ({ isPodcastPage, isDanielSilvaPage }: FooterProps) => {
                     </a>
                   </li>
                   <li>
-                    <Link to="/contato" className="text-[13px] text-white/50 hover:text-white transition-colors duration-300">
+                    <a href="/daniel-silva#contato" className="text-[13px] text-white/50 hover:text-white transition-colors duration-300">
                       Contato
-                    </Link>
+                    </a>
                   </li>
                   <li>
                     <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="text-[13px] text-white/50 hover:text-white transition-colors duration-300">
@@ -424,7 +424,7 @@ const Footer = ({ isPodcastPage, isDanielSilvaPage }: FooterProps) => {
                   </li>
                   <li>
                     <a
-                      href="https://linkedin.com/"
+                      href="https://linkedin.com/company/estudioakedah"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-[13px] text-white/50 hover:text-[#C4550A] transition-colors duration-300"

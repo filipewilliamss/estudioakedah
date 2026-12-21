@@ -49,11 +49,11 @@ const steps: MethodStep[] = [
       "Definimos identidade, valores, diferenciais e comunicação para construir uma presença de mercado consistente.",
     objective: "Construir uma marca que seja reconhecida e valorizada.",
     solutions: [
-      { label: "Identidade Visual", to: "/contato" },
-      { label: "Personal Branding", to: "/contato" },
-      { label: "Manual de logo marca", to: "/contato" },
-      { label: "Apresentações Comerciais", to: "/contato" },
-      { label: "Desenvolvimento de sistemas e sites", to: "/contato" },
+      { label: "Identidade Visual", to: "/servicos/identidade-visual" },
+      { label: "Personal Branding", to: "/servicos/personal-branding" },
+      { label: "Manual de logo marca", to: "/servicos/manual-logo-marca" },
+      { label: "Apresentações Comerciais", to: "/servicos/apresentacoes-comerciais" },
+      { label: "Desenvolvimento de sistemas e sites", to: "/servicos/sistemas-e-sites" },
     ],
   },
   {
@@ -77,7 +77,7 @@ const steps: MethodStep[] = [
       "Preparamos o cliente para desenvolver processos próprios, estruturar sua equipe e conquistar independência operacional.",
     objective: "Desenvolver capacidade interna para continuar crescendo.",
     solutions: [
-      { label: "Treinamentos", to: "/servicos/cursos-e-treinamentos" },
+      { label: "Treinamentos", to: "/servicos/treinamentos" },
     ],
   },
 ];
@@ -118,7 +118,7 @@ const ProcessSection = () => {
   const [activeIndex, setActiveIndex] = useState(0);
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
 
-  // Onda de destaque automática percorrendo as 5 etapas em ordem (pausa no hover)
+  // Onda de destaque automática percorrendo as 4 etapas em ordem (pausa no hover)
   useEffect(() => {
     if (hoveredIndex !== null) return;
     const timer = window.setInterval(() => {
@@ -132,7 +132,7 @@ const ProcessSection = () => {
   return (
     <section
       id="processo"
-      className="relative py-24 md:py-32 lg:py-36 bg-transparent border-t border-white/[0.05] overflow-hidden"
+      className="relative py-20 md:py-24 lg:py-16 xl:py-20 bg-transparent border-t border-white/[0.05] overflow-hidden"
     >
       {/* Palavra monumental de fundo */}
       <motion.span
@@ -157,9 +157,9 @@ const ProcessSection = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-          className="flex flex-col items-center text-center mb-14 md:mb-18"
+          className="flex flex-col items-center text-center mb-10 lg:mb-8"
         >
-          <div className="flex items-center justify-center gap-4 mb-5">
+          <div className="flex items-center justify-center gap-4 mb-4">
             <span className="w-8 h-[1px] bg-[#C4550A]/60" />
             <span className="text-[#C4550A] text-[14px] sm:text-[15px] md:text-[16px] font-bold uppercase tracking-[0.4em]">
               Método Akedah
@@ -167,8 +167,8 @@ const ProcessSection = () => {
             <span className="w-8 h-[1px] bg-[#C4550A]/60" />
           </div>
 
-          <h2 className="font-display text-[42px] sm:text-[60px] md:text-[78px] font-[900] text-white leading-[0.9] tracking-extratighter mb-6">
-            Do diagnóstico <br /> à{" "}
+          <h2 className="font-display text-[42px] sm:text-[60px] md:text-[70px] xl:text-[74px] font-[900] text-white leading-[0.9] tracking-extratighter mb-5">
+            Do diagnóstico <br className="xl:hidden" /> à{" "}
             <span className="text-[#C4550A] italic font-normal">autonomia.</span>
           </h2>
 
@@ -178,13 +178,14 @@ const ProcessSection = () => {
             em execução de um plano comercial maior.
           </p>
 
-          <p className="mt-4 text-[11px] sm:text-[12px] uppercase tracking-[0.26em] text-[#C4550A]/80 font-semibold">
-            Passe o mouse sobre cada etapa para explorar as soluções relacionadas
+          <p className="mt-3 text-[11px] sm:text-[12px] uppercase tracking-[0.26em] text-[#C4550A]/80 font-semibold">
+            <span className="hidden lg:inline">Passe o mouse sobre cada etapa para explorar as soluções relacionadas</span>
+            <span className="lg:hidden">Toque em cada etapa para ver as soluções relacionadas</span>
           </p>
         </motion.div>
 
         {/* Trilha de linha do tempo no topo (desktop) alinhada pixel a pixel com o centro dos 4 cards */}
-        <div className="hidden lg:block relative mb-8">
+        <div className="hidden lg:block relative mb-6">
           {/* Rótulos ETAPA 01..04 acima das bolinhas, usando exatamente o mesmo grid dos cards */}
           <div className="grid grid-cols-4 gap-5 lg:gap-6 mb-3.5">
             {steps.map((step, idx) => {
@@ -295,8 +296,9 @@ const ProcessSection = () => {
                   setActiveIndex(idx);
                   setHoveredIndex((prev) => (prev === idx ? null : idx));
                 }}
-                style={{ perspective: "1400px" }}
-                className="relative h-full min-h-[420px] lg:min-h-[430px] cursor-pointer"
+                // No celular cada card tem a altura do próprio verso (a lista de soluções); no desktop, todos iguais
+                style={{ perspective: "1400px", ["--back-h" as string]: `${150 + step.solutions.length * 44}px` }}
+                className="relative h-full min-h-[max(var(--back-h),270px)] lg:min-h-[360px] cursor-pointer"
               >
                 <motion.div
                   animate={{
@@ -394,10 +396,10 @@ const ProcessSection = () => {
                     </div>
 
                     {/* Descrição em destaque alinhada no mesmo eixo horizontal em todos os cards */}
-                    <div className="relative z-10 flex-1 flex flex-col justify-start items-center text-center pt-10 px-1.5">
+                    <div className="relative z-10 flex-1 flex flex-col justify-start items-center text-center pt-7 px-1.5">
                       <span
                         aria-hidden="true"
-                        className={`w-10 h-[2px] rounded-full mb-6 transition-colors duration-500 ${
+                        className={`w-10 h-[2px] rounded-full mb-5 transition-colors duration-500 ${
                           isActive ? "bg-[#C4550A]" : "bg-white/20"
                         }`}
                       />
@@ -433,13 +435,13 @@ const ProcessSection = () => {
                     </div>
 
                     {/* Lista de soluções fixada no topo — todos os botões com a MESMA altura fixa */}
-                    <div className="relative z-10 mt-3.5 flex-1 flex flex-col justify-start gap-1.5">
+                    <div className="relative z-10 mt-3 flex-1 flex flex-col justify-start gap-1.5">
                       {step.solutions.map((sol) => (
                         <Link
                           key={sol.label}
                           to={sol.to}
                           onClick={(e) => e.stopPropagation()}
-                          className="group/sol h-[42px] shrink-0 flex items-center justify-between gap-2 rounded-full bg-white/[0.06] hover:bg-[#C4550A] border border-white/[0.12] hover:border-[#FF9B54] px-3.5 transition-all duration-200 hover:shadow-[0_6px_18px_rgba(196,85,10,0.4)]"
+                          className="group/sol h-[38px] shrink-0 flex items-center justify-between gap-2 rounded-full bg-white/[0.06] hover:bg-[#C4550A] border border-white/[0.12] hover:border-[#FF9B54] px-3.5 transition-all duration-200 hover:shadow-[0_6px_18px_rgba(196,85,10,0.4)]"
                         >
                           <span className="flex items-center gap-2 min-w-0">
                             <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF8A3D] group-hover/sol:bg-white transition-colors" />

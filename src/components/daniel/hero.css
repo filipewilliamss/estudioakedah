@@ -1,0 +1,31 @@
+/* Hero do Daniel Silva. A foto larga (16:9) cobre a tela no desktop; numa tela
+   mais larga que 16:9 ela seria cortada em cima e embaixo e o Daniel voltaria a
+   ficar grande. Nessas telas a foto aparece inteira, encostada à direita, e uma
+   cópia desfocada da mesma foto preenche a sobra da esquerda (atrás do texto). */
+.ds-hero-fill {
+  display: none;
+}
+@media (min-width: 768px) and (min-aspect-ratio: 16/9) {
+  .ds-hero-fill {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: blur(26px) brightness(0.92);
+    transform: scale(1.12);
+  }
+  .ds-hero-photo {
+    position: relative;
+    object-fit: contain !important;
+    object-position: right center !important;
+    /* a borda esquerda da foto (100% - 16/9 da altura) entra suave */
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      transparent calc(100% - 177.78vh),
+      #000 calc(100% - 177.78vh + 16vh)
+    );
+    mask-image: linear-gradient(90deg, transparent calc(100% - 177.78vh), #000 calc(100% - 177.78vh + 16vh));
+  }
+}

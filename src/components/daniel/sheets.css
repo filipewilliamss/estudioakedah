@@ -1,0 +1,37 @@
+/* Pranchetas do site Daniel Silva (sheets.ts / lib/pager.ts): no desktop cada seção é uma
+   folha presa no topo; a próxima sobe por cima, com as quinas arredondadas,
+   e a de baixo escurece e recua um pouco enquanto é coberta (--cover). */
+@media (min-width: 1024px) and (min-height: 600px) {
+  html.ds-sheets #ds-main > .ds-sheet {
+    position: sticky;
+    top: 0;
+    height: var(--pg-vh, 100vh);
+    min-height: 0;
+  }
+  html.ds-sheets #ds-main > .ds-sheet + .ds-sheet {
+    border-radius: 30px 30px 0 0;
+    box-shadow: 0 -22px 46px -22px rgba(2, 7, 20, 0.85);
+  }
+  /* o conteúdo da folha coberta recua um pouco */
+  html.ds-sheets #ds-main > .ds-sheet > * {
+    translate: 0 calc(var(--cover, 0) * -56px);
+  }
+  /* a sombra que a folha de cima joga na de baixo */
+  html.ds-sheets #ds-main > .ds-sheet::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 70;
+    background: #020714;
+    opacity: calc(var(--cover, 0) * 0.55);
+    pointer-events: none;
+  }
+  /* folhas que ninguém vê não são desenhadas (opacidade, e não visibility,
+     para continuarem alcançáveis pelo Tab e por leitores de tela) */
+  html.ds-sheets #ds-main > .ds-sheet[data-undrawn] {
+    opacity: 0;
+  }
+  html.ds-sheets #ds-main > .ds-sheet[data-undrawn] * {
+    will-change: auto !important;
+  }
+}

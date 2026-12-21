@@ -1,12 +1,13 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
-import { motion, useScroll, useTransform, useSpring } from "framer-motion";
+import { motion } from "framer-motion";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
 import ParticleBackground from "@/components/ParticleBackground";
 import founderPicture from "@/assets/daniel/daniel-hero-empreendedor.png";
 import studioBannerImg from "@/assets/akedah-podcast-studio.jpg";
+import { usePager, pagerGoTo } from "@/lib/pager";
 
 // Marcos da Linha do Tempo Akedah
 const timelineSteps = [
@@ -37,68 +38,127 @@ const timelineSteps = [
   },
 ];
 
-const TimelineStep = ({ step, idx }: { step: typeof timelineSteps[0]; idx: number }) => {
-  const containerRef = useRef<HTMLDivElement>(null);
+/**
+ * Linha do tempo na horizontal, no mesmo desenho do Método da home:
+ * trilha com bolinhas em cima e um card por marco embaixo. O destaque passa
+ * sozinho de marco em marco e para no que estiver sob o mouse.
+ */
+const HorizontalTimeline = () => {
+  const [active, setActive] = useState(0);
+  const [hovered, setHovered] = useState<number | null>(null);
+  const focus = hovered ?? active;
+  const last = timelineSteps.length - 1;
 
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start end", "end start"],
+  useEffect(() => {
+    if (hovered !== null) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = window.setInterval(() => setActive((i) => (i + 1) % timelineSteps.length), 2600);
+    return () => window.clearInterval(timer);
+  }, [hovered]);
+
+  const hold = (i: number) => ({
+    onMouseEnter: () => { setActive(i); setHovered(i); },
+    onMouseLeave: () => setHovered(null),
+    onFocus: () => { setActive(i); setHovered(i); },
+    onBlur: () => setHovered(null),
   });
 
-  const numberTranslateY = useTransform(scrollYProgress, [0, 1], [150, -150]);
-  const smoothNumberY = useSpring(numberTranslateY, { stiffness: 50, damping: 20 });
-
-  const contentTranslateY = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [60, 0, 0, -60]);
-  const contentOpacity = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [0, 1, 1, 0]);
-  const smoothContentY = useSpring(contentTranslateY, { stiffness: 60, damping: 25 });
-
   return (
-    <div ref={containerRef} className="relative py-20 md:py-32">
-      <motion.div
-        style={{
-          opacity: contentOpacity,
-          y: smoothContentY,
-        }}
-        className={`relative flex flex-col md:flex-row items-center gap-12 md:gap-0 ${
-          idx % 2 === 0 ? "md:flex-row-reverse" : ""
-        }`}
-      >
-        {/* Ponto de conexão */}
-        <div className="absolute left-[16px] md:left-1/2 md:-translate-x-1/2 top-10 w-2.5 h-2.5 bg-[#C4550A] rounded-full z-10 shadow-[0_0_25px_rgba(196,85,10,0.9)]" />
-
-        {/* Número Gigante em Parallax */}
-        <motion.span
-          style={{ y: smoothNumberY }}
-          className={`absolute font-display text-[100px] sm:text-[150px] md:text-[280px] font-[800] text-[#C4550A]/[0.12] md:text-[#C4550A]/[0.15] leading-none pointer-events-none select-none z-0 ${
-            idx % 2 === 0 ? "left-6 md:left-auto md:right-[45%]" : "left-6 md:left-[45%]"
-          }`}
-        >
-          {step.number}
-        </motion.span>
-
-        <div
-          className={`w-full md:w-[45%] relative z-10 px-8 md:px-0 ${
-            idx % 2 === 0 ? "md:text-left" : "md:text-right"
-          }`}
-        >
-          <h3 className="font-display text-[32px] md:text-[48px] font-[800] text-white mb-6 tracking-tighter leading-[0.9]">
-            {step.title}
-          </h3>
-          <p
-            className={`text-white/60 text-[16px] md:text-[18px] leading-relaxed max-w-md ${
-              idx % 2 === 0 ? "" : "md:ml-auto"
-            } font-light tracking-wide`}
-          >
-            {step.description}
-          </p>
+    <div className="relative">
+      {/* Trilha (desktop): linha que acende até o marco em foco */}
+      <div className="hidden lg:block relative mb-6">
+        <div className="grid grid-cols-5 gap-5 mb-3">
+          {timelineSteps.map((step, i) => (
+            <div key={step.number} className="flex justify-center">
+              <span
+                className={`text-[11px] font-bold uppercase tracking-[0.26em] transition-colors duration-300 ${
+                  i === focus ? "text-[#FF9B54]" : i < focus ? "text-white/75" : "text-white/35"
+                }`}
+              >
+                Marco {step.number}
+              </span>
+            </div>
+          ))}
         </div>
-      </motion.div>
+        <div className="relative">
+          <div className="absolute left-[10%] right-[10%] top-1/2 -translate-y-1/2 h-[2px] rounded-full bg-white/[0.09] overflow-hidden">
+            <motion.div
+              className="h-full bg-gradient-to-r from-[#C4550A]/70 via-[#C4550A] to-[#FF8A3D] shadow-[0_0_16px_rgba(196,85,10,0.85)]"
+              initial={{ width: "0%" }}
+              animate={{ width: `${(focus / last) * 100}%` }}
+              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            />
+          </div>
+          <div className="relative grid grid-cols-5 gap-5">
+            {timelineSteps.map((step, i) => (
+              <div key={step.number} className="flex justify-center">
+                <span
+                  aria-hidden="true"
+                  className={`relative h-4 w-4 rounded-full border-2 transition-all duration-300 ${
+                    i === focus
+                      ? "bg-[#C4550A] border-white scale-125 shadow-[0_0_18px_rgba(196,85,10,0.95)]"
+                      : i < focus
+                        ? "bg-[#C4550A] border-[#C4550A]"
+                        : "bg-[#141414] border-white/25"
+                  }`}
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Marcos: 5 colunas no desktop, lista com linha à esquerda no celular */}
+      <ol className="relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 lg:gap-5">
+        {timelineSteps.map((step, i) => {
+          const on = i === focus;
+          return (
+            <li
+              key={step.number}
+              tabIndex={0}
+              {...hold(i)}
+              className={`relative overflow-hidden rounded-[22px] border p-6 lg:p-5 xl:p-6 text-left outline-none transition-all duration-500 focus-visible:ring-2 focus-visible:ring-[#FF8A3D] ${
+                on
+                  ? "bg-gradient-to-b from-[#1D1511] via-[#151312] to-[#111111] border-[#C4550A]/80 shadow-[0_24px_60px_rgba(196,85,10,0.25)] lg:-translate-y-1.5"
+                  : "bg-[#131313]/95 border-white/[0.1]"
+              }`}
+            >
+              <span
+                aria-hidden="true"
+                className={`pointer-events-none absolute inset-x-0 top-0 h-[3px] origin-left bg-gradient-to-r from-[#C4550A] via-[#FF8A3D] to-[#C4550A] transition-transform duration-500 ${
+                  on ? "scale-x-100" : "scale-x-0"
+                }`}
+              />
+              <span
+                aria-hidden="true"
+                className={`pointer-events-none select-none absolute -right-1 -bottom-5 font-display text-[92px] font-[900] leading-none transition-colors duration-500 ${
+                  on ? "text-[#C4550A]/[0.16]" : "text-white/[0.03]"
+                }`}
+              >
+                {step.number}
+              </span>
+              <span className={`lg:hidden block text-[11px] font-bold uppercase tracking-[0.26em] mb-3 ${on ? "text-[#FF9B54]" : "text-white/45"}`}>
+                Marco {step.number}
+              </span>
+              <h3 className="relative font-display text-[21px] xl:text-[23px] font-[800] text-white leading-[1.05] tracking-[-0.02em] mb-3">
+                {step.title}
+              </h3>
+              <p className="relative text-white/60 text-[14.5px] xl:text-[15px] leading-relaxed font-light">
+                {step.description}
+              </p>
+            </li>
+          );
+        })}
+      </ol>
     </div>
   );
 };
 
 const About = () => {
   const { hash } = useLocation();
+  // Trava de rolagem: cada giro do mouse leva à seção seguinte ou à anterior (desktop)
+  const mainRef = useRef<HTMLElement>(null);
+  usePager(mainRef, { sections: ":scope > section", htmlClass: "ak-pages" });
 
   useEffect(() => {
     if (!hash) return;
@@ -106,6 +166,7 @@ const About = () => {
     const scrollToTarget = () => {
       const el = document.getElementById(id);
       if (!el) return;
+      if (pagerGoTo(el)) return;
       const lenis = (window as any).lenis;
       if (lenis?.scrollTo) {
         lenis.scrollTo(el, { offset: -96, immediate: false });
@@ -132,7 +193,7 @@ const About = () => {
       <Navbar forceBlack={true} />
       <div className="relative z-10">
       
-      <main className="pb-24">
+      <main ref={mainRef} data-pages>
         {/* 1. Hero Section (Centralizado com 3 Pilares) */}
         <section className="relative min-h-[92vh] md:min-h-[calc(100vh-80px)] w-full flex items-center justify-center overflow-hidden bg-transparent pt-28 pb-20">
           {/* Background Image com Gradiente */}
@@ -174,7 +235,7 @@ const About = () => {
         </section>
 
         {/* 2. Descrição da Estrutura do Estúdio (Abaixo do Card) */}
-        <section className="container-editorial py-20 mb-28 border-b border-white/10">
+        <section className="container-editorial py-20">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -224,7 +285,7 @@ const About = () => {
         </section>
 
         {/* 3. Significado de Akedah */}
-        <section className="py-24 mb-20 border-t border-white/[0.05]">
+        <section className="py-20 border-t border-white/[0.05]">
           <div className="container-editorial">
             <div className="max-w-3xl mx-auto text-center">
               <h2 className="font-display text-4xl md:text-6xl font-bold mb-8">O que significa <span className="text-[#C4550A]">Akedah</span>?</h2>
@@ -235,44 +296,34 @@ const About = () => {
           </div>
         </section>
 
-        {/* 4. Nossa Linha do Tempo (No formato da seção ProcessSection / Método da Home) */}
-        <section id="linha-do-tempo" className="relative py-24 bg-transparent border-t border-white/[0.05] overflow-hidden mb-32">
-
+        {/* 4. Nossa Linha do Tempo, na horizontal como o Método da home */}
+        <section id="linha-do-tempo" className="relative py-20 bg-transparent border-t border-white/[0.05] overflow-hidden">
           <div className="container-editorial relative z-10">
-            <div className="flex flex-col items-center text-center mb-32">
-              <motion.div
-                initial={{ opacity: 0, y: 50 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: false, amount: 0.5 }}
-                transition={{ duration: 1.5, ease: [0.22, 1, 0.36, 1] }}
-              >
-                <span className="inline-block text-[#C4550A] text-[12px] font-bold uppercase tracking-[0.5em] mb-8">
-                  Nossa Linha do Tempo
-                </span>
-                <h2 className="font-display text-[44px] md:text-[84px] font-[900] text-white leading-[0.85] tracking-extratighter mb-8">
-                  Da visão inicial <br /> à <span className="text-[#C4550A] italic font-normal">consolidação.</span>
-                </h2>
-                <p className="text-white/50 text-[16px] md:text-[18px] max-w-2xl mx-auto leading-relaxed">
-                  A trajetória da Akedah construída através de resultados concretos, tecnologia e dedicação comercial.
-                </p>
-              </motion.div>
-            </div>
+            <motion.div
+              initial={{ opacity: 0, y: 28 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.4 }}
+              transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+              className="flex flex-col items-center text-center mb-10 lg:mb-12"
+            >
+              <span className="inline-block text-[#C4550A] text-[12px] font-bold uppercase tracking-[0.5em] mb-5">
+                Nossa Linha do Tempo
+              </span>
+              <h2 className="font-display text-[42px] md:text-[64px] xl:text-[72px] font-[900] text-white leading-[0.9] tracking-extratighter mb-5">
+                Da visão inicial <br className="xl:hidden" /> à <span className="text-[#C4550A] italic font-normal">consolidação.</span>
+              </h2>
+              <p className="text-white/50 text-[16px] md:text-[18px] max-w-2xl mx-auto leading-relaxed">
+                A trajetória da Akedah construída através de resultados concretos, tecnologia e dedicação comercial.
+              </p>
+            </motion.div>
 
-            <div className="relative max-w-6xl mx-auto">
-              {/* Linha vertical conectando as etapas */}
-              <div className="absolute left-[20px] md:left-1/2 md:-translate-x-1/2 top-0 bottom-0 w-[1px] bg-gradient-to-b from-[#C4550A]/60 via-[#C4550A]/20 to-transparent" />
-
-              <div className="space-y-20 md:space-y-0">
-                {timelineSteps.map((step, idx) => (
-                  <TimelineStep key={idx} step={step} idx={idx} />
-                ))}
-              </div>
-            </div>
+            <HorizontalTimeline />
           </div>
         </section>
 
         {/* 5. A Trajetória do Daniel Silva */}
-        <section id="diretor" className="container-editorial grid grid-cols-1 lg:grid-cols-12 gap-16 items-start mb-24 scroll-mt-28">
+        <section id="diretor" className="py-20 border-t border-white/[0.05] scroll-mt-28">
+          <div className="container-editorial grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           <div className="lg:col-span-5">
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
@@ -314,6 +365,7 @@ const About = () => {
                 <p className="text-white/40 text-[11px] uppercase tracking-widest font-bold">Faturamento dos Clientes</p>
               </div>
             </div>
+          </div>
           </div>
         </section>
 

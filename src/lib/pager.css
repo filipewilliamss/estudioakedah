@@ -1,0 +1,13 @@
+/* Trava de rolagem do Estúdio Akedah (pager.ts, modo "flow"): no desktop cada
+   seção ocupa ao menos uma tela, com o conteúdo centralizado na altura. */
+@media (min-width: 1024px) and (min-height: 600px) {
+  html.ak-pages [data-pages] > section {
+    min-height: var(--pg-vh, 100vh);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  html.ak-pages [data-pages] > section > * {
+    width: 100%;
+  }
+}

@@ -4,10 +4,17 @@ import SEO from "@/components/SEO";
 import Navbar from "@/components/Navbar";
 import DanielSignaturePreloader from "@/components/daniel/DanielSignaturePreloader";
 import WhatsAppButton from "@/components/WhatsAppButton";
+import { useDanielSheets } from "@/components/daniel/sheets";
+import "@/components/daniel/hero.css";
 import heroDanielFe from "@/assets/daniel/daniel-hero-fe.png";
 import heroDanielMusica from "@/assets/daniel/daniel-hero-musica.png";
 import heroDanielEmpreendedor from "@/assets/daniel/daniel-hero-empreendedor.png";
 import heroDanielYoutube from "@/assets/daniel/daniel-hero-youtube.jpg";
+// Versões largas da Hero (desktop): Daniel mais afastado, à direita, com o ambiente em volta
+import heroWideFe from "@/assets/daniel/daniel-hero-wide-fe.webp";
+import heroWideMusica from "@/assets/daniel/daniel-hero-wide-musica.webp";
+import heroWideEmpreendedor from "@/assets/daniel/daniel-hero-wide-empreendedor.webp";
+import heroWideYoutube from "@/assets/daniel/daniel-hero-wide-youtube.webp";
 import imgAdvisorySummit from "@/assets/agenda/advisory-summit.jpg";
 import imgConferenciaAnual from "@/assets/agenda/conferencia-anual.jpg";
 import imgMentoriaImersiva from "@/assets/agenda/mentoria-imersiva.jpg";
@@ -21,6 +28,11 @@ import logoFecar from "@/assets/patrocinadores/logo-fecar.png";
 import logoTabernaculo from "@/assets/patrocinadores/logo-tabernaculo.png";
 import logoHorizontalSimbolo from "@/assets/patrocinadores/logo-horizontal-simbolo.png";
 import { WHATSAPP_URL, AKEDAH_EMAIL } from "@/data/services";
+
+// Contato do Daniel: a assessoria atende pelo mesmo WhatsApp, com a mensagem já falando do Daniel
+const DANIEL_WHATSAPP = `${WHATSAPP_URL}?text=${encodeURIComponent(
+  "Olá! Vim pelo site do Daniel Silva e gostaria de falar sobre palestras, mentorias ou eventos.",
+)}`;
 
 // Agenda Pública - 12 Cards divididos em 3 blocos de 4 (layout de cards com thumbnail e identidade visual unificada)
 const agenda12Cards = [
@@ -312,6 +324,7 @@ const heroSlides = [
     btnPrimary: { text: "Conferir Agendas", href: "#agenda" },
     btnSecondary: { text: "Falar no WhatsApp", href: WHATSAPP_URL, external: true },
     image: heroDanielFe,
+    wide: heroWideFe,
     alt: "Daniel Silva - Fé e Liderança",
     imgPos: "object-[center_20%] md:object-[center_15%]",
   },
@@ -324,6 +337,7 @@ const heroSlides = [
     btnPrimary: { text: "Conhecer Música", href: "#musica" },
     btnSecondary: { text: "Falar no WhatsApp", href: WHATSAPP_URL, external: true },
     image: heroDanielMusica,
+    wide: heroWideMusica,
     alt: "Daniel Silva - Sensibilidade Artística e Música",
     imgPos: "object-[center_15%]",
   },
@@ -336,6 +350,7 @@ const heroSlides = [
     btnPrimary: { text: "Conhecer Métodos", href: "#negocios" },
     btnSecondary: { text: "Falar no WhatsApp", href: WHATSAPP_URL, external: true },
     image: heroDanielEmpreendedor,
+    wide: heroWideEmpreendedor,
     alt: "Daniel Silva - Empreendedorismo & Negócios",
     imgPos: "object-[center_20%]",
   },
@@ -348,6 +363,7 @@ const heroSlides = [
     btnPrimary: { text: "Assistir no YouTube", href: "https://www.youtube.com/@EstudioAkedah", external: true },
     btnSecondary: { text: "Falar no WhatsApp", href: WHATSAPP_URL, external: true },
     image: heroDanielYoutube,
+    wide: heroWideYoutube,
     alt: "Daniel Silva no YouTube - Estúdio Akedah",
     imgPos: "object-[center_20%]",
   },
@@ -382,6 +398,9 @@ const DanielSilva = () => {
   const isHoveredHeroRef = useRef(false);
   const [[activeBlock, direction], setPage] = useState([0, 1]);
   const isHoveredCardRef = useRef(false);
+  // Pranchetas: uma rolagem leva à próxima seção, que sobe por cima da anterior (desktop)
+  const mainRef = useRef<HTMLElement>(null);
+  useDanielSheets(mainRef);
 
   // Pré-carregamento imediato das 4 imagens da Hero para evitar atrasos ou pop-in
   useEffect(() => {
@@ -427,24 +446,6 @@ const DanielSilva = () => {
     return () => clearInterval(heroTimer);
   }, [heroSlide]);
 
-  // Habilitar visualização de prancheta com scroll-snap apenas em telas desktop (>= 768px)
-  useEffect(() => {
-    const handleResize = () => {
-      if (window.innerWidth >= 768) {
-        document.documentElement.classList.add("snap-y", "snap-proximity", "scroll-smooth");
-      } else {
-        document.documentElement.classList.remove("snap-y", "snap-proximity");
-        document.documentElement.classList.add("scroll-smooth");
-      }
-    };
-    handleResize();
-    window.addEventListener("resize", handleResize);
-    return () => {
-      document.documentElement.classList.remove("snap-y", "snap-proximity", "scroll-smooth");
-      window.removeEventListener("resize", handleResize);
-    };
-  }, []);
-
   const schema = {
     "@context": "https://schema.org",
     "@type": "Person",
@@ -467,53 +468,68 @@ const DanielSilva = () => {
       />
       <Navbar isDanielSilvaPage={true} />
 
-      <main className="relative z-10">
+      <main id="ds-main" ref={mainRef} className="relative z-10">
         {/* ========================================================================= */}
         {/* 1. HERO SECTION (CAROUSEL COM 4 CARDS E SLIDE AUTOMÁTICO A CADA 5S)       */}
         {/* ========================================================================= */}
         <section 
           id="hero"
-          className="relative min-h-[100dvh] md:h-screen w-full flex flex-col justify-end md:justify-center md:items-center overflow-hidden bg-[#07132B] md:snap-start md:snap-always"
+          className="ds-sheet relative min-h-[100dvh] md:h-screen w-full flex flex-col justify-end md:justify-center md:items-center overflow-hidden bg-[#07132B]"
           onMouseEnter={() => { isHoveredHeroRef.current = true; }}
           onMouseLeave={() => { isHoveredHeroRef.current = false; }}
         >
           {/* Layer 1: Background Images Stack persistente com Cross-fade suave entre os slides */}
           <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+            {/*
+              Fotos com cross-fade. Desktop: versão larga, com o Daniel mais afastado e à
+              direita, ocupando a tela toda (sem o zoom da foto em pé). Celular: a foto em pé,
+              inteira no alto da tela.
+            */}
             {heroSlides.map((slide, idx) => {
               const isActive = heroSlide === idx;
               return (
                 <div
                   key={slide.id}
-                  className={`absolute inset-0 md:inset-auto md:right-0 md:top-0 md:bottom-0 w-full sm:w-[85%] md:w-[70%] lg:w-[58%] xl:w-[55%] h-full flex items-start md:items-center justify-center md:justify-end mask-feather-mobile-bottom mask-feather-right transition-opacity duration-1000 ease-in-out ${
-                    isActive ? "opacity-100" : "opacity-0 pointer-events-none"
+                  className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
+                    isActive ? "opacity-100" : "opacity-0"
                   }`}
                   aria-hidden={!isActive}
                 >
-                  <img 
-                    src={slide.image} 
-                    alt={slide.alt} 
-                    loading="eager"
-                    decoding="async"
-                    fetchPriority={idx === 0 ? "high" : "auto"}
-                    className={`w-full h-full object-cover object-[center_10%] md:object-cover ${slide.imgPos} filter contrast-[1.08] brightness-[1.03] transition-transform duration-1000 ease-out ${
-                      isActive ? "scale-100" : "scale-105"
-                    }`}
-                  />
+                  {/* telas mais largas que 16:9: a mesma foto, desfocada, preenche a esquerda (hero.css) */}
+                  <img src={slide.wide} alt="" loading="lazy" decoding="async" className="ds-hero-fill" />
+                  <picture>
+                    <source media="(min-width: 768px)" srcSet={slide.wide} />
+                    <img
+                      src={slide.image}
+                      alt={slide.alt}
+                      loading="eager"
+                      decoding="async"
+                      fetchPriority={idx === 0 ? "high" : "auto"}
+                      className={`ds-hero-photo absolute inset-0 w-full h-full object-cover object-top md:object-[64%_center] transition-transform duration-[1600ms] ease-out ${
+                        isActive ? "scale-100" : "scale-[1.04]"
+                      }`}
+                    />
+                  </picture>
                 </div>
               );
             })}
 
-            {/* Overlay sutil em desktop */}
-            <div className="hidden md:block absolute inset-0 bg-[#07132B]/50 sm:bg-[#07132B]/20 md:bg-transparent z-10 pointer-events-none" />
-
-            {/* Degradê Azul Marinho: no mobile sobe suavemente; no desktop vem da esquerda */}
-            <div className="absolute inset-0 bg-gradient-to-t from-[#07132B] from-45% via-[#07132B]/90 via-70% to-transparent md:bg-gradient-to-r md:from-[#07132B] md:from-20% md:sm:from-28% md:from-35% md:via-[#07132B]/60 md:via-45% md:to-transparent md:to-58% z-10 pointer-events-none" />
-
-            {/* Degradês verticais suaves exclusivos para desktop */}
-            <div className="hidden md:block absolute inset-0 bg-gradient-to-t from-[#07132B] via-transparent via-65% to-[#07132B]/30 z-10 pointer-events-none" />
-
-            {/* Glow azul sutil */}
-            <div className="absolute top-1/4 right-1/4 w-[500px] h-[500px] bg-blue-600/10 blur-3xl pointer-events-none z-10" />
+            {/* Celular: o azul fica só embaixo, atrás do texto; o alto da foto fica limpo */}
+            <div
+              className="md:hidden absolute inset-0 z-10"
+              style={{
+                background:
+                  "linear-gradient(to top, #07132B 0%, #07132B 32%, rgba(7,19,43,0.78) 48%, rgba(7,19,43,0) 68%)",
+              }}
+            />
+            {/* Desktop: azul mais suave (opacidade mais baixa), só do lado do texto */}
+            <div
+              className="hidden md:block absolute inset-0 z-10"
+              style={{
+                background:
+                  "linear-gradient(90deg, rgba(7,19,43,0.84) 0%, rgba(7,19,43,0.66) 30%, rgba(7,19,43,0.24) 52%, rgba(7,19,43,0) 68%), linear-gradient(to top, rgba(7,19,43,0.5) 0%, rgba(7,19,43,0) 26%), linear-gradient(to bottom, rgba(7,19,43,0.42) 0%, rgba(7,19,43,0) 18%)",
+              }}
+            />
           </div>
 
           {/* Layer 2: Conteúdo Editorial à esquerda com AnimatePresence */}
@@ -586,7 +602,7 @@ const DanielSilva = () => {
         {/* ========================================================================= */}
         <section
           id="agenda"
-          className="w-full min-h-[100dvh] md:h-screen flex flex-col justify-center bg-white text-[#07132B] relative overflow-hidden select-none md:snap-start md:snap-always border-b border-[#07132B]/10"
+          className="ds-sheet w-full min-h-[100dvh] md:h-screen flex flex-col justify-center bg-white text-[#07132B] relative overflow-hidden select-none border-b border-[#07132B]/10"
         >
           {/* Área Principal da Agenda */}
           <div className="max-w-7xl mx-auto px-5 sm:px-10 lg:px-16 w-full flex flex-col justify-center pt-24 sm:pt-28 md:pt-28 lg:pt-16 pb-6 sm:py-10 lg:py-12">
@@ -756,7 +772,7 @@ const DanielSilva = () => {
         {/* ========================================================================= */}
         <section
           id="fe"
-          className="relative min-h-[100dvh] md:h-screen w-full flex flex-col justify-between md:justify-center md:items-center overflow-hidden bg-[#07132B] md:snap-start md:snap-always border-t border-white/[0.08]"
+          className="ds-sheet relative min-h-[100dvh] md:h-screen w-full flex flex-col justify-between md:justify-center md:items-center overflow-hidden bg-[#07132B] border-t border-white/[0.08]"
         >
           <span id="fundamentos" className="sr-only" />
 
@@ -832,7 +848,7 @@ const DanielSilva = () => {
         {/* ========================================================================= */}
         <section
           id="musica"
-          className="relative min-h-[100dvh] md:h-screen w-full flex flex-col justify-between md:justify-center md:items-center overflow-hidden bg-white text-[#07132B] md:snap-start md:snap-always border-t border-[#07132B]/10"
+          className="ds-sheet relative min-h-[100dvh] md:h-screen w-full flex flex-col justify-between md:justify-center md:items-center overflow-hidden bg-white text-[#07132B] border-t border-[#07132B]/10"
         >
           {/* Versão Desktop: Imagem cobrindo o lado DIREITO com máscara feathered */}
           <div 
@@ -903,7 +919,7 @@ const DanielSilva = () => {
         {/* ========================================================================= */}
         <section
           id="empreendedorismo"
-          className="relative min-h-[100dvh] md:h-screen w-full flex flex-col justify-between md:justify-center md:items-center overflow-hidden bg-[#07132B] md:snap-start md:snap-always border-t border-white/[0.08]"
+          className="ds-sheet relative min-h-[100dvh] md:h-screen w-full flex flex-col justify-between md:justify-center md:items-center overflow-hidden bg-[#07132B] border-t border-white/[0.08]"
         >
           <span id="negocios" className="sr-only" />
 
@@ -979,7 +995,7 @@ const DanielSilva = () => {
         {/* ========================================================================= */}
         <section 
           id="patrocinadores" 
-          className="min-h-[100dvh] md:h-screen w-full flex flex-col justify-center items-center py-12 sm:py-16 md:py-14 px-6 sm:px-10 lg:px-16 border-t border-white/10 relative overflow-hidden bg-[#07132B] md:snap-start md:snap-always"
+          className="ds-sheet min-h-[100dvh] md:h-screen w-full flex flex-col justify-center items-center py-12 sm:py-16 md:py-14 px-6 sm:px-10 lg:px-16 border-t border-white/10 relative overflow-hidden bg-[#07132B]"
         >
           {/* Glow sutil */}
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[750px] h-[450px] bg-blue-600/10 blur-[140px] pointer-events-none" />
@@ -1060,53 +1076,79 @@ const DanielSilva = () => {
         </section>
 
         {/* ========================================================================= */}
-        {/* 7. REDES SOCIAIS — [ DISTRIBUIÇÃO // CANAIS OFICIAIS ] (EDITORIAL DESIGN) */}
+        {/* 7. CONTATO + REDES (o "Contato" do menu chega aqui, no site do Daniel)    */}
         {/* ========================================================================= */}
-        <section 
-          id="redes" 
-          className="min-h-[100dvh] md:h-screen w-full flex flex-col justify-between items-center pt-20 sm:pt-20 pb-8 sm:pb-8 px-6 sm:px-10 lg:px-16 border-t border-[#07132B]/10 relative overflow-hidden bg-white text-[#07132B] md:snap-start md:snap-always"
+        <section
+          id="contato"
+          className="ds-sheet min-h-[100dvh] md:h-screen w-full flex flex-col justify-between items-center pt-24 pb-8 px-6 sm:px-10 lg:px-16 border-t border-[#07132B]/10 relative overflow-hidden bg-white text-[#07132B]"
         >
+          <span id="redes" className="sr-only" />
           <span id="distribuicao" className="sr-only" />
           <div className="absolute bottom-10 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-blue-600/[0.04] blur-[140px] pointer-events-none" />
 
-          {/* Conteúdo Central */}
           <div className="max-w-6xl w-full mx-auto relative z-10 flex-1 flex flex-col justify-center my-auto">
-            {/* Header da Seção Centralizado */}
-            <div className="text-center mb-6 sm:mb-8 md:mb-10 max-w-2xl mx-auto">
-              <span className="inline-block px-3.5 py-1 rounded-full bg-[#07132B] text-white text-[10px] sm:text-[11px] font-mono font-bold uppercase tracking-[0.25em] mb-3 shadow-sm">
-                CONEXÕES
-              </span>
-              <h2 className="font-display text-2xl sm:text-4xl md:text-5xl font-black text-[#07132B] tracking-tight uppercase text-center leading-[1.08]">
-                <span className="block">Acompanhe Daniel Silva</span>
-                <span className="font-display italic font-light text-[#07132B]/75 lowercase block">em todos os canais.</span>
-              </h2>
-            </div>
+            <div className="grid grid-cols-1 lg:grid-cols-[1.05fr_1fr] gap-10 lg:gap-14 items-center">
+              {/* Contato direto */}
+              <div className="text-center lg:text-left">
+                <span className="inline-block px-3.5 py-1 rounded-full bg-[#07132B] text-white text-[10px] sm:text-[11px] font-mono font-bold uppercase tracking-[0.25em] mb-3 shadow-sm">
+                  CONTATO
+                </span>
+                <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-black text-[#07132B] tracking-tight uppercase leading-[1.06]">
+                  <span className="block">Fale com a equipe</span>
+                  <span className="font-display italic font-light text-[#07132B]/75 normal-case block">de Daniel Silva.</span>
+                </h2>
+                <p className="mt-4 text-[#07132B]/70 text-sm sm:text-base leading-relaxed max-w-md mx-auto lg:mx-0">
+                  Palestras, mentorias, eventos e parcerias: a assessoria responde pelo WhatsApp ou por e-mail.
+                </p>
+                <div className="mt-6 flex flex-col sm:flex-row gap-3 justify-center lg:justify-start">
+                  <a
+                    href={DANIEL_WHATSAPP}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-[#07132B] text-white hover:bg-[#0B1E45] active:scale-95 font-bold text-[11px] sm:text-xs uppercase tracking-[0.18em] rounded-[12px] transition-all duration-300 shadow-xl"
+                  >
+                    Falar no WhatsApp
+                  </a>
+                  <a
+                    href={`mailto:${AKEDAH_EMAIL}?subject=Contato%20-%20Daniel%20Silva`}
+                    className="inline-flex items-center justify-center gap-2 px-7 py-3.5 border border-[#07132B]/25 text-[#07132B] hover:bg-[#07132B] hover:text-white active:scale-95 font-bold text-[11px] sm:text-xs uppercase tracking-[0.18em] rounded-[12px] transition-all duration-300"
+                  >
+                    Enviar e-mail
+                  </a>
+                </div>
+              </div>
 
-            {/* Grid dos Cards de Redes Sociais (2x2 no mobile para respiro e elegância, 4 cols no desktop) */}
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 lg:gap-5 w-full max-w-5xl mx-auto">
-              {danielSocials.map((p) => (
-                <a
-                  key={p.name}
-                  href={p.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="bg-[#07132B] hover:bg-[#0B1E45] border border-[#07132B] hover:border-[#2563EB] rounded-[16px] p-3.5 sm:p-5 flex flex-col sm:flex-row items-center sm:items-center text-center sm:text-left gap-2.5 sm:gap-4 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl group shadow-md"
-                >
-                  {p.icon}
-                  <div className="flex flex-col justify-center min-w-0">
-                    <h3 className="font-display font-black text-xs sm:text-[15px] text-white tracking-wide uppercase leading-tight">
-                      {p.name}
-                    </h3>
-                    <p className="font-sans text-[11px] sm:text-[13px] text-white/70 font-normal leading-tight mt-0.5 truncate">
-                      {p.subtitle}
-                    </p>
-                  </div>
-                </a>
-              ))}
+              {/* Redes */}
+              <div>
+                <p className="text-[11px] font-mono font-bold uppercase tracking-[0.25em] text-[#07132B]/55 mb-4 text-center lg:text-left">
+                  Acompanhe nos canais
+                </p>
+                <div className="grid grid-cols-2 gap-3 sm:gap-4 w-full">
+                  {danielSocials.map((p) => (
+                    <a
+                      key={p.name}
+                      href={p.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="bg-[#07132B] hover:bg-[#0B1E45] border border-[#07132B] hover:border-[#2563EB] rounded-[16px] p-3.5 sm:p-5 flex flex-col sm:flex-row items-center text-center sm:text-left gap-2.5 sm:gap-4 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl group shadow-md"
+                    >
+                      {p.icon}
+                      <div className="flex flex-col justify-center min-w-0">
+                        <h3 className="font-display font-black text-xs sm:text-[15px] text-white tracking-wide uppercase leading-tight">
+                          {p.name}
+                        </h3>
+                        <p className="font-sans text-[11px] sm:text-[13px] text-white/70 font-normal leading-tight mt-0.5 truncate">
+                          {p.subtitle}
+                        </p>
+                      </div>
+                    </a>
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
 
-          {/* Base Inferior da Página (Exclusiva no rodapé da seção Redes) com afastamento do WhatsApp */}
+          {/* Base Inferior da Página com afastamento do WhatsApp */}
           <div className="w-full max-w-6xl mx-auto pt-6 pb-2 pr-0 sm:pr-20 border-t border-[#07132B]/10 flex flex-col sm:flex-row items-center justify-between gap-2 text-[10px] sm:text-xs font-mono uppercase tracking-[0.16em] sm:tracking-[0.2em] text-[#07132B]/50 relative z-10 text-center sm:text-left select-none">
             <span>© 2026 DANIEL SILVA — TODOS OS DIREITOS RESERVADOS.</span>
             <span>ESTRATEGISTA DE NEGÓCIOS &amp; MENTOR EXECUTIVO</span>

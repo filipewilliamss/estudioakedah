@@ -21,19 +21,19 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { services } from "@/data/services";
-import imgConsultorias from "@/assets/services-bg/consultorias.jpg";
-import imgIdentidadeVisual from "@/assets/services-bg/identidade-visual.jpg";
-import imgPersonalBranding from "@/assets/services-bg/personal-branding.jpg";
-import imgManualMarca from "@/assets/services-bg/manual-logo-marca.jpg";
-import imgApresentacoes from "@/assets/services-bg/apresentacoes-comerciais.jpg";
-import imgSistemasSites from "@/assets/services-bg/sistemas-e-sites.jpg";
-import imgSocialMedia from "@/assets/services-bg/social-media.jpg";
-import imgVideosEmLote from "@/assets/services-bg/videos-em-lote.jpg";
-import imgTrafegoPago from "@/assets/services-bg/trafego-pago.jpg";
-import imgProducaoCursos from "@/assets/services-bg/cursos-e-treinamentos.jpg";
-import imgTreinamentos from "@/assets/services-bg/treinamentos.jpg";
-import imgInfraestrutura from "@/assets/services-bg/locacao-infraestrutura.jpg";
-import imgSonoplastia from "@/assets/services-bg/curso-sonoplastia.jpg";
+import imgConsultorias from "@/assets/services-thumb/consultorias.webp";
+import imgIdentidadeVisual from "@/assets/services-thumb/identidade-visual.webp";
+import imgPersonalBranding from "@/assets/services-thumb/personal-branding.webp";
+import imgManualMarca from "@/assets/services-thumb/manual-logo-marca.webp";
+import imgApresentacoes from "@/assets/services-thumb/apresentacoes-comerciais.webp";
+import imgSistemasSites from "@/assets/services-thumb/sistemas-e-sites.webp";
+import imgSocialMedia from "@/assets/services-thumb/social-media.webp";
+import imgVideosEmLote from "@/assets/services-thumb/videos-em-lote.webp";
+import imgTrafegoPago from "@/assets/services-thumb/trafego-pago.webp";
+import imgProducaoCursos from "@/assets/services-thumb/cursos-e-treinamentos.webp";
+import imgTreinamentos from "@/assets/services-thumb/treinamentos.webp";
+import imgInfraestrutura from "@/assets/services-thumb/locacao-infraestrutura.webp";
+import imgSonoplastia from "@/assets/services-thumb/curso-sonoplastia.webp";
 
 interface CarouselServiceItem {
   id: string;
@@ -199,25 +199,32 @@ const totalServices = allCarouselServices.length;
 const getAt = (index: number) =>
   allCarouselServices[((index % totalServices) + totalServices) % totalServices];
 
+const AUTOPLAY_MS = 4500;
+
 const PortfolioSection = () => {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [isHovered, setIsHovered] = useState(false);
+  // Os cards passam sozinhos o tempo todo (o mouse em cima não pausa mais);
+  // um clique nas setas só reinicia a contagem para não pular logo em seguida.
+  const [manualTick, setManualTick] = useState(0);
 
   const next = () => {
     setActiveIndex((prev) => (prev + 1) % totalServices);
+    setManualTick((n) => n + 1);
   };
 
   const prev = () => {
     setActiveIndex((prev) => (prev - 1 + totalServices) % totalServices);
+    setManualTick((n) => n + 1);
   };
 
   useEffect(() => {
-    if (isHovered) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const timer = window.setInterval(() => {
+      if (document.hidden) return;
       setActiveIndex((prev) => (prev + 1) % totalServices);
-    }, 5000);
+    }, AUTOPLAY_MS);
     return () => window.clearInterval(timer);
-  }, [isHovered]);
+  }, [manualTick]);
 
   const visibleOffsets = [-1, 0, 1] as const;
 
@@ -235,7 +242,7 @@ const PortfolioSection = () => {
       return {
         x: "-62%",
         scale: 0.74,
-        opacity: 0.16,
+        opacity: 0.42,
         rotateY: 16,
         zIndex: 20,
       };
@@ -244,7 +251,7 @@ const PortfolioSection = () => {
       return {
         x: "62%",
         scale: 0.74,
-        opacity: 0.16,
+        opacity: 0.42,
         rotateY: -16,
         zIndex: 20,
       };
@@ -261,7 +268,7 @@ const PortfolioSection = () => {
   return (
     <section
       id="portfolio"
-      className="relative z-20 bg-transparent py-24 md:py-32 lg:py-36 border-t border-white/[0.05] overflow-hidden snap-start"
+      className="relative z-20 bg-transparent py-20 md:py-24 lg:py-20 border-t border-white/[0.05] overflow-hidden snap-start"
     >
       <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-12 relative z-10">
         {/* Cabeçalho padronizado */}
@@ -270,7 +277,7 @@ const PortfolioSection = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-          className="flex flex-col items-center text-center mb-14 md:mb-16"
+          className="flex flex-col items-center text-center mb-10 md:mb-12"
         >
           <div className="flex items-center justify-center gap-4 mb-5">
             <span className="w-8 h-[1px] bg-[#C4550A]/60" />
@@ -296,11 +303,7 @@ const PortfolioSection = () => {
       </div>
 
       {/* Palco Central 3D em largura total para as setas ficarem na mesma distância da borda da Hero */}
-      <div
-        onMouseEnter={() => setIsHovered(true)}
-        onMouseLeave={() => setIsHovered(false)}
-        className="relative w-full z-10"
-      >
+      <div className="relative w-full z-10">
         {/* Setas laterais na mesma distância da borda da tela (left-5 lg:left-10) e centralizadas na altura do card */}
         <button
           type="button"
@@ -322,7 +325,7 @@ const PortfolioSection = () => {
 
         <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-12">
           <div
-            className="relative h-[410px] sm:h-[430px] flex items-center justify-center overflow-visible"
+            className="relative h-[470px] sm:h-[400px] flex items-center justify-center overflow-visible"
             style={{ perspective: "1400px" }}
           >
             <AnimatePresence initial={false}>
@@ -347,8 +350,8 @@ const PortfolioSection = () => {
                       transformStyle: "preserve-3d",
                       zIndex: slot.zIndex,
                     }}
-                    className={`absolute w-full max-w-[780px] ${
-                      !isCenter ? "hidden lg:block hover:!opacity-35 transition-opacity duration-300" : ""
+                    className={`absolute w-full max-w-[860px] ${
+                      !isCenter ? "hidden lg:block hover:!opacity-70 transition-opacity duration-300" : ""
                     }`}
                   >
                     <CoverflowCard
@@ -398,85 +401,76 @@ const CoverflowCard = ({
 }) => {
   const Icon = service.icon;
 
-  const content = (
-    <div
-      className={`group relative w-full min-h-[360px] sm:min-h-[385px] rounded-[30px] p-7 sm:p-10 flex flex-col justify-between items-center text-center overflow-hidden border transition-all duration-500 ${
-        isCenter
-          ? "border-[#C4550A]/85 bg-gradient-to-b from-[#25150D] via-[#151210] to-[#101010] shadow-[0_28px_75px_rgba(196,85,10,0.3)] hover:border-[#FF8A3D]"
-          : "border-white/[0.06] bg-[#141414]/85 blur-[1.5px] hover:blur-0 hover:border-[#C4550A]/40"
-      }`}
-    >
-      {/* Brilho sutil de fundo sem imagem */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_15%,rgba(196,85,10,0.22),transparent_62%)]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0D0D0D]/90 via-[#0D0D0D]/60 to-[#0D0D0D]/40"
-      />
-
-      {/* Barra luminosa superior */}
-      <span
-        aria-hidden="true"
-        className={`pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#C4550A] via-[#FF8A3D] to-[#C4550A] transition-opacity duration-500 ${
-          isCenter ? "opacity-100" : "opacity-0"
-        }`}
-      />
-
-      {/* Topo: Símbolo + Selo da categoria */}
-      <div className="relative z-10 flex flex-col items-center gap-4">
-        <span
-          className={`inline-flex h-14 w-14 items-center justify-center rounded-2xl transition-all duration-500 ${
-            isCenter
-              ? "bg-[#C4550A] text-white shadow-[0_12px_30px_rgba(196,85,10,0.55)] ring-1 ring-white/20 group-hover:scale-105"
-              : "bg-[#C4550A]/20 border border-[#C4550A]/35 text-[#FF8A3D]"
-          }`}
-        >
-          <Icon className="h-6 w-6" strokeWidth={2.1} />
-        </span>
-
-        <span className="inline-flex items-center rounded-full bg-[#C4550A]/20 border border-[#C4550A]/45 px-3.5 py-1 text-[10.5px] font-bold uppercase tracking-[0.24em] text-[#FF9B54]">
-          {service.eyebrow}
-        </span>
-      </div>
-
-      {/* Centro: Título + Descrição */}
-      <div className="relative z-10 my-6 max-w-xl">
-        <h3 className="font-display text-[28px] sm:text-[36px] font-[900] text-white leading-[1.05] tracking-[-0.03em] mb-3.5">
-          {service.name}
-        </h3>
-        <p className="text-white/75 text-[15px] sm:text-[16.5px] leading-relaxed font-light text-balance">
-          {service.tagline}
-        </p>
-      </div>
-
-      {/* Rodapé: link limpo */}
-      <div className="relative z-10 w-full flex flex-col items-center">
-        <span className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.26em] text-[#FF9B54] group-hover:text-white transition-colors">
-          <span>Conhecer solução</span>
-          <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-        </span>
-      </div>
-    </div>
-  );
-
+  // Cards de trás: só a foto, escurecida. Nenhum texto fica atrás do card central.
   if (!isCenter) {
     return (
       <button
         type="button"
         onClick={onSideClick}
         aria-label={`Ver ${service.name}`}
-        className="w-full text-left cursor-pointer focus:outline-none"
+        tabIndex={-1}
+        className="block w-full cursor-pointer focus:outline-none"
       >
-        {content}
+        <div className="relative w-full h-[350px] rounded-[30px] overflow-hidden border border-white/[0.08] bg-[#141414]">
+          {service.image && (
+            <img
+              src={service.image}
+              alt=""
+              loading="lazy"
+              className="absolute inset-0 h-full w-full object-cover grayscale-[35%]"
+            />
+          )}
+          <div aria-hidden="true" className="absolute inset-0 bg-[#0D0D0D]/55" />
+        </div>
       </button>
     );
   }
 
   return (
-    <Link to={service.to} className="block w-full">
-      {content}
+    <Link
+      to={service.to}
+      className="group relative grid w-full grid-rows-[170px_1fr] sm:grid-rows-none sm:grid-cols-[42%_1fr] sm:h-[350px] rounded-[30px] overflow-hidden border border-[#C4550A]/85 bg-gradient-to-b from-[#25150D] via-[#151210] to-[#101010] shadow-[0_28px_75px_rgba(196,85,10,0.3)] hover:border-[#FF8A3D] transition-colors duration-500"
+    >
+      {/* Barra luminosa superior */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 z-20 h-[3px] bg-gradient-to-r from-[#C4550A] via-[#FF8A3D] to-[#C4550A]"
+      />
+
+      {/* Foto da solução */}
+      <div className="relative overflow-hidden bg-[#141414]">
+        {service.image && (
+          <img
+            src={service.image}
+            alt=""
+            className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+          />
+        )}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-t from-[#120d0a]/80 via-transparent to-transparent sm:bg-gradient-to-r sm:from-transparent sm:via-transparent sm:to-[#160f0b]/90"
+        />
+        <span className="absolute left-5 top-5 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#C4550A] text-white shadow-[0_12px_30px_rgba(196,85,10,0.55)] ring-1 ring-white/20">
+          <Icon className="h-5 w-5" strokeWidth={2.1} />
+        </span>
+      </div>
+
+      {/* Texto */}
+      <div className="relative flex flex-col items-start justify-center gap-4 p-6 sm:p-9 lg:p-10 text-left">
+        <span className="inline-flex items-center rounded-full bg-[#C4550A]/20 border border-[#C4550A]/45 px-3.5 py-1 text-[10.5px] font-bold uppercase tracking-[0.24em] text-[#FF9B54]">
+          {service.eyebrow}
+        </span>
+        <h3 className="font-display text-[26px] sm:text-[32px] lg:text-[34px] font-[900] text-white leading-[1.05] tracking-[-0.03em]">
+          {service.name}
+        </h3>
+        <p className="text-white/75 text-[15px] sm:text-[16px] leading-relaxed font-light text-pretty">
+          {service.tagline}
+        </p>
+        <span className="mt-1 inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.26em] text-[#FF9B54] group-hover:text-white transition-colors">
+          <span>Conhecer solução</span>
+          <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+        </span>
+      </div>
     </Link>
   );
 };

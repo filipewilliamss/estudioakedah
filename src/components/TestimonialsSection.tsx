@@ -1,29 +1,45 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import logoTabernaculo from "@/assets/patrocinadores/logo-tabernaculo.png";
-import logoKiiro from "@/assets/patrocinadores/logo-horizontal-simbolo.png";
-import logoConstrumar from "@/assets/construmar-logo.webp";
-import logoTeamLuisa from "@/assets/teamluisa-logo.webp";
-import logoFecar from "@/assets/patrocinadores/logo-fecar.png";
-import logoDunamis from "@/assets/patrocinadores/dunamis.svg";
-import logoTemplo from "@/assets/templo-logo.webp";
+// Logos recortadas rente ao desenho (src/assets/clientes), sem a margem transparente dos arquivos originais
+import logoTabernaculo from "@/assets/clientes/tabernaculo.webp";
+import logoKiiro from "@/assets/clientes/kiiro.webp";
+import logoConstrumar from "@/assets/clientes/construmar.webp";
+import logoTeamLuisa from "@/assets/clientes/teamluisa.webp";
+import logoFecar from "@/assets/clientes/fecar.webp";
+import logoDunamis from "@/assets/clientes/dunamis.svg";
+import logoTemplo from "@/assets/clientes/templo.webp";
 
 interface ClientLogo {
   id: string;
   name: string;
   logo: string;
-  scaleClass: string;
+  /** largura / altura do desenho recortado */
+  ratio: number;
 }
 
 const clientLogos: ClientLogo[] = [
-  { id: "tabernaculo", name: "Tabernáculo da Trindade", logo: logoTabernaculo, scaleClass: "scale-100" },
-  { id: "kiiro", name: "Kiiro Studio", logo: logoKiiro, scaleClass: "scale-[0.92]" },
-  { id: "construmar", name: "Construmar", logo: logoConstrumar, scaleClass: "scale-[2.8]" },
-  { id: "teamluisa", name: "Team Luisa", logo: logoTeamLuisa, scaleClass: "scale-[2.8]" },
-  { id: "fecar", name: "FECAR", logo: logoFecar, scaleClass: "scale-100" },
-  { id: "dunamis", name: "Dunamis", logo: logoDunamis, scaleClass: "scale-[1.75]" },
-  { id: "templo", name: "Templo", logo: logoTemplo, scaleClass: "scale-[3.2]" },
+  { id: "tabernaculo", name: "Tabernáculo da Trindade", logo: logoTabernaculo, ratio: 3.99 },
+  { id: "kiiro", name: "Kiiro Studio", logo: logoKiiro, ratio: 3.11 },
+  { id: "construmar", name: "Construmar", logo: logoConstrumar, ratio: 1.75 },
+  { id: "teamluisa", name: "Team Luisa", logo: logoTeamLuisa, ratio: 3.41 },
+  { id: "fecar", name: "FECAR", logo: logoFecar, ratio: 4.78 },
+  { id: "dunamis", name: "Dunamis", logo: logoDunamis, ratio: 1.06 },
+  { id: "templo", name: "Templo", logo: logoTemplo, ratio: 0.96 },
 ];
+
+/**
+ * Tamanho ótico: todas as logos ocupam a mesma área na tela, então uma marca
+ * comprida fica mais baixa e uma quadrada fica mais alta, e nenhuma parece
+ * maior que as outras. Limites para a marca quadrada não crescer demais.
+ */
+const LOGO_AREA = 8200;
+const logoBox = (ratio: number) => {
+  let h = Math.sqrt(LOGO_AREA / ratio);
+  let w = h * ratio;
+  if (h > 70) { h = 70; w = h * ratio; }
+  if (w > 190) { w = 190; h = w / ratio; }
+  return { w: Math.round(w), h: Math.round(h) };
+};
 
 const testimonialPairs = [
   [
@@ -89,10 +105,10 @@ const TestimonialsSection = () => {
   return (
     <section
       id="depoimentos"
-      className="relative bg-transparent py-24 md:py-32 border-t border-white/[0.05] overflow-hidden"
+      className="relative bg-transparent py-20 md:py-24 lg:py-14 border-t border-white/[0.05] overflow-hidden"
     >
       {/* Cabeçalho centralizado */}
-      <div className="container-editorial relative z-10 text-center mb-12 md:mb-14">
+      <div className="container-editorial relative z-10 text-center mb-8 md:mb-10">
         <div className="flex items-center justify-center gap-4 mb-5">
           <span className="w-8 sm:w-12 h-[1px] bg-gradient-to-r from-transparent to-[#C4550A]" />
           <span className="text-[#C4550A] text-[14px] sm:text-[15px] md:text-[16px] font-bold uppercase tracking-[0.4em]">
@@ -101,7 +117,7 @@ const TestimonialsSection = () => {
           <span className="w-8 sm:w-12 h-[1px] bg-gradient-to-l from-transparent to-[#C4550A]" />
         </div>
 
-        <h2 className="font-display text-[38px] sm:text-[52px] md:text-[68px] font-[900] text-white leading-[0.95] tracking-[-0.04em]">
+        <h2 className="font-display text-[38px] sm:text-[52px] md:text-[60px] xl:text-[64px] font-[900] text-white leading-[0.95] tracking-[-0.04em]">
           Quem confia e{" "}
           <span className="text-[#C4550A] italic font-normal">cresce com a Akedah.</span>
         </h2>
@@ -109,7 +125,7 @@ const TestimonialsSection = () => {
 
       {/* Logos em rolagem infinita contínua (sem barra/fundo, todos visualmente no mesmo tamanho, pausa no hover) */}
       <div
-        className="relative w-full py-8 mb-14 md:mb-16 overflow-hidden"
+        className="relative w-full py-8 mb-10 md:mb-12 overflow-hidden [--logo-s:0.72] sm:[--logo-s:0.88] lg:[--logo-s:1]"
         onMouseEnter={() => setIsMarqueePaused(true)}
         onMouseLeave={() => setIsMarqueePaused(false)}
         style={{
@@ -118,23 +134,32 @@ const TestimonialsSection = () => {
         }}
       >
         <div
-          className="marquee-track flex items-center gap-14 sm:gap-20"
+          className="marquee-track flex items-center gap-12 sm:gap-16 lg:gap-20"
           style={{
             animationPlayState: isMarqueePaused ? "paused" : "running",
           }}
         >
-          {marqueeLogos.map((client, idx) => (
-            <div
-              key={`${client.id}-${idx}`}
-              className="w-[150px] sm:w-[170px] h-[64px] flex items-center justify-center shrink-0 opacity-80 hover:opacity-100 transition-opacity duration-300"
-            >
-              <img
-                src={client.logo}
-                alt={client.name}
-                className={`w-[130px] sm:w-[150px] h-[44px] sm:h-[48px] object-contain brightness-110 ${client.scaleClass}`}
-              />
-            </div>
-          ))}
+          {marqueeLogos.map((client, idx) => {
+            const box = logoBox(client.ratio);
+            return (
+              <div
+                key={`${client.id}-${idx}`}
+                className="h-[72px] flex items-center justify-center shrink-0 opacity-80 hover:opacity-100 transition-opacity duration-300"
+              >
+                <img
+                  src={client.logo}
+                  alt={idx < clientLogos.length ? client.name : ""}
+                  aria-hidden={idx >= clientLogos.length ? true : undefined}
+                  loading="lazy"
+                  style={{
+                    width: `calc(${box.w}px * var(--logo-s))`,
+                    height: `calc(${box.h}px * var(--logo-s))`,
+                  }}
+                  className="object-contain brightness-110"
+                />
+              </div>
+            );
+          })}
         </div>
       </div>
 
