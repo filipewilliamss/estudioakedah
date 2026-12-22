@@ -15,6 +15,10 @@ import heroWideFe from "@/assets/daniel/daniel-hero-wide-fe.webp";
 import heroWideMusica from "@/assets/daniel/daniel-hero-wide-musica.webp";
 import heroWideEmpreendedor from "@/assets/daniel/daniel-hero-wide-empreendedor.webp";
 import heroWideYoutube from "@/assets/daniel/daniel-hero-wide-youtube.webp";
+// Versões largas das seções Fé, Música e Empreendedorismo (Daniel do lado oposto ao texto)
+import secWideFe from "@/assets/daniel/daniel-sec-wide-fe.webp";
+import secWideMusica from "@/assets/daniel/daniel-sec-wide-musica.webp";
+import secWideEmpreendedor from "@/assets/daniel/daniel-sec-wide-empreendedor.webp";
 import imgAdvisorySummit from "@/assets/agenda/advisory-summit.jpg";
 import imgConferenciaAnual from "@/assets/agenda/conferencia-anual.jpg";
 import imgMentoriaImersiva from "@/assets/agenda/mentoria-imersiva.jpg";
@@ -28,6 +32,26 @@ import logoFecar from "@/assets/patrocinadores/logo-fecar.png";
 import logoTabernaculo from "@/assets/patrocinadores/logo-tabernaculo.png";
 import logoHorizontalSimbolo from "@/assets/patrocinadores/logo-horizontal-simbolo.png";
 import { WHATSAPP_URL, AKEDAH_EMAIL } from "@/data/services";
+
+/*
+ * Véu sobre as fotos largas (Hero, Fé e Empreendedorismo em azul; Música em branco):
+ * mais forte do lado do texto e transparente do lado do Daniel. Um nível só para
+ * todas as seções (21/12: a Hero subiu 10 pontos e as seções seguiram o mesmo nível).
+ */
+const VEIL = { edge: 0.94, mid: 0.76, soft: 0.34, bottom: 0.6, top: 0.52, mobile: 0.88 };
+const NAVY = "7,19,43";
+const WHITE = "255,255,255";
+/**
+ * `textSide`: de que lado fica o texto (o véu começa forte desse lado).
+ * `reach`: estica o véu para uma coluna de texto mais larga, sem mudar o nível.
+ */
+const veil = (rgb: string, textSide: "left" | "right", vignette = true, reach = 1) => {
+  const dir = textSide === "left" ? "90deg" : "270deg";
+  const at = (v: number) => `${Math.min(100, v * reach).toFixed(1)}%`;
+  const side = `linear-gradient(${dir}, rgba(${rgb},${VEIL.edge}) 0%, rgba(${rgb},${VEIL.mid}) ${at(30)}, rgba(${rgb},${VEIL.soft}) ${at(52)}, rgba(${rgb},0) ${at(68)})`;
+  if (!vignette) return side;
+  return `${side}, linear-gradient(to top, rgba(${rgb},${VEIL.bottom}) 0%, rgba(${rgb},0) 26%), linear-gradient(to bottom, rgba(${rgb},${VEIL.top}) 0%, rgba(${rgb},0) 18%)`;
+};
 
 // Contato do Daniel: a assessoria atende pelo mesmo WhatsApp, com a mensagem já falando do Daniel
 const DANIEL_WHATSAPP = `${WHATSAPP_URL}?text=${encodeURIComponent(
@@ -519,15 +543,14 @@ const DanielSilva = () => {
               className="md:hidden absolute inset-0 z-10"
               style={{
                 background:
-                  "linear-gradient(to top, #07132B 0%, #07132B 32%, rgba(7,19,43,0.78) 48%, rgba(7,19,43,0) 68%)",
+                  `linear-gradient(to top, #07132B 0%, #07132B 32%, rgba(${NAVY},${VEIL.mobile}) 48%, rgba(${NAVY},0) 68%)`,
               }}
             />
-            {/* Desktop: azul mais suave (opacidade mais baixa), só do lado do texto */}
+            {/* Desktop: véu azul só do lado do texto (nível em VEIL) */}
             <div
               className="hidden md:block absolute inset-0 z-10"
               style={{
-                background:
-                  "linear-gradient(90deg, rgba(7,19,43,0.84) 0%, rgba(7,19,43,0.66) 30%, rgba(7,19,43,0.24) 52%, rgba(7,19,43,0) 68%), linear-gradient(to top, rgba(7,19,43,0.5) 0%, rgba(7,19,43,0) 26%), linear-gradient(to bottom, rgba(7,19,43,0.42) 0%, rgba(7,19,43,0) 18%)",
+                background: veil(NAVY, "left"),
               }}
             />
           </div>
@@ -772,23 +795,29 @@ const DanielSilva = () => {
         {/* ========================================================================= */}
         <section
           id="fe"
-          className="ds-sheet relative min-h-[100dvh] md:h-screen w-full flex flex-col justify-between md:justify-center md:items-center overflow-hidden bg-[#07132B] border-t border-white/[0.08]"
+          className="ds-sheet relative min-h-[100dvh] lg:h-screen w-full flex flex-col justify-between lg:justify-center lg:items-center overflow-hidden bg-[#07132B] border-t border-white/[0.08]"
         >
           <span id="fundamentos" className="sr-only" />
 
-          {/* Versão Desktop: Imagem cobrindo o lado ESQUERDO com máscara feathered */}
-          <div 
-            className="hidden md:block absolute md:left-0 md:top-0 md:bottom-0 w-[55%] lg:w-[58%] xl:w-[55%] h-full pointer-events-none mask-feather-left"
-          >
+          {/*
+            Desktop (lg+): foto larga cobrindo a seção, com o Daniel do lado oposto ao texto e o
+            mesmo véu da Hero (VEIL). Tablet em pé e celular usam a vitrine abaixo. Telas mais largas que 16:9 mostram a foto inteira e uma
+            cópia desfocada preenche o resto (daniel/hero.css).
+          */}
+          <div className="hidden lg:block absolute inset-0 pointer-events-none">
+            <img src={secWideFe} alt="" loading="lazy" decoding="async" className="ds-hero-fill" />
             <img
-              src={imgFundamentos}
+              src={secWideFe}
               alt="Daniel Silva - Fé, Propósito e Liderança"
-              className="w-full h-full object-cover object-[center_15%] filter contrast-[1.08] brightness-[1.03]"
+              loading="lazy"
+              decoding="async"
+              className="ds-hero-photo ds-hero-photo--left absolute inset-0 w-full h-full object-cover"
             />
+            <div className="absolute inset-0" style={{ background: veil(NAVY, "right", true, 1.12) }} />
           </div>
 
           {/* Versão Mobile: Vitrine Fotográfica Dedicada no Topo (100% nítida, sem texto sobre Daniel) */}
-          <div className="md:hidden relative w-full h-[44vh] sm:h-[48vh] overflow-hidden pointer-events-none">
+          <div className="lg:hidden relative w-full h-[44vh] sm:h-[48vh] md:h-[54vh] overflow-hidden pointer-events-none">
             <img
               src={imgFundamentos}
               alt="Daniel Silva - Fé, Propósito e Liderança"
@@ -798,14 +827,8 @@ const DanielSilva = () => {
             <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#07132B] via-[#07132B]/80 to-transparent" />
           </div>
 
-          {/* Overlays exclusivos para Desktop */}
-          <div className="hidden md:block absolute inset-0 bg-[#07132B]/20 md:bg-transparent z-10 pointer-events-none" />
-          <div className="hidden md:block absolute inset-0 bg-gradient-to-l from-[#07132B] from-20% sm:from-28% md:from-35% via-[#07132B]/60 via-45% to-transparent to-58% z-10 pointer-events-none" />
-          <div className="hidden md:block absolute inset-0 bg-gradient-to-t from-[#07132B] via-transparent via-65% to-[#07132B]/30 z-10 pointer-events-none" />
-          <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-blue-600/10 blur-3xl pointer-events-none z-10" />
-
           {/* Canvas Editorial de Conteúdo: Na base com respiro no mobile, à direita no desktop */}
-          <div className="relative z-20 w-full px-6 sm:px-10 md:px-16 lg:px-20 xl:px-28 pt-2 md:pt-20 pb-24 sm:pb-28 md:pb-20 flex justify-start md:justify-end -mt-8 md:mt-0">
+          <div className="relative z-20 w-full px-6 sm:px-10 md:px-16 lg:px-20 xl:px-28 pt-2 lg:pt-20 pb-24 sm:pb-28 lg:pb-20 flex justify-start lg:justify-end -mt-8 lg:mt-0">
             <div className="w-full lg:w-[54%] xl:w-[50%] flex flex-col items-start text-left">
               
               {/* Eyebrow de Categoria Editorial */}
@@ -816,7 +839,7 @@ const DanielSilva = () => {
               </div>
 
               {/* Título com proporção editorial e respiro */}
-              <h2 className="font-display text-2xl xs:text-[28px] sm:text-4xl md:text-[46px] lg:text-[52px] font-black leading-[1.05] tracking-tight uppercase mb-4 text-white">
+              <h2 className="font-display text-2xl xs:text-[28px] sm:text-4xl md:text-[46px] lg:text-[clamp(39px,3.5vw,52px)] font-black leading-[1.05] tracking-tight uppercase mb-4 text-white">
                 <span className="block">Fé, Propósito &amp;</span>
                 <span className="font-display italic font-light text-white/80 lowercase block">valores inegociáveis.</span>
               </h2>
@@ -848,21 +871,27 @@ const DanielSilva = () => {
         {/* ========================================================================= */}
         <section
           id="musica"
-          className="ds-sheet relative min-h-[100dvh] md:h-screen w-full flex flex-col justify-between md:justify-center md:items-center overflow-hidden bg-white text-[#07132B] border-t border-[#07132B]/10"
+          className="ds-sheet relative min-h-[100dvh] lg:h-screen w-full flex flex-col justify-between lg:justify-center lg:items-center overflow-hidden bg-white text-[#07132B] border-t border-[#07132B]/10"
         >
-          {/* Versão Desktop: Imagem cobrindo o lado DIREITO com máscara feathered */}
-          <div 
-            className="hidden md:block absolute md:right-0 md:top-0 md:bottom-0 w-[55%] lg:w-[58%] xl:w-[55%] h-full pointer-events-none mask-feather-musica"
-          >
+          {/*
+            Desktop (lg+): foto larga cobrindo a seção, com o Daniel do lado oposto ao texto e o
+            mesmo véu da Hero (VEIL). Tablet em pé e celular usam a vitrine abaixo. Telas mais largas que 16:9 mostram a foto inteira e uma
+            cópia desfocada preenche o resto (daniel/hero.css).
+          */}
+          <div className="hidden lg:block absolute inset-0 pointer-events-none">
+            <img src={secWideMusica} alt="" loading="lazy" decoding="async" className="ds-hero-fill" />
             <img
-              src={imgMusica}
+              src={secWideMusica}
               alt="Daniel Silva - Expressão Musical e Adoração"
-              className="w-full h-full object-cover object-[center_15%] filter contrast-[1.06] brightness-[1.02]"
+              loading="lazy"
+              decoding="async"
+              className="ds-hero-photo absolute inset-0 w-full h-full object-cover"
             />
+            <div className="absolute inset-0" style={{ background: veil(WHITE, "left", false, 1.12) }} />
           </div>
 
           {/* Versão Mobile: Vitrine Fotográfica Dedicada no Topo (100% nítida e iluminada) */}
-          <div className="md:hidden relative w-full h-[44vh] sm:h-[48vh] overflow-hidden pointer-events-none">
+          <div className="lg:hidden relative w-full h-[44vh] sm:h-[48vh] md:h-[54vh] overflow-hidden pointer-events-none">
             <img
               src={imgMusica}
               alt="Daniel Silva - Expressão Musical e Adoração"
@@ -872,11 +901,8 @@ const DanielSilva = () => {
             <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-white via-white/80 to-transparent" />
           </div>
 
-          {/* Overlays exclusivos para Desktop */}
-          <div className="hidden md:block absolute inset-0 bg-gradient-to-r from-white from-15% sm:from-25% md:from-32% via-white/40 via-38% to-transparent to-46% z-10 pointer-events-none" />
-
           {/* Canvas Editorial de Conteúdo: Na base com respiro no mobile, à esquerda no desktop */}
-          <div className="relative z-20 w-full px-6 sm:px-10 md:px-16 lg:px-20 xl:px-28 pt-2 md:pt-20 pb-24 sm:pb-28 md:pb-20 flex justify-start -mt-8 md:mt-0">
+          <div className="relative z-20 w-full px-6 sm:px-10 md:px-16 lg:px-20 xl:px-28 pt-2 lg:pt-20 pb-24 sm:pb-28 lg:pb-20 flex justify-start -mt-8 lg:mt-0">
             <div className="w-full lg:w-[54%] xl:w-[50%] flex flex-col items-start text-left">
               
               {/* Eyebrow de Categoria Editorial */}
@@ -887,7 +913,7 @@ const DanielSilva = () => {
               </div>
 
               {/* Título com proporção editorial e respiro */}
-              <h2 className="font-display text-2xl xs:text-[28px] sm:text-4xl md:text-[46px] lg:text-[52px] font-black leading-[1.05] tracking-tight uppercase mb-4 text-[#07132B]">
+              <h2 className="font-display text-2xl xs:text-[28px] sm:text-4xl md:text-[46px] lg:text-[clamp(39px,3.5vw,52px)] font-black leading-[1.05] tracking-tight uppercase mb-4 text-[#07132B]">
                 <span className="block">A Música como</span>
                 <span className="font-display italic font-light text-[#07132B]/75 lowercase block">expressão e adoração.</span>
               </h2>
@@ -919,23 +945,29 @@ const DanielSilva = () => {
         {/* ========================================================================= */}
         <section
           id="empreendedorismo"
-          className="ds-sheet relative min-h-[100dvh] md:h-screen w-full flex flex-col justify-between md:justify-center md:items-center overflow-hidden bg-[#07132B] border-t border-white/[0.08]"
+          className="ds-sheet relative min-h-[100dvh] lg:h-screen w-full flex flex-col justify-between lg:justify-center lg:items-center overflow-hidden bg-[#07132B] border-t border-white/[0.08]"
         >
           <span id="negocios" className="sr-only" />
 
-          {/* Versão Desktop: Imagem cobrindo o lado ESQUERDO com máscara feathered */}
-          <div 
-            className="hidden md:block absolute md:left-0 md:top-0 md:bottom-0 w-[55%] lg:w-[58%] xl:w-[55%] h-full pointer-events-none mask-feather-left"
-          >
+          {/*
+            Desktop (lg+): foto larga cobrindo a seção, com o Daniel do lado oposto ao texto e o
+            mesmo véu da Hero (VEIL). Tablet em pé e celular usam a vitrine abaixo. Telas mais largas que 16:9 mostram a foto inteira e uma
+            cópia desfocada preenche o resto (daniel/hero.css).
+          */}
+          <div className="hidden lg:block absolute inset-0 pointer-events-none">
+            <img src={secWideEmpreendedor} alt="" loading="lazy" decoding="async" className="ds-hero-fill" />
             <img
-              src={imgNegocios}
+              src={secWideEmpreendedor}
               alt="Daniel Silva - Empreendedorismo & Estratégia Comercial"
-              className="w-full h-full object-cover object-[center_20%] filter contrast-[1.08] brightness-[1.03]"
+              loading="lazy"
+              decoding="async"
+              className="ds-hero-photo ds-hero-photo--left absolute inset-0 w-full h-full object-cover"
             />
+            <div className="absolute inset-0" style={{ background: veil(NAVY, "right", true, 1.12) }} />
           </div>
 
           {/* Versão Mobile: Vitrine Fotográfica Dedicada no Topo (100% nítida e com livros de fundo nítidos) */}
-          <div className="md:hidden relative w-full h-[44vh] sm:h-[48vh] overflow-hidden pointer-events-none">
+          <div className="lg:hidden relative w-full h-[44vh] sm:h-[48vh] md:h-[54vh] overflow-hidden pointer-events-none">
             <img
               src={imgNegocios}
               alt="Daniel Silva - Empreendedorismo & Estratégia Comercial"
@@ -945,14 +977,8 @@ const DanielSilva = () => {
             <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#07132B] via-[#07132B]/80 to-transparent" />
           </div>
 
-          {/* Overlays exclusivos para Desktop */}
-          <div className="hidden md:block absolute inset-0 bg-[#07132B]/20 md:bg-transparent z-10 pointer-events-none" />
-          <div className="hidden md:block absolute inset-0 bg-gradient-to-l from-[#07132B] from-20% sm:from-28% md:from-35% via-[#07132B]/60 via-45% to-transparent to-58% z-10 pointer-events-none" />
-          <div className="hidden md:block absolute inset-0 bg-gradient-to-t from-[#07132B] via-transparent via-65% to-[#07132B]/30 z-10 pointer-events-none" />
-          <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-blue-600/10 blur-3xl pointer-events-none z-10" />
-
           {/* Canvas Editorial de Conteúdo: Na base com respiro no mobile, à direita no desktop */}
-          <div className="relative z-20 w-full px-6 sm:px-10 md:px-16 lg:px-20 xl:px-28 pt-2 md:pt-20 pb-24 sm:pb-28 md:pb-20 flex justify-start md:justify-end -mt-8 md:mt-0">
+          <div className="relative z-20 w-full px-6 sm:px-10 md:px-16 lg:px-20 xl:px-28 pt-2 lg:pt-20 pb-24 sm:pb-28 lg:pb-20 flex justify-start lg:justify-end -mt-8 lg:mt-0">
             <div className="w-full lg:w-[54%] xl:w-[50%] flex flex-col items-start text-left">
               
               {/* Eyebrow de Categoria Editorial */}
@@ -963,7 +989,7 @@ const DanielSilva = () => {
               </div>
 
               {/* Título com proporção editorial e respiro */}
-              <h2 className="font-display text-2xl xs:text-[28px] sm:text-4xl md:text-[46px] lg:text-[52px] font-black leading-[1.05] tracking-tight uppercase mb-4 text-white">
+              <h2 className="font-display text-2xl xs:text-[28px] sm:text-4xl md:text-[46px] lg:text-[clamp(39px,3.5vw,52px)] font-black leading-[1.05] tracking-tight uppercase mb-4 text-white">
                 <span className="block">Empreendedorismo &amp;</span>
                 <span className="font-display italic font-light text-white/80 lowercase block">estratégia comercial.</span>
               </h2>

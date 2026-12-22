@@ -28,4 +28,15 @@
     );
     mask-image: linear-gradient(90deg, transparent calc(100% - 177.78vh), #000 calc(100% - 177.78vh + 16vh));
   }
+  /* seções com o Daniel à esquerda (Fé, Empreendedorismo): a foto encosta à
+     esquerda e a borda direita dela entra suave */
+  .ds-hero-photo.ds-hero-photo--left {
+    object-position: left center !important;
+    -webkit-mask-image: linear-gradient(
+      270deg,
+      transparent calc(100% - 177.78vh),
+      #000 calc(100% - 177.78vh + 16vh)
+    );
+    mask-image: linear-gradient(270deg, transparent calc(100% - 177.78vh), #000 calc(100% - 177.78vh + 16vh));
+  }
 }
