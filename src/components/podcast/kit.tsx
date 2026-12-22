@@ -11,7 +11,8 @@ import {
   type ReactNode,
 } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
+import { ProjectSwitcherModal } from "@/components/ProjectSwitcher";
 import "@fontsource-variable/schibsted-grotesk";
 import "@fontsource-variable/figtree";
 import { Deco, type Piece } from "./deco";
@@ -279,6 +280,7 @@ function Header() {
   const { pathname } = useLocation();
   const onHome = pathname === "/podcast" || pathname === "/podcast/";
   const [open, setOpen] = useState(false);
+  const [switcherOpen, setSwitcherOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState<string>("");
   const navRef = useRef<HTMLElement>(null);
@@ -411,6 +413,27 @@ function Header() {
             >
               <SocialIcon name="youtube" />
             </a>
+            {/* The same switcher as the other two sites: Estúdio Akedah, Podcast, Daniel Silva. */}
+            <button
+              type="button"
+              className="ak-pill-switch"
+              aria-haspopup="dialog"
+              aria-expanded={switcherOpen}
+              aria-label="Alternar entre Estúdio Akedah, Akedah Podcast e Daniel Silva"
+              title="Alternar entre Estúdio Akedah, Akedah Podcast e Daniel Silva"
+              onClick={() => {
+                setOpen(false);
+                setSwitcherOpen(true);
+              }}
+            >
+              <span className="ak-pill-switch-lines" aria-hidden="true">
+                <i />
+                <i />
+                <i />
+              </span>
+              <span className="ak-pill-switch-label">Podcast</span>
+              <ChevronDown aria-hidden="true" />
+            </button>
             <button
               ref={menuBtn}
               type="button"
@@ -439,6 +462,7 @@ function Header() {
           </a>
         </div>
       </div>
+      <ProjectSwitcherModal open={switcherOpen} onClose={() => setSwitcherOpen(false)} current="podcast" />
     </>
   );
 }
