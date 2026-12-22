@@ -6,15 +6,15 @@ import { WORDMARK_LETTERS, WORDMARK_PLAYS, WORDMARK_VIEWBOX } from "@/components
  * Tela de carregamento do Estúdio Akedah com o logo atual: só a escrita AKEDAH,
  * com os mini players dentro dos "A" (o símbolo grande do player saiu do logo).
  *   1. as letras sobem uma a uma, como se saíssem de uma linha;
- *   2. os mini players surgem nos "A" e dão um "play" (um toque, com brilho);
+ *   2. os mini players surgem nos "A" e dão um "play" (um toque);
  *   3. uma faixa de luz atravessa a escrita;
- *   4. a porcentagem chega a 100% e a tela sai em cortinas.
+ *   4. a barra da base se completa e a tela sai em cortinas.
+ * Sem contagem em porcentagem e sem brilho externo (outer glow).
  */
 const Preloader: React.FC<{ onComplete: () => void }> = ({ onComplete }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const logoRef = useRef<HTMLDivElement>(null);
   const progressBarRef = useRef<HTMLDivElement>(null);
-  const progressPercentRef = useRef<HTMLSpanElement>(null);
   const [blocks, setBlocks] = useState<number[]>([]);
 
   useEffect(() => {
@@ -28,22 +28,17 @@ const Preloader: React.FC<{ onComplete: () => void }> = ({ onComplete }) => {
 
     const ctx = gsap.context(() => {
       const tl = gsap.timeline();
-      const progress = { value: 0 };
-      const showProgress = () => {
-        const current = Math.round(progress.value);
-        if (progressPercentRef.current) progressPercentRef.current.innerText = `${current}%`;
-        if (progressBarRef.current) progressBarRef.current.style.width = `${current}%`;
-      };
+      const bar = progressBarRef.current;
 
       if (reduced) {
         gsap.set(".wm-letter, .wm-play", { opacity: 1 });
-        tl.to(progress, { value: 100, duration: 0.8, ease: "none", onUpdate: showProgress });
+        tl.fromTo(bar, { width: "0%" }, { width: "100%", duration: 0.8, ease: "none" });
         tl.to(".preloader-block", { y: "-100%", duration: 0.01, onComplete }, "+=0.2");
         tl.set(logoRef.current, { opacity: 0 }, "<");
         return;
       }
 
-      tl.to(progress, { value: 100, duration: 2.4, ease: "power2.inOut", onUpdate: showProgress }, 0);
+      tl.fromTo(bar, { width: "0%" }, { width: "100%", duration: 2.4, ease: "power2.inOut" }, 0);
 
       // 1. letras sobem de trás da linha de base, desembaçando
       tl.fromTo(
@@ -67,7 +62,6 @@ const Preloader: React.FC<{ onComplete: () => void }> = ({ onComplete }) => {
         { scale: 1, opacity: 1, duration: 0.5, stagger: 0.12, ease: "back.out(2.4)" },
         0.85,
       );
-      tl.fromTo(".wm-glow", { opacity: 0 }, { opacity: 0.95, duration: 0.35, stagger: 0.12, ease: "power2.out" }, 0.95);
       tl.to(
         ".wm-play",
         {
@@ -80,7 +74,6 @@ const Preloader: React.FC<{ onComplete: () => void }> = ({ onComplete }) => {
         },
         1.45,
       );
-      tl.to(".wm-glow", { opacity: 0.35, duration: 0.6, ease: "sine.inOut" }, 1.75);
 
       // 3. faixa de luz atravessando a escrita
       tl.fromTo(".wm-sheen", { x: -260 }, { x: 1100, duration: 1, ease: "power2.inOut" }, 1.25);
@@ -140,9 +133,6 @@ const Preloader: React.FC<{ onComplete: () => void }> = ({ onComplete }) => {
               <stop offset="50%" stopColor="#FFD9B8" stopOpacity="0.85" />
               <stop offset="100%" stopColor="#FFB27A" stopOpacity="0" />
             </linearGradient>
-            <filter id="wm-glow-blur" x="-200%" y="-200%" width="500%" height="500%">
-              <feGaussianBlur stdDeviation="7" />
-            </filter>
           </defs>
 
           <g clipPath="url(#wm-baseline)">
@@ -156,28 +146,17 @@ const Preloader: React.FC<{ onComplete: () => void }> = ({ onComplete }) => {
           </g>
 
           {WORDMARK_PLAYS.map((d, i) => (
-            <path key={`g${i}`} className="wm-glow" d={d} fill="#FF7A28" filter="url(#wm-glow-blur)" style={{ opacity: 0 }} />
-          ))}
-          {WORDMARK_PLAYS.map((d, i) => (
             <path key={`p${i}`} className="wm-play" d={d} fill="#C4550A" style={{ opacity: 0 }} />
           ))}
         </svg>
 
-        <div className="mt-9 flex flex-col items-center gap-2">
-          <span ref={progressPercentRef} className="font-mono text-[#C4550A] text-lg sm:text-xl font-bold tracking-widest">
-            0%
-          </span>
-          <span className="font-mono text-white/30 text-[10px] sm:text-[11px] uppercase tracking-[0.4em]">
-            Estúdio Akedah
-          </span>
-        </div>
+        <span className="mt-9 font-mono text-white/30 text-[10px] sm:text-[11px] uppercase tracking-[0.4em]">
+          Estúdio Akedah
+        </span>
       </div>
 
       <div className="absolute bottom-0 left-0 w-full h-[2px] bg-white/5 z-20 overflow-hidden">
-        <div
-          ref={progressBarRef}
-          className="h-full bg-gradient-to-r from-[#C4550A] to-[#FF7A28] w-0 shadow-[0_0_12px_#FF7A28]"
-        />
+        <div ref={progressBarRef} className="h-full bg-gradient-to-r from-[#C4550A] to-[#FF7A28] w-0" />
       </div>
     </div>
   );
