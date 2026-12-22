@@ -7,7 +7,7 @@ import PodcastSponsors from "@/pages/PodcastSponsors";
 import PodcastContact from "@/pages/PodcastContact";
 import PodcastAbout from "@/pages/PodcastAbout";
 import { interviews } from "@/data/podcast-agenda";
-import { sponsorsData } from "@/data/podcast-sponsors";
+import { pendingSponsors, sponsorsData, sponsorStrip } from "@/data/podcast-sponsors";
 import { liveNow, nextInterview, weekLabel } from "@/components/podcast/schedule";
 import type { ReactElement } from "react";
 
@@ -226,6 +226,9 @@ describe("Akedah Podcast home", () => {
   });
 
   it("shows the channel numbers and the sponsor strip next to the player", () => {
+    // A fixed clock: during a real live the player swaps the guest card for the stream.
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(MONDAY);
     const fetchSpy = vi.spyOn(globalThis, "fetch");
     const { container } = mount(<Podcast />);
     const stats = within(screen.getByRole("group", { name: "Números do canal no YouTube" }));
@@ -243,7 +246,7 @@ describe("Akedah Podcast home", () => {
     expect(tv.getByRole("link", { name: /Conhecer a convidada/ })).toHaveAttribute("href", "https://www.youtube.com/@umageeknaweb");
     expect(tv.getByText("Patrocinadores:")).toBeInTheDocument();
     const strip = tv.getByRole("list", { name: "Patrocinadores da transmissão" });
-    expect(within(strip).getAllByRole("img").map((img) => img.getAttribute("alt"))).toEqual(sponsorsData.map((s) => s.name));
+    expect(within(strip).getAllByRole("img").map((img) => img.getAttribute("alt"))).toEqual(sponsorStrip.map((s) => s.name));
     expect(tv.getByRole("button", { name: "Pausar a faixa de patrocinadores" })).toBeInTheDocument();
   });
 
@@ -312,6 +315,12 @@ describe("Inner pages", () => {
     // The founder's photo appears where the sponsor sent one.
     const akedah = within(screen.getByRole("article", { name: "Estúdio Akedah" }));
     expect(akedah.getByRole("img", { name: "Foto de Daniel Silva" })).toBeInTheDocument();
+    // A sponsor without texts yet shows its logo in the strip, without a link to a missing board.
+    const apoio = within(container.querySelector("#apoio") as HTMLElement);
+    for (const sponsor of pendingSponsors) {
+      const logo = apoio.getByRole("img", { name: sponsor.name });
+      expect(logo.closest("a")).toBeNull();
+    }
   });
 
   it("lists the coupons one per line and copies the code when pressed", async () => {

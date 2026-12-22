@@ -3,6 +3,7 @@ import logoDunamis from "@/assets/patrocinadores/dunamis-recorte.svg";
 import logoFecar from "@/assets/patrocinadores/logo-fecar.png";
 import logoTabernaculo from "@/assets/patrocinadores/logo-tabernaculo.png";
 import logoHorizontalSimbolo from "@/assets/patrocinadores/logo-horizontal-simbolo.png";
+import logoGurugas from "@/assets/patrocinadores/gurugas-escuro.svg";
 import danielPortrait from "@/assets/daniel/daniel-hero-youtube.jpg";
 
 /*
@@ -14,7 +15,7 @@ import danielPortrait from "@/assets/daniel/daniel-hero-youtube.jpg";
  * site.
  *
  * Textos e links conferidos em 18/12/2026 nos canais públicos de cada marca
- * (site, cardápio online, Instagram ou YouTube).
+ * (site, cardápio online, Instagram ou YouTube); os da Guruga's, em 22/12/2026.
  *
  * ATENÇÃO: os cupons abaixo são de exemplo. Confirme o código e o benefício
  * com cada patrocinador antes de divulgar.
@@ -50,7 +51,7 @@ export interface Sponsor {
 }
 
 /** O endereço da prancheta de cada marca em /podcast/patrocinadores (#marca-...). */
-export const sponsorAnchor = (sponsor: Sponsor) => `marca-${sponsor.id}`;
+export const sponsorAnchor = (sponsor: Pick<Sponsor, "id">) => `marca-${sponsor.id}`;
 
 export const sponsorsData: Sponsor[] = [
   {
@@ -120,4 +121,39 @@ export const sponsorsData: Sponsor[] = [
     offers: ["Logotipo e manual de marca", "Design para redes sociais", "Edição de vídeos curtos"],
     site: { url: "https://studiokiiro.com/", label: "Conhecer o site" },
   },
+  {
+    // Textos tirados da página da marca no 99Food (cardápio conferido em 22/12/2026).
+    // Logo na versão para fundo escuro: o preto virou creme e o dourado ficou mais claro.
+    id: "gurugas",
+    name: "Guruga's Tapioca Gourmet",
+    logo: logoGurugas,
+    logoWidth: 230,
+    art: "sponsor-gurugas",
+    headline: "Tapiocas doces e salgadas",
+    about:
+      "Tapiocaria com massa 100% artesanal. Tem tapioca salgada tradicional e premium, tapioca doce, opções fit e veganas e combos com bebida, para pedir pelo 99Food.",
+    offers: ["Tapiocas salgadas e doces", "Opções fit e veganas", "Combos com bebida"],
+    site: { url: "https://99app.com/99food/sao-paulo/gurugas-tapioca-3/5764609311121343201/", label: "Pedir pelo 99Food" },
+    coupon: { code: "AKEDAHGURU", benefit: "Desconto na sua tapioca" },
+  },
 ];
+
+/** Só o que a faixa de logos precisa. */
+export interface SponsorLogo {
+  id: string;
+  name: string;
+  logo: string;
+}
+
+/*
+ * Patrocinadores que ainda não mandaram textos e links: entram nas faixas de
+ * logos, mas ainda não têm prancheta própria. Quando chegarem o texto, o
+ * site ou a rede social, mude a marca para sponsorsData.
+ */
+export const pendingSponsors: SponsorLogo[] = [];
+
+/** Todas as marcas das faixas de logos: as que têm prancheta e as que ainda não têm. */
+export const sponsorStrip: SponsorLogo[] = [...sponsorsData, ...pendingSponsors];
+
+/** A marca tem prancheta em /podcast/patrocinadores? */
+export const hasBoard = (sponsor: SponsorLogo) => sponsorsData.some((s) => s.id === sponsor.id);

@@ -101,6 +101,8 @@ export const ART_SIZE: Record<string, [number, number, string]> = {
   "sponsor-fecar": [735, 564, "webp"],
   "sponsor-tabernaculo": [684, 691, "webp"],
   "sponsor-kiiro": [750, 570, "webp"],
+  /** Guruga's: art-source/podcast-solo/sponsor-gurugas_*.jpg (Flow, 22/12/2026), split_sheet.py --escuro --grande. */
+  "sponsor-gurugas": [960, 801, "webp"],
   cupons: [652, 572, "webp"],
   backstage: [1600, 900, "webp"],
   "logo-cream": [520, 184, "webp"],

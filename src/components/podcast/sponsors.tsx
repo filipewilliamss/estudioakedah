@@ -1,6 +1,6 @@
 import { useRef, useState, type CSSProperties } from "react";
 import { ArrowRight, ArrowUpRight, Check, Copy, Pause, Play } from "lucide-react";
-import { sponsorAnchor, sponsorsData, type Sponsor } from "@/data/podcast-sponsors";
+import { hasBoard, sponsorAnchor, sponsorsData, sponsorStrip, type Sponsor } from "@/data/podcast-sponsors";
 import type { Piece } from "./deco";
 import { Art, Button, Section, Wrap } from "./kit";
 import { SocialIcon } from "./social";
@@ -15,7 +15,8 @@ import { SocialIcon } from "./social";
  * pauses under the pointer and has its own pause button; with reduced motion
  * it stands still.
  *
- * linked: each logo leads to its sponsor's board (on the sponsors page).
+ * linked: each logo leads to its sponsor's board (on the sponsors page); a
+ * sponsor that has no board yet shows its logo without a link.
  */
 export function SponsorMarquee({
   label = "Patrocinadores do Akedah Podcast",
@@ -28,7 +29,7 @@ export function SponsorMarquee({
 }) {
   const [paused, setPaused] = useState(false);
   const list = (copy: number) =>
-    sponsorsData.map((sponsor) => {
+    sponsorStrip.map((sponsor) => {
       const logo = (
         <img
           className="ak-logo"
@@ -40,7 +41,7 @@ export function SponsorMarquee({
       );
       return (
         <li key={`${copy}-${sponsor.id}`} aria-hidden={copy > 0 || undefined}>
-          {linked ? (
+          {linked && hasBoard(sponsor) ? (
             <a href={`#${sponsorAnchor(sponsor)}`} tabIndex={copy > 0 ? -1 : undefined}>
               {logo}
             </a>

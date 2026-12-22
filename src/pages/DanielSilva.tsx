@@ -31,6 +31,7 @@ import logoAkedahPodcast from "@/assets/patrocinadores/logo-akedah-podcast.png";
 import logoFecar from "@/assets/patrocinadores/logo-fecar.png";
 import logoTabernaculo from "@/assets/patrocinadores/logo-tabernaculo.png";
 import logoHorizontalSimbolo from "@/assets/patrocinadores/logo-horizontal-simbolo.png";
+import logoGurugas from "@/assets/patrocinadores/gurugas-escuro.svg";
 import { WHATSAPP_URL, AKEDAH_EMAIL } from "@/data/services";
 
 /*
@@ -240,7 +241,7 @@ const danielSocials = [
   },
 ];
 
-// 5 Logotipos coloridos oficiais para a linha animada de Patrocinadores (sem cards)
+// Logotipos coloridos oficiais para a linha animada de Patrocinadores (sem cards)
 const patrocinadoresLogos = [
   {
     nome: "ESTÚDIO AKEDAH",
@@ -271,6 +272,13 @@ const patrocinadoresLogos = [
     image: logoHorizontalSimbolo,
     alt: "Studio",
     imgClass: "h-[38px] sm:h-[44px] w-auto max-w-[190px]",
+  },
+  {
+    // Versão para fundo escuro: o preto do logo virou creme e o dourado ficou mais claro
+    nome: "GURUGA'S",
+    image: logoGurugas,
+    alt: "Guruga's Tapioca Gourmet",
+    imgClass: "h-[68px] sm:h-[78px] w-auto max-w-[190px]",
   },
 ];
 

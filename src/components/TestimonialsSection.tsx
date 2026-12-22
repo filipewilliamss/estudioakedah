@@ -8,6 +8,8 @@ import logoTeamLuisa from "@/assets/clientes/teamluisa.webp";
 import logoFecar from "@/assets/clientes/fecar.webp";
 import logoDunamis from "@/assets/clientes/dunamis.svg";
 import logoTemplo from "@/assets/clientes/templo.webp";
+// Versão para fundo escuro: o preto do logo virou creme e o dourado ficou mais claro
+import logoGurugas from "@/assets/patrocinadores/gurugas-escuro.svg";
 
 interface ClientLogo {
   id: string;
@@ -25,6 +27,7 @@ const clientLogos: ClientLogo[] = [
   { id: "fecar", name: "FECAR", logo: logoFecar, ratio: 4.78 },
   { id: "dunamis", name: "Dunamis", logo: logoDunamis, ratio: 1.06 },
   { id: "templo", name: "Templo", logo: logoTemplo, ratio: 0.96 },
+  { id: "gurugas", name: "Guruga's Tapioca Gourmet", logo: logoGurugas, ratio: 1.66 },
 ];
 
 /**
