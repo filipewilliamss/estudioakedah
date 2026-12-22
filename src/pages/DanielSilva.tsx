@@ -845,22 +845,10 @@ const DanielSilva = () => {
               </h2>
 
               {/* Parágrafo Mestre: Conciso, inspirador e sem repetições */}
-              <p className="text-white/85 text-sm sm:text-base md:text-lg leading-relaxed max-w-xl mb-5 sm:mb-6 font-light">
+              <p className="text-white/85 text-sm sm:text-base md:text-lg leading-relaxed max-w-xl font-light">
                 Acredito que resultados sustentáveis nascem de princípios inegociáveis. Minha atuação e liderança são guiadas por fé genuína, disciplina, integridade e um compromisso real com a elevação de pessoas.
               </p>
 
-              {/* Pilares Estruturados */}
-              <div className="flex flex-wrap gap-2 sm:gap-2.5 max-w-xl">
-                <span className="px-3.5 py-1.5 rounded-full border border-white/15 bg-white/[0.04] text-white/85 text-[11px] sm:text-xs font-mono tracking-wide">
-                  Integridade Inegociável
-                </span>
-                <span className="px-3.5 py-1.5 rounded-full border border-white/15 bg-white/[0.04] text-white/85 text-[11px] sm:text-xs font-mono tracking-wide">
-                  Liderança com Temor a Deus
-                </span>
-                <span className="px-3.5 py-1.5 rounded-full border border-white/15 bg-white/[0.04] text-white/85 text-[11px] sm:text-xs font-mono tracking-wide">
-                  Desenvolvimento Humano
-                </span>
-              </div>
 
             </div>
           </div>
@@ -919,22 +907,10 @@ const DanielSilva = () => {
               </h2>
 
               {/* Parágrafo Mestre: Conciso, poético e sem repetições */}
-              <p className="text-[#07132B]/85 text-sm sm:text-base md:text-lg leading-relaxed max-w-xl mb-5 sm:mb-6 font-light">
+              <p className="text-[#07132B]/85 text-sm sm:text-base md:text-lg leading-relaxed max-w-xl font-light">
                 A música é a linguagem mais profunda da alma e da fé. Ela une sensibilidade estética, poesia harmônica e conexão espiritual autêntica para inspirar, elevar e transformar ambientes através da arte.
               </p>
 
-              {/* Pilares Estruturados */}
-              <div className="flex flex-wrap gap-2 sm:gap-2.5 max-w-xl">
-                <span className="px-3.5 py-1.5 rounded-full border border-[#07132B]/15 bg-[#07132B]/[0.03] text-[#07132B]/85 text-[11px] sm:text-xs font-mono tracking-wide">
-                  Adoração Contemporânea
-                </span>
-                <span className="px-3.5 py-1.5 rounded-full border border-[#07132B]/15 bg-[#07132B]/[0.03] text-[#07132B]/85 text-[11px] sm:text-xs font-mono tracking-wide">
-                  Sensibilidade Poética
-                </span>
-                <span className="px-3.5 py-1.5 rounded-full border border-[#07132B]/15 bg-[#07132B]/[0.03] text-[#07132B]/85 text-[11px] sm:text-xs font-mono tracking-wide">
-                  Conexão Espiritual
-                </span>
-              </div>
 
             </div>
           </div>
@@ -995,22 +971,10 @@ const DanielSilva = () => {
               </h2>
 
               {/* Parágrafo Mestre: Conciso, executivo e com peso */}
-              <p className="text-white/85 text-sm sm:text-base md:text-lg leading-relaxed max-w-xl mb-5 sm:mb-6 font-light">
+              <p className="text-white/85 text-sm sm:text-base md:text-lg leading-relaxed max-w-xl font-light">
                 Liderança estratégica e execução prática. Contribuo para a aceleração de negócios por meio de estruturação comercial de alta margem, governança corporativa para conselhos consultivos e processos de vendas previsíveis.
               </p>
 
-              {/* Pilares Estruturados */}
-              <div className="flex flex-wrap gap-2 sm:gap-2.5 max-w-xl">
-                <span className="px-3.5 py-1.5 rounded-full border border-white/15 bg-white/[0.04] text-white/85 text-[11px] sm:text-xs font-mono tracking-wide">
-                  Conselhos Consultivos
-                </span>
-                <span className="px-3.5 py-1.5 rounded-full border border-white/15 bg-white/[0.04] text-white/85 text-[11px] sm:text-xs font-mono tracking-wide">
-                  Operações de Alta Margem
-                </span>
-                <span className="px-3.5 py-1.5 rounded-full border border-white/15 bg-white/[0.04] text-white/85 text-[11px] sm:text-xs font-mono tracking-wide">
-                  Vendas Previsíveis
-                </span>
-              </div>
 
             </div>
           </div>
@@ -1029,9 +993,6 @@ const DanielSilva = () => {
           <div className="max-w-7xl w-full mx-auto relative z-10 flex flex-col items-center text-center">
             {/* Header da Seção Centralizado com Respiro */}
             <div className="mb-6 sm:mb-8 md:mb-10 max-w-2xl mx-auto">
-              <span className="inline-block px-3.5 py-1 rounded-full bg-white/[0.06] border border-white/15 text-white/80 text-[10px] sm:text-[11px] font-mono font-bold uppercase tracking-[0.25em] mb-3 shadow-sm">
-                PARCERIAS DE VALOR
-              </span>
               <h2 className="font-display text-2xl sm:text-4xl md:text-5xl font-black text-white tracking-tight uppercase leading-[1.08]">
                 Patrocinadores <span className="font-display italic font-light text-white/80 lowercase">Oficiais</span>
               </h2>
